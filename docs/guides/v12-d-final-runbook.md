@@ -39,6 +39,10 @@ Redis丢失：新抢购503，先从MySQL查询原Intent；ADMIN“从数据库�
 
 SQL实验在D MySQL内部独立克隆schema，未混入业务演示库。`sql/flowgate-v12-d-indexes.sql`仅推荐；先查information_schema确认同名索引，评估维护锁/备份/空间，再在授权窗口逐个安装。回退只删除本维护新建索引，不碰数据。现有id游标API本来稳定；新增索引实测适用于created_at+id时间游标，不能把实验收益宣称为所有接口或生产性能收益。
 
+订单和促销补测使用 `python3 scripts/v12-d-commerce-sql-benchmark.py`。需要本地已有 `mysql:8.4` 镜像，脚本创建无网络、无映射端口的新MySQL和随机命名卷，核验归属后执行DDL。结束时停止试验容器并保留卷。复跑会更新 `docs/progress/evidence/v12-d3-commerce-sql-100k.json`。订单状态实验索引只在该实例创建。
+
+固定CPU对照只在新的隔离环境启用 `FLOWGATE_DEMO_BENCHMARK_ENABLED=true` 启动Demo，再运行 `python3 scripts/v12-d-gateway-benchmark.py --compute`。促销资源补测运行 `python3 scripts/v12-d-catalog-promo-load.py --resource-evidence`。两个参数各写独立的证据文件。
+
 ## 复验入口与证据
 
 - `v12-d-outbox-recovery.py`：真实8失败与300秒自然等待、双ADMIN、原事件100重复。

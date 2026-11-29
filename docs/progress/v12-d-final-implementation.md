@@ -9,11 +9,19 @@ D1：已实施原schema派生RETRY_EXHAUSTED、ADMIN原eventId审计重排、租
 
 D2：`d4c9626`及补充`658810a`。双Gateway100并发Free5恰5通过/95拒绝；同charge100次仅一Ledger；真实轮换/撤销/暂停、SSRF、CB OPEN/HALF_OPEN、timeout、socket取消许可、旧A二进制混版与快照回滚。实际MySQL pause/unpause、四Rabbit main/retry/poison、NACK/Return；真实12次TTL重试/13次交付进Poison（瞬态业务回调为明确注入）。独立UTC schema事务探针覆盖跨月幂等与日表写失败回滚；独立租约schema双worker100条无重叠、自然31秒后重领、旧owner更新0。真实HTTP代理丢弃Control COMMIT成功回复，Gateway同chargeId重试，Ledger1/下游POST1/201透传。最终COMMIT后丢ACK真Channel恢复见D7。额外M全机离线FROZEN/CAS复验NOT_EXECUTED：受保护的常驻Control不能停；旧包装器先停了部分D Control，已恢复并加完整前置检查；未运行切换CAS，不称M8通过。
 
-D3：`31db0ab`。隔离克隆schema的V11 Ledger/Outbox/Consumed各100005、V12各100012、Audit100051，真实EXPLAIN ANALYZE和同时间戳稳定游标。时间游标推荐索引前服务端约117/115ms，后约0.050/0.044ms；docker客户端耗时单列，非HTTP生产收益。仅生成推荐SQL，没有迁移常驻库。订单/促销表10万规模、物理写放大未执行，D3为有条件完成。
+11月29日D2复验两个Control均停机时双Gateway公开代理200、V12计量503和Ledger不增长。首次准备复用了已有凭证的APP，签发请求返回409 `USE_ROTATE`；从第二次启动后改为轮换测试凭证并通过。HTTP、D4和D5报告中的配置哨兵也位于临时工作目录。原常驻配置不参与该隔离实例。复验结束后按owner停机，保留三卷。[停机回归](evidence/v12-d2-control-outage.json)
 
-D4：`6fb36dd`。fast/slow10ms、固定50rps/max16inflight、两轮DIRECT/PROXY/GOVERNED/V11及V12 METERED，每组100请求全部200；CPU累计时间/RSS、DB锁/连接池/Questions、Rabbit积压快照均真实保留。增加低基数routeId的quotaHop p95观测，另外新20请求/路由/节点窗口采样，不能冒充公平压测窗口的全局p95。compute/DBheavy上游、极限持续吞吐与GC直方图未执行。
+D3：`31db0ab`。隔离克隆schema的V11 Ledger/Outbox/Consumed各100005、V12各100012、Audit100051，真实EXPLAIN ANALYZE和同时间戳稳定游标。时间游标推荐索引前服务端约117/115ms，后约0.050/0.044ms。Docker客户端耗时单列，账本索引未迁移到常驻库。
+
+2026-11-29 D3补测使用新随机owner、无网络MySQL和独立命名卷。10万订单/促销相关表的分页、结果一致性和索引Redo成本见[原始证据](evidence/v12-d3-commerce-sql-100k.json)。Console两处促销查询均将关联操作移到取页之后，接口字段和排序经同一SQL样本校验。订单索引留在实验库，物理设备写放大未测。实验实例停止，实验数据卷保留。
+
+本次 Java 回归首轮使用默认JDK21，Mockito自附着失败。改用JDK17后先遇到错误的本地agent路径，再修正路径；沙箱内Demo HTTP测试绑定端口失败。以JDK17、显式Mockito agent及本机临时端口权限运行 `mvn -B -ntp -o verify`，exit0，97项通过且零失败、错误、跳过。Python语法检查改用内存编译，exit0。
+
+D4：`6fb36dd`。fast/slow10ms、固定50rps/max16inflight、两轮DIRECT/PROXY/GOVERNED/V11及V12 METERED，每组100请求全部200；CPU累计时间/RSS、DB锁/连接池/Questions、Rabbit积压快照均真实保留。另有每路由每Gateway 20请求的quotaHop诊断采样。11月29日以默认关闭的Demo计算路由补相同规格的两轮CPU对照，共1,000请求全200且无丢弃。DB-heavy上游、极限持续吞吐与GC直方图未执行。[CPU对照样本](evidence/v12-d4-gateway-four-way-compute.json)
 
 D5：`720261a`。1000/5000/20000请求，24/64/128并发，完成全部请求无clientShed/timeout；实测QPS454.3/701.4/960.8，p95为172.5/214.5/330.7ms，每档100唯一Intent及100订单，100库存无超卖。20k档是5000匿名关系fixture重复4次（202共400，非400个订单），非20k注册用户或20k QPS。1k档10笔实际付款/Grant；5k/20k档抽取首10个身份未命中受理者，实际付款0，不预填付款成功。公开热读1000次投影DB_LOAD增量0，全库Questions增加80另列；真实Redis慢Reader失效代次探针通过。Redis丢失/重建/NOSCRIPT/DB/Rabbit故障最终由D7再验。
+
+11月29日D5资源补测沿用1k/5k/20k请求规模，新的随机owner完成全部26,000个请求。每档100个唯一订单、零超卖、对账零缺口。按约250 ms记录双Control和双Gateway进程CPU/RSS，另存数据库、缓存及逐请求样本。本轮速度未并入11月24日数据。[补测结果](evidence/v12-d5-catalog-promo-load-resources.json)
 
 D6：`851632b`。真实Chromium1280/375，普通用户注册/三应用/免费/普通付款/活动202到付款；ADMIN真实SKU建立活动14，四链含Poison非零；Tab/Escape恢复焦点、150ms网络、401/404错误和导航，均已实际观察并检查脱敏截图。原普通与促销订单真实Gateway消耗及已用退款409，V11账本不受V12消耗影响；越权404、改价400、四链真实坏JSON各Poison+1且不制造Consumed。全量错误码浏览器样式矩阵、真人签字与耗尽事件现场截图未执行，详见v12-d6-product-and-diagnostics.json。
 

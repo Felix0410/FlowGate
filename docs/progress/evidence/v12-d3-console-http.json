@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "exitCode": 0,
+  "promotionId": 1,
+  "intentId": 1,
+  "bothControlNodes": true,
+  "listPageRowsPerNode": 1,
+  "consumedEventsPerNode": 1,
+  "tests": [
+    "afterId and limit with stock/title projection",
+    "real claim 202",
+    "Rabbit consumed and replay ineligible"
+  ],
+  "browserExecuted": false,
+  "sourceCommit": "9d748f40dc70cc91c8631228eb91adf20d1ebae0",
+  "controlJarSha256": "45cdd7105e269c062b56cbc0f31dc5e8385d496b42c8db1fb2830adf457a3619",
+  "owner": "e2dea0cafd784d91aa67e93b81aba48d",
+  "project": "flowgate-v11-demo-e2dea0cafd78",
+  "requests": [
+    {
+      "path": "/portal/api/catalog/apis/1/offers",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/1/publish",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/my-developers",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps",
+      "status": 201
+    },
+    {
+      "path": "/portal/api/promotions/1/claim",
+      "status": 202
+    },
+    {
+      "path": "/admin/promotions?afterId=0&limit=1",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/1/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/1/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/1/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions?afterId=0&limit=1",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/1/events",
+      "status": 200
+    }
+  ],
+  "rootEnvUnchanged": true
+}

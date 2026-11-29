@@ -17,7 +17,7 @@
 | B11 | 新增凭证API真实HTTP：OPERATOR/VIEWER可读，签发/轮换/撤销全部403 | PASS | D2 credential role writes403 |
 | B12 | 实际Quota指标可读且无身份/charge高基数标签 | PASS | D4 routeId/phi.95真实指标；新增标签无身份高基数 |
 | B13 | 实际A旧Gateway+新Gateway：App格式401/旧Caller200，含Quota发布及历史回滚409 | PASS | D2 mixed actual A jar |
-| B14 | Control停机仅计量503，非计量公开路径200，不新增流水 | NOT_EXECUTED | Control单独停机下的计量拒绝未专门复跑；不能把DB pause冒充 |
+| B14 | Control停机仅计量503，非计量公开路径200，不新增流水 | PASS_EQUIVALENT | 11月29日双Control停机，两Gateway公开路径200、V12计量503，账本218→218。原V11计量变体待复跑。见v12-d2-control-outage.json |
 | B15 | MySQL失联计量503，旧非计量公开路径200 | PASS | D2 MySQL pause |
 | B16 | 真实Control HTTP跨UTC月重复返回原月，不要求新月订阅且无第二余额 | PASS_EQUIVALENT | D2 UTC独立schema真实服务事务；非全HTTP跨月 |
 | B17 | Redis Lua发布失败返回503但DB代次已前进，旧Redis Token不可复活 | NOT_EXECUTED | 发布Lua失败的该精确故障未重复；stale generation拒绝已D2实测 |

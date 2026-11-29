@@ -16,6 +16,6 @@
 | 前端与中文帮助 | 页面源仍原生ESM，真实冷却与availableAt；四链手动读取。补投提示现包含SENT和RETRY_EXHAUSTED。Portal202明确待创单/待付款，无伪造库存和价格权威 |
 | 秘密与交付 | 公开JSON不含password/token/authorization字段值，截图已逐张观察；真实凭证仅.local0600。gzip原始文件保留原行和SHA，Git App交付树/父链另验，不强推 |
 
-当前自审没有发现新增未解决的P1，但不能由此宣布外部审核通过。已知验收限制：额外M全机FROZEN/CAS（受保护实例）、SQL订单/促销10万与写放大、compute/DBheavy与极限容量、D5完整逐档CPU/RSS、浏览器全错误样式矩阵与耗尽现场截图。它们在最终结果明确NOT_EXECUTED；总体CONDITIONALLY_READY。性能实验不能证明生产容量，所有人手验收由负责人填写原清单。
+当前自审没有发现新增未解决的P1。2026-11-29已补订单/促销10万规模、结果一致性、索引Redo成本、D4固定CPU对照及D5双Control和双Gateway逐档CPU/RSS。促销列表继续要求有库存行，事件页继续使用左联接保留待消费事件，Demo固定CPU路由默认关闭。已知验收限制包括额外M全机FROZEN/CAS（受保护实例）、物理设备写放大、DB-heavy与极限容量、浏览器全错误样式矩阵与耗尽现场截图。总体CONDITIONALLY_READY，外部独立复审及负责人真人验收仍待完成。
 
 最终Java97/Node9/Python20通过，末次中文静态文案仅重新package；最终Jar/owner/持卷恢复/安全停机哈希见v12-d7-full-regression.json与v12-d7-lifecycle.json。旧PR处理方案在v12-d-pr-stack-audit.md，未执行关闭、改base/head、合并或打tag。

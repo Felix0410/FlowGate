@@ -73,7 +73,20 @@ public class PromotionService {
     private long uptimeSeconds() { return java.util.concurrent.TimeUnit.NANOSECONDS.toSeconds(System.nanoTime()-started); }
     public Object events(long promotion) {
         ready.require();
-        var rows=db.rows("SELECT o.id,o.event_id,o.intent_id,o.status,o.attempt_count,o.last_error_code,o.next_attempt_at,o.lease_owner,o.lease_until,c.consumed_at FROM fg_promo_outbox o JOIN fg_promo_purchase_intent i ON i.id=o.intent_id LEFT JOIN fg_promo_event_consumed c ON c.event_id=o.event_id WHERE i.promotion_id=? ORDER BY o.id DESC LIMIT 100",promotion);
+        // 消费标记与事件一对一，先取最新的100条，再检查每条是否已消费。
+        var rows = db.rows("""
+                SELECT o.id,o.event_id,o.intent_id,o.status,o.attempt_count,o.last_error_code,
+                       o.next_attempt_at,o.lease_owner,o.lease_until,c.consumed_at
+                FROM (
+                    SELECT outbox.id,outbox.event_id,outbox.intent_id,outbox.status,outbox.attempt_count,
+                           outbox.last_error_code,outbox.next_attempt_at,outbox.lease_owner,outbox.lease_until
+                    FROM fg_promo_outbox outbox
+                    JOIN fg_promo_purchase_intent i ON i.id=outbox.intent_id
+                    WHERE i.promotion_id=? ORDER BY outbox.id DESC LIMIT 100
+                ) o
+                LEFT JOIN fg_promo_event_consumed c ON c.event_id=o.event_id
+                ORDER BY o.id DESC
+                """, promotion);
         Instant now=db.nowUtc();
         return rows.stream().map(row->{
             var view=new LinkedHashMap<>(row);String raw=s(row,"status");boolean consumed=row.get("consumed_at")!=null;
