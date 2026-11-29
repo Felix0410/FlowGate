@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "exitCode": 0,
+  "bothControlsStopped": true,
+  "bothGateways": true,
+  "before": [
+    {
+      "proxy": 200,
+      "metered": 200
+    },
+    {
+      "proxy": 200,
+      "metered": 200
+    }
+  ],
+  "after": [
+    {
+      "proxy": 200,
+      "metered": 503
+    },
+    {
+      "proxy": 200,
+      "metered": 503
+    }
+  ],
+  "applicationLedgerBefore": 218,
+  "applicationLedgerAfter": 218,
+  "priorAttempt": {
+    "exitCode": 1,
+    "reason": "existing credential returned 409 USE_ROTATE; reran with rotation"
+  },
+  "sourceCommit": "9d748f40dc70cc91c8631228eb91adf20d1ebae0",
+  "controlJarSha256": "45cdd7105e269c062b56cbc0f31dc5e8385d496b42c8db1fb2830adf457a3619",
+  "owner": "e2dea0cafd784d91aa67e93b81aba48d",
+  "project": "flowgate-v11-demo-e2dea0cafd78",
+  "requests": [
+    {
+      "path": "/portal/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps/8205/credentials/rotate",
+      "status": 200
+    }
+  ],
+  "temporaryConfigSentinelUnchanged": true,
+  "isolatedShutdown": {
+    "exitCode": 0,
+    "state": "STOPPED",
+    "volumesRetained": [
+      "mysql",
+      "redis",
+      "rabbitmq"
+    ]
+  }
+}

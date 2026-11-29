@@ -22,7 +22,22 @@ import static com.flowgate.control.service.BusinessInputs.*;
 public class PromotionAdminService {
     private final PortalStore db;private final MarketCatalogService market;private final PromotionReadiness ready;private final PromotionCandidateGate gate;private final CatalogCacheService cache;private final AuditService audit;private final TransactionTemplate tx;private final ObjectProvider<RabbitTemplate> rabbit;
     public PromotionAdminService(PortalStore db,MarketCatalogService market,PromotionReadiness ready,PromotionCandidateGate gate,CatalogCacheService cache,AuditService audit,PlatformTransactionManager manager,@Qualifier("apiUsageRabbitTemplate")ObjectProvider<RabbitTemplate> rabbit){this.db=db;this.market=market;this.ready=ready;this.gate=gate;this.cache=cache;this.audit=audit;this.rabbit=rabbit;tx=new TransactionTemplate(manager);tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);tx.setTimeout(8);}
-    public Object list(long after,int limit){if(!ready.available())return List.of();page(after,limit);return db.rows("SELECT p.*,s.total_stock,s.reserved,s.sold,l.title FROM fg_promotion p JOIN fg_promo_stock s ON s.promotion_id=p.id JOIN fg_api_sku sku ON sku.id=p.sku_id JOIN fg_api_listing l ON l.id=sku.listing_id WHERE p.id>? ORDER BY p.id LIMIT ?",after,limit);}
+    public Object list(long after, int limit) {
+        if (!ready.available()) return List.of();
+        page(after, limit);
+        // 先取一页有库存记录的活动，再用外键关联套餐和商品标题。
+        return db.rows("""
+                SELECT p.*,l.title
+                FROM (
+                    SELECT candidate.*,s.total_stock,s.reserved,s.sold FROM fg_promotion candidate
+                    JOIN fg_promo_stock s ON s.promotion_id=candidate.id
+                    WHERE candidate.id>? ORDER BY candidate.id LIMIT ?
+                ) p
+                JOIN fg_api_sku sku ON sku.id=p.sku_id
+                JOIN fg_api_listing l ON l.id=sku.listing_id
+                ORDER BY p.id
+                """, after, limit);
+    }
     public Map<String,Object> detail(long id){ready.require();return db.need("SELECT p.*,s.total_stock,s.reserved,s.sold FROM fg_promotion p JOIN fg_promo_stock s ON s.promotion_id=p.id WHERE p.id=?",id);}
     public Object create(Map<String,Object> b,long actor){ready.require();fields(b,"name","skuId","promoPriceCents","totalStock","beginsAt","endsAt","orderCreationTtlSeconds","payTtlSeconds");return tx.execute(status->{
         // 1. SKU仍从MySQL共享锁读取，并核验真实已发布API；不接受客户端库存版本和用户资格。
