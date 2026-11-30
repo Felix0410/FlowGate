@@ -23,7 +23,12 @@ public class PromotionController {
     @GetMapping("/admin/promotions/{id}/reconciliation") public Object reconcile(@PathVariable long id){return promotions.reconciliation(id);}
     @GetMapping("/admin/promotions/{id}/events") public Object events(@PathVariable long id){return promotions.events(id);}
     @PostMapping("/admin/promotions/events/{eventId}/replay") public Object replay(@PathVariable String eventId,HttpServletRequest r){return promotions.replay(eventId,actor(r));}
-    @GetMapping("/portal/api/promotions") public Object publicList(){return admin.publicList();}
+    @GetMapping("/portal/api/promotions") public Object publicList(
+            @RequestParam(defaultValue="all") String group,
+            @RequestParam(defaultValue="9223372036854775807") long beforeId,
+            @RequestParam(defaultValue="20") int limit) {
+        return admin.publicList(group,beforeId,limit);
+    }
     @GetMapping("/portal/api/promotions/{id}") public Object publicDetail(@PathVariable long id){return admin.publicDetail(id);}
     @PostMapping("/portal/api/promotions/{id}/claim") @ResponseStatus(HttpStatus.ACCEPTED) public Object claim(@PathVariable long id,@RequestBody Map<String,Object> b,HttpServletRequest r){return promotions.claim(user(r),id,b);}
     @GetMapping("/portal/api/promotions/{id}/my-claim") public Object mine(@PathVariable long id,HttpServletRequest r){return promotions.mine(user(r),id);}

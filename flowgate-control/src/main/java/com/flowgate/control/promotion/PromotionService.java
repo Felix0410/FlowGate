@@ -66,8 +66,86 @@ public class PromotionService {
     });}
     private void consumed(PromotionIntentEvent e,String result){db.update("INSERT INTO fg_promo_event_consumed(event_id,intent_id,payload_sha256,result) VALUES(?,?,?,?)",e.eventId(),e.intentId(),e.fingerprint(),result);}
     private void expireLocked(Map<String,Object> i){if(!"ACCEPTED".equals(i.get("status")))return;long id=n(i,"id");if(db.update("UPDATE fg_promo_purchase_intent SET status='EXPIRED',version=version+1 WHERE id=? AND status='ACCEPTED'",id)!=1)throw conflict("PROMO_STATE_CONFLICT","意图状态已变化");if(db.update("UPDATE fg_promo_stock SET reserved=reserved-1,version=version+1 WHERE promotion_id=? AND reserved>=1",i.get("promotion_id"))!=1)throw conflict("PROMOTION_STOCK_CONFLICT","库存预留不一致");if(db.update("UPDATE fg_api_entitlement_slot SET state='AVAILABLE',holder_type=NULL,holder_id=NULL,version=version+1 WHERE application_id=? AND api_id=? AND period_yyyymm=? AND state='HELD' AND holder_type='PROMO' AND holder_id=?",i.get("application_id"),i.get("api_id"),i.get("period_yyyymm"),id)!=1)throw conflict("PROMO_SLOT_CONFLICT","超时意图权益槽不一致");}
-    @Scheduled(fixedDelay=1000) public void expire(){if(!ready.available())return;try{for(var seed:db.rows("SELECT * FROM fg_promo_purchase_intent WHERE status='ACCEPTED' AND creation_deadline_at<=UTC_TIMESTAMP(3) ORDER BY creation_deadline_at,id LIMIT 20"))tx.executeWithoutResult(status->{var i=lockIntent(seed);if("ACCEPTED".equals(i.get("status"))&&!db.nowUtc().isBefore(OrderService.instant(i,"creation_deadline_at")))expireLocked(i);});}catch(RuntimeException unavailable){org.slf4j.LoggerFactory.getLogger(getClass()).warn("PROMO_EXPIRY_PENDING");}}
-    public List<Map<String,Object>> claimOutbox(){return tx.execute(status->{var rows=db.rows("SELECT * FROM fg_promo_outbox WHERE ((status IN ('NEW','FAILED') AND next_attempt_at<=UTC_TIMESTAMP(3)) OR (status='IN_FLIGHT' AND lease_until<UTC_TIMESTAMP(3))) AND attempt_count<8 ORDER BY id LIMIT 2 FOR UPDATE SKIP LOCKED");for(var row:rows){String lease=UUID.randomUUID().toString();db.update("UPDATE fg_promo_outbox SET status='IN_FLIGHT',lease_owner=?,lease_until=DATE_ADD(UTC_TIMESTAMP(3),INTERVAL 30 SECOND),attempt_count=attempt_count+1 WHERE id=?",lease,row.get("id"));row.put("lease_owner",lease);}return rows;});}
+    private long expiryCursor;
+    private Timestamp expiryDeadline = Timestamp.from(Instant.EPOCH);
+    @Scheduled(fixedDelay=1000)
+    public void expire() {
+        if (!ready.available()) return;
+        List<Map<String, Object>> batch;
+        try {
+            batch = db.rows("""
+                SELECT * FROM fg_promo_purchase_intent
+                WHERE status='ACCEPTED' AND creation_deadline_at<=UTC_TIMESTAMP(3)
+                  AND (creation_deadline_at>? OR (creation_deadline_at=? AND id>?))
+                ORDER BY creation_deadline_at,id LIMIT 20
+                """, expiryDeadline, expiryDeadline, expiryCursor);
+        } catch (RuntimeException unavailable) {
+            org.slf4j.LoggerFactory.getLogger(getClass()).warn("PROMO_EXPIRY_SCAN_PENDING");
+            return;
+        }
+        if (batch.size() < 20) {
+            expiryCursor = 0;
+            expiryDeadline = Timestamp.from(Instant.EPOCH);
+        } else {
+            var last = batch.get(batch.size()-1);
+            expiryCursor = n(last, "id");
+            expiryDeadline = Timestamp.from(OrderService.instant(last,"creation_deadline_at"));
+        }
+        // 每条独立事务，异常记录回绕后重检，不阻断后续库存和权益槽释放。
+        for (var seed : batch) {
+            try {
+                tx.executeWithoutResult(status -> {
+                    var intent = lockIntent(seed);
+                    if ("ACCEPTED".equals(intent.get("status"))
+                            && !db.nowUtc().isBefore(OrderService.instant(intent,"creation_deadline_at"))) {
+                        expireLocked(intent);
+                    }
+                });
+            } catch (RuntimeException failure) {
+                org.slf4j.LoggerFactory.getLogger(getClass()).warn(
+                        "PROMO_EXPIRY_PENDING intentId={} promotionId={} reason={}",
+                        seed.get("id"), seed.get("promotion_id"),
+                        failure instanceof ApiFailure api ? api.code : failure.getClass().getSimpleName());
+            }
+        }
+    }
+
+    public List<Map<String,Object>> claimOutbox() {
+        // 1. 已到上限且租约到期的旧事件先收敛，保留原事件和消费事实。
+        tx.executeWithoutResult(status -> {
+            var expired = db.rows("""
+                SELECT id FROM fg_promo_outbox
+                WHERE status='IN_FLIGHT' AND attempt_count>=8 AND lease_until<UTC_TIMESTAMP(3)
+                ORDER BY lease_until,id LIMIT 20 FOR UPDATE SKIP LOCKED
+                """);
+            for (var row : expired) {
+                db.update("""
+                    UPDATE fg_promo_outbox SET status='FAILED', lease_owner=NULL, lease_until=NULL,
+                        next_attempt_at=UTC_TIMESTAMP(3), last_error_code='FINAL_LEASE_EXPIRED'
+                    WHERE id=? AND status='IN_FLIGHT' AND attempt_count>=8 AND lease_until<UTC_TIMESTAMP(3)
+                    """, row.get("id"));
+            }
+        });
+        // 2. 第七次或更早失效仍可由下一位领取。旧 owner 后续写回受原有 CAS 约束。
+        return tx.execute(status -> {
+            var rows = db.rows("""
+                SELECT * FROM fg_promo_outbox
+                WHERE ((status IN ('NEW','FAILED') AND next_attempt_at<=UTC_TIMESTAMP(3))
+                       OR (status='IN_FLIGHT' AND lease_until<UTC_TIMESTAMP(3))) AND attempt_count<8
+                ORDER BY id LIMIT 2 FOR UPDATE SKIP LOCKED
+                """);
+            for (var row : rows) {
+                String lease = UUID.randomUUID().toString();
+                db.update("""
+                    UPDATE fg_promo_outbox SET status='IN_FLIGHT',lease_owner=?,
+                        lease_until=DATE_ADD(UTC_TIMESTAMP(3),INTERVAL 30 SECOND),attempt_count=attempt_count+1
+                    WHERE id=?
+                    """, lease, row.get("id"));
+                row.put("lease_owner", lease);
+            }
+            return rows;
+        });
+    }
     public void published(Map<String,Object> row){db.update("UPDATE fg_promo_outbox SET status='SENT',lease_owner=NULL,lease_until=NULL,next_attempt_at=UTC_TIMESTAMP(3),last_error_code=NULL WHERE id=? AND status='IN_FLIGHT' AND lease_owner=? AND lease_until>=UTC_TIMESTAMP(3)",row.get("id"),row.get("lease_owner"));}
     public void failed(Map<String,Object> row,boolean permanent){db.update("UPDATE fg_promo_outbox SET status=?,lease_owner=NULL,lease_until=NULL,next_attempt_at=DATE_ADD(UTC_TIMESTAMP(3),INTERVAL 5 SECOND),last_error_code=? WHERE id=? AND status='IN_FLIGHT' AND lease_owner=? AND lease_until>=UTC_TIMESTAMP(3)",permanent?"FAILED_PERMANENT":"FAILED",permanent?"INVALID_EVENT":"BROKER_UNAVAILABLE",row.get("id"),row.get("lease_owner"));}
     private long uptimeSeconds() { return java.util.concurrent.TimeUnit.NANOSECONDS.toSeconds(System.nanoTime()-started); }
@@ -119,20 +197,94 @@ public class PromotionService {
             return Map.of("status","QUEUED","eventId",event,"previousStatus",PromotionReplayPolicy.display(before,attempts,false));
         });
     }
-    public Object reconciliation(long promotion){ready.require();return read.execute(status->{var p=admin.detail(promotion);var intents=db.rows("SELECT i.*,o.source,o.promo_intent_id,o.status order_status,o.principal_id order_principal,o.application_id order_app,o.api_id order_api,o.sku_id order_sku,o.period_yyyymm order_period,o.price_cents order_price,o.units_snapshot order_units,p.id payment_id,p.amount_cents,c.event_id consumed_id FROM fg_promo_purchase_intent i LEFT JOIN fg_order o ON o.id=i.order_id LEFT JOIN fg_payment_record p ON p.order_id=o.id LEFT JOIN fg_promo_event_consumed c ON c.intent_id=i.id WHERE i.promotion_id=? ORDER BY i.id LIMIT 1001",promotion);if(intents.size()>1000)return Map.of("status","UNKNOWN","reason","超过1000条检查范围");long reserved=0,sold=0,gaps=0,pending=0;for(var i:intents){String state=s(i,"status");if(Set.of("ACCEPTED","ORDER_READY").contains(state))reserved++;if(Set.of("PAID","REFUNDED").contains(state)){sold++;if(i.get("payment_id")==null||n(i,"amount_cents")!=n(i,"price_cents"))gaps++;}if("ACCEPTED".equals(state))pending++;if(i.get("order_id")!=null&&(!"PROMOTION".equals(i.get("source"))||n(i,"promo_intent_id")!=n(i,"id")||i.get("consumed_id")==null))gaps++;
-            var slot=db.one("SELECT * FROM fg_api_entitlement_slot WHERE application_id=? AND api_id=? AND period_yyyymm=?",i.get("application_id"),i.get("api_id"),i.get("period_yyyymm"));if("ACCEPTED".equals(state)&&(slot==null||!"HELD".equals(slot.get("state"))||!"PROMO".equals(slot.get("holder_type"))||n(slot,"holder_id")!=n(i,"id")))gaps++;
-            // 5. 对账检查冻结订单、付款Outbox及真实Grant链，不以单纯数量相等冒充闭环。
-            if(i.get("order_id")!=null){
-                if(n(i,"order_principal")!=n(i,"principal_id")||n(i,"order_app")!=n(i,"application_id")||n(i,"order_api")!=n(i,"api_id")||n(i,"order_sku")!=n(i,"sku_id")||n(i,"order_price")!=n(i,"price_cents")||n(i,"order_units")!=n(i,"quota_units")||!Objects.equals(i.get("order_period"),i.get("period_yyyymm")))gaps++;
-                if("ORDER_READY".equals(state)&&(slot==null||!"HELD".equals(slot.get("state"))||!"ORDER".equals(slot.get("holder_type"))||n(slot,"holder_id")!=n(i,"order_id")))gaps++;
-                if(Set.of("PAID","REFUNDED").contains(state)&&db.one("SELECT id FROM fg_business_outbox WHERE aggregate_id=?",i.get("order_id"))==null)gaps++;
-                var grant=db.one("SELECT * FROM fg_entitlement_grant WHERE source_type='PAID_ORDER' AND source_id=?",i.get("order_id"));
-                if("FULFILLED".equals(i.get("order_status"))&&grant==null)gaps++;
-                if(grant!=null){if(n(grant,"application_id")!=n(i,"application_id")||n(grant,"api_id")!=n(i,"api_id")||n(grant,"units")!=n(i,"quota_units")||!Objects.equals(grant.get("period_yyyymm"),i.get("period_yyyymm")))gaps++;
-                    if(db.one("SELECT s.id FROM fg_api_subscription s JOIN fg_api_quota_balance b ON b.subscription_id=s.id WHERE s.grant_id=? AND b.total_units=?",grant.get("id"),i.get("quota_units"))==null)gaps++;
-                    if(slot==null||!"GRANTED".equals(slot.get("state"))||!"ORDER".equals(slot.get("holder_type"))||n(slot,"holder_id")!=n(i,"order_id"))gaps++;
+    public Object reconciliation(long promotion) {
+        ready.require();
+        try {
+            return read.execute(status -> reconciliationSnapshot(promotion));
+        } catch (QueryTimeoutException | TransactionTimedOutException timeout) {
+            return Map.of("status","UNKNOWN","complete",false,"promotionId",promotion,
+                    "reason","活动快照未在读取时限内检查完毕，请重新读取");
+        }
+    }
+
+    private Object reconciliationSnapshot(long promotion) {
+        Instant asOf = db.nowUtc();
+        var stock = admin.detail(promotion);
+        // 1. 同一活动快照内核对冻结字段、订单、Slot 和赠予。聚合只向 JVM 返回计数。
+        var totals = db.need("""
+            SELECT COUNT(*) intents, COALESCE(SUM(i.status='ACCEPTED'),0) pending,
+              COALESCE(SUM(i.status IN ('ACCEPTED','ORDER_READY')),0) reserved,
+              COALESCE(SUM(i.status IN ('PAID','REFUNDED')),0) sold,
+              COALESCE(SUM(CASE WHEN
+                  (i.status IN ('ACCEPTED','EXPIRED') AND i.order_id IS NOT NULL)
+               OR (i.status IN ('ORDER_READY','PAID','CLOSED','REFUNDED') AND o.id IS NULL)
+               OR (i.status='ACCEPTED' AND NOT COALESCE(k.state='HELD' AND k.holder_type='PROMO' AND k.holder_id=i.id,FALSE))
+               OR (i.status='ORDER_READY' AND NOT COALESCE(k.state='HELD' AND k.holder_type='ORDER' AND k.holder_id=o.id,FALSE))
+               OR (i.status='ORDER_READY' AND o.status<>'PENDING_PAYMENT')
+               OR (i.status='CLOSED' AND o.status NOT IN ('CANCELLED','CLOSED_TIMEOUT'))
+               OR (i.status='REFUNDED' AND o.status<>'REFUNDED')
+               OR (i.status='PAID' AND o.status NOT IN ('PAID_PENDING_FULFILLMENT','FULFILLMENT_RETRY','FULFILLMENT_REVIEW','FULFILLED'))
+               OR (i.status IN ('PAID','REFUNDED') AND (p.id IS NULL OR p.amount_cents<>i.price_cents
+                     OR NOT EXISTS(SELECT 1 FROM fg_business_outbox payment_event WHERE payment_event.aggregate_id=o.id)))
+               OR (o.id IS NOT NULL AND (o.source<>'PROMOTION' OR NOT (o.promo_intent_id <=> i.id)
+                     OR o.principal_id<>i.principal_id OR o.application_id<>i.application_id OR o.api_id<>i.api_id
+                     OR o.sku_id<>i.sku_id OR o.period_yyyymm<>i.period_yyyymm
+                     OR o.price_cents<>i.price_cents OR o.units_snapshot<>i.quota_units))
+               OR (o.status='FULFILLED' AND g.id IS NULL)
+               OR (g.id IS NOT NULL AND (g.application_id<>i.application_id OR g.api_id<>i.api_id
+                     OR g.period_yyyymm<>i.period_yyyymm OR g.units<>i.quota_units
+                     OR b.id IS NULL OR b.total_units<>i.quota_units
+                     OR NOT COALESCE(k.state='GRANTED' AND k.holder_type='ORDER' AND k.holder_id=o.id,FALSE)))
+               THEN 1 ELSE 0 END),0) gaps
+            FROM fg_promo_purchase_intent i
+            LEFT JOIN fg_order o ON o.id=i.order_id
+            LEFT JOIN fg_payment_record p ON p.order_id=o.id
+            LEFT JOIN fg_api_entitlement_slot k ON k.application_id=i.application_id
+                  AND k.api_id=i.api_id AND k.period_yyyymm=i.period_yyyymm
+            LEFT JOIN fg_entitlement_grant g ON g.source_type='PAID_ORDER' AND g.source_id=o.id
+            LEFT JOIN fg_api_subscription s ON s.grant_id=g.id
+            LEFT JOIN fg_api_quota_balance b ON b.subscription_id=s.id
+            WHERE i.promotion_id=?
+            """,promotion);
+        long reserved=n(totals,"reserved"), sold=n(totals,"sold"), gaps=n(totals,"gaps");
+        if (reserved!=n(stock,"reserved") || sold!=n(stock,"sold")) gaps++;
+        // 2. 批量核对每个 Intent 的原事件与消费结果；退款不减少累计 sold。
+        long cursor = 0;
+        while (true) {
+            var page = db.rows("""
+                SELECT /*+ INDEX(i ix_e2_promo_intent_page) */
+                       i.id,i.order_id,i.activity_epoch,x.event_id,x.payload_json,c.result,c.payload_sha256,
+                       c.event_id AS consumed_event
+                FROM fg_promo_purchase_intent i
+                LEFT JOIN fg_promo_outbox x ON x.intent_id=i.id
+                LEFT JOIN fg_promo_event_consumed c ON c.intent_id=i.id
+                WHERE i.promotion_id=? AND i.id>? ORDER BY i.id LIMIT 256
+                """,promotion,cursor);
+            for (var row : page) {
+                cursor = n(row,"id");
+                try {
+                    var event = PromotionIntentEvent.parse(s(row,"payload_json"));
+                    boolean hasOrder = row.get("order_id")!=null, consumed = row.get("consumed_event")!=null;
+                    if (event.intentId()!=cursor || event.promotionId()!=promotion
+                            || event.activityEpoch()!=n(row,"activity_epoch") || !event.eventId().equals(row.get("event_id"))
+                            || (hasOrder && !consumed)
+                            || (consumed && (!event.eventId().equals(row.get("consumed_event"))
+                                || !event.fingerprint().equals(row.get("payload_sha256"))
+                                || hasOrder=="IGNORED_TERMINAL".equals(row.get("result"))))) gaps++;
+                } catch (IllegalArgumentException invalid) {
+                    gaps++;
                 }
             }
-            if(db.one("SELECT id FROM fg_promo_outbox WHERE intent_id=?",i.get("id"))==null)gaps++;
-        }if(reserved!=n(p,"reserved")||sold!=n(p,"sold"))gaps++;return Map.of("status",gaps>0?"INTEGRITY_GAP":"REBUILDING".equals(p.get("status"))?"REBUILDING":pending>0?"PENDING":"PROVISIONAL","total",p.get("total_stock"),"reserved",p.get("reserved"),"sold",p.get("sold"),"available",n(p,"total_stock")-n(p,"reserved")-n(p,"sold"),"expectedReserved",reserved,"expectedSold",sold,"integrityGaps",gaps,"intents",intents.size(),"asOfUtc",db.nowUtc());});}
+            if (page.size()<256) break;
+        }
+        long pending=n(totals,"pending");
+        return Map.ofEntries(Map.entry("status",gaps>0?"INTEGRITY_GAP":"REBUILDING".equals(stock.get("status"))
+                        ?"REBUILDING":pending>0?"PENDING":"PROVISIONAL"),
+                Map.entry("promotionId",promotion),Map.entry("complete",true),
+                Map.entry("total",stock.get("total_stock")),Map.entry("reserved",stock.get("reserved")),
+                Map.entry("sold",stock.get("sold")),Map.entry("available",n(stock,"total_stock")-n(stock,"reserved")-n(stock,"sold")),
+                Map.entry("expectedReserved",reserved),Map.entry("expectedSold",sold),
+                Map.entry("integrityGaps",gaps),Map.entry("intents",n(totals,"intents")),
+                Map.entry("checked",n(totals,"intents")),Map.entry("asOfUtc",asOf));
+    }
 }

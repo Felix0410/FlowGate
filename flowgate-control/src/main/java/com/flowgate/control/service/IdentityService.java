@@ -34,6 +34,29 @@ public class IdentityService {
         this.audit = audit;
     }
 
+    private static final DefaultRedisScript<Long> LOGIN_ATTEMPT = new DefaultRedisScript<>("""
+        local n = redis.call('INCR', KEYS[1])
+        if n == 1 then redis.call('EXPIRE', KEYS[1], 60) end
+        return n
+        """, Long.class);
+
+    public void limitAdminLogin(String source, String username) {
+        // 1. 先限制连接来源，避免为同一来源的无限账号输入创建账号计数。
+        loginAttempt("source:" + source, 120);
+        Rules.text(username, "用户名");
+        // 2. 固定 TTL 不随失败续期；账号是否存在不影响限频响应。
+        var account = java.text.Normalizer.normalize(username.strip(), java.text.Normalizer.Form.NFKC)
+                .toLowerCase(java.util.Locale.ROOT);
+        loginAttempt("account:" + account, 60);
+    }
+
+    private void loginAttempt(String subject, long maximum) {
+        Long count = redis.execute(LOGIN_ATTEMPT,
+                List.of("fg:auth:admin-limit:" + SnapshotCodec.digest(subject)));
+        if (count == null) throw new ApiFailure(503,"AUTH_UNAVAILABLE","暂时无法登录，请稍后重试");
+        if (count > maximum) throw new ApiFailure(429,"AUTH_RATE_LIMIT","尝试过于频繁，请稍后重试");
+    }
+
     /** 无论用户名不存在或密码错误，都执行 BCrypt 校验并返回相同错误。 */
     public Map<String, Object> login(String username, String password) {
         // 1. 限定输入并查询主体，不让不存在用户名跳过密码计算。

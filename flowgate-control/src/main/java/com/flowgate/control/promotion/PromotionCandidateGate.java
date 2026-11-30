@@ -35,10 +35,9 @@ public class PromotionCandidateGate {
     }
     public void compensate(Candidate candidate){try{String p=key(candidate.promotionId());redis.execute(compensate,List.of(p+":epoch",p+":state",p+":candidate:"+candidate.token(),candidate.userKey(),p+":remaining"),Long.toString(candidate.epoch()),candidate.token());}catch(org.springframework.dao.DataAccessException unavailable){failed.increment();}}
     public void close(long id,long epoch){try{redis.execute(state,List.of(key(id)+":epoch",key(id)+":state"),Long.toString(epoch),"CLOSED","86400");}catch(org.springframework.dao.DataAccessException unavailable){failed.increment();}}
-    public Map<String,Object> rebuild(long id,long actor,String target){
-        // 1. 独占活动行等待旧共享锁事务完成；同版本并发发布只有一个能进入新epoch。
-        var seed=db.need("SELECT epoch,version FROM fg_promotion WHERE id=?",id);
-        var promotion=tx.execute(status->{var row=db.need("SELECT * FROM fg_promotion WHERE id=? FOR UPDATE",id);if(n(row,"version")!=n(seed,"version"))throw conflict();
+    Map<String,Object> rebuild(long id,long actor,String target,long expectedVersion){
+        // 1. 独占活动行等待旧共享锁事务完成；扫描或人工读取的旧版本不能覆盖新状态。
+        var promotion=tx.execute(status->{var row=db.need("SELECT * FROM fg_promotion WHERE id=? FOR UPDATE",id);if(n(row,"version")!=expectedVersion)throw conflict();
             db.update("UPDATE fg_promotion SET status='REBUILDING',epoch=epoch+1,version=version+1 WHERE id=?",id);audit.record(actor,"REBUILD_PROMOTION","promotion",Long.toString(id),null,"按MySQL库存重建Redis，旧候选失效");cache.invalidateAfterCommit();return db.need("SELECT * FROM fg_promotion WHERE id=?",id);});
         long epoch=n(promotion,"epoch");
         // 2. 一条一致性查询核对库存与Intent/收据；重建期只允许下游释放或reserved→sold，available不会减小。

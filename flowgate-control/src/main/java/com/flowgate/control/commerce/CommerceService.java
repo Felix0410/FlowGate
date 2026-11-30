@@ -49,25 +49,97 @@ public class CommerceService {
         if(db.update("UPDATE fg_business_outbox SET status='NEW',next_attempt_at=UTC_TIMESTAMP(3) WHERE id=? AND status='SENT'",row.get("id"))!=1)throw conflict();audit.record(actor,"REPLAY_COMMERCE_EVENT","commerce",id,null,"原事件补投；不重复模拟付款");return Map.of("status","QUEUED","eventId",id);
     });}
     public Object adminDetail(String orderNo){orders.enabled();var row=db.need("SELECT principal_id FROM fg_order WHERE order_no=?",orderNo);return orders.detail(n(row,"principal_id"),orderNo);}
-    public Object reconcile(java.time.LocalDate day){orders.enabled();return read.execute(status->{
-        // 3. 首版完整性审计最多1000个对象；超过范围明确UNKNOWN，不先全表COUNT再假称有界。
-        var all=db.rows("SELECT * FROM fg_order ORDER BY id LIMIT 1001");var slots=db.rows("SELECT * FROM fg_api_entitlement_slot WHERE holder_type='ORDER' ORDER BY application_id,api_id,period_yyyymm LIMIT 1001");var grants=db.rows("SELECT * FROM fg_entitlement_grant WHERE source_type='PAID_ORDER' ORDER BY id LIMIT 1001");
-        if(all.size()>1000||slots.size()>1000||grants.size()>1000)return Map.of("status","UNKNOWN","reason","超过首版1000对象完整性检查范围");
-        long gaps=0,pending=0,review=0;var byId=new HashMap<Long,Map<String,Object>>();for(var order:all)byId.put(n(order,"id"),order);
-        for(var order:all){long id=n(order,"id");String state=s(order,"status");var payment=db.one("SELECT * FROM fg_payment_record WHERE order_id=?",id);var outbox=db.one("SELECT * FROM fg_business_outbox WHERE aggregate_id=?",id);var grant=db.one("SELECT * FROM fg_entitlement_grant WHERE source_type='PAID_ORDER' AND source_id=?",id);var refund=db.one("SELECT * FROM fg_simulated_refund WHERE order_id=?",id);
-            boolean paid=OrderStateMachine.paid(state)||"REFUNDED".equals(state);
-            if(paid&&(payment==null||outbox==null))gaps++;if(payment!=null&&(n(payment,"amount_cents")!=n(order,"price_cents")||!paid))gaps++;
-            if("REFUNDED".equals(state)!=(refund!=null))gaps++;
-            if(outbox!=null){try{var e=CommerceEvent.parse(s(outbox,"payload_json"));if(e.orderId()!=id||!e.eventId().equals(outbox.get("event_id"))||e.orderVersion()!=n(outbox,"aggregate_revision"))gaps++;var consumed=db.one("SELECT * FROM fg_business_event_consumed WHERE event_id=?",e.eventId());if(consumed!=null&&!e.fingerprint().equals(consumed.get("payload_sha256")))gaps++;}catch(IllegalArgumentException invalid){gaps++;}}
-            var slot=db.one("SELECT * FROM fg_api_entitlement_slot WHERE application_id=? AND api_id=? AND period_yyyymm=?",order.get("application_id"),order.get("api_id"),order.get("period_yyyymm"));
-            boolean owns=slot!=null&&"ORDER".equals(slot.get("holder_type"))&&Objects.equals(((Number)slot.get("holder_id")).longValue(),id);
-            if(!Set.of("CANCELLED","CLOSED_TIMEOUT","REFUNDED").contains(state)&&(!owns||!("FULFILLED".equals(state)?"GRANTED":"HELD").equals(slot.get("state"))))gaps++;
-            if("FULFILLED".equals(state)&&grant==null)gaps++;
-            if(grant!=null){var sub=db.one("SELECT s.*,b.total_units,b.remaining_units FROM fg_api_subscription s LEFT JOIN fg_api_quota_balance b ON b.subscription_id=s.id WHERE s.grant_id=?",grant.get("id"));if(sub==null||sub.get("total_units")==null||n(sub,"units_snapshot")!=n(order,"units_snapshot")||n(sub,"total_units")!=n(order,"units_snapshot")||n(grant,"application_id")!=n(order,"application_id")||n(grant,"api_id")!=n(order,"api_id")||!Objects.equals(grant.get("period_yyyymm"),order.get("period_yyyymm"))||!("FULFILLED".equals(state)||"REFUNDED".equals(state)))gaps++;else if("REFUNDED".equals(state)&&(!"SUSPENDED".equals(sub.get("status"))||!owns||!"GRANTED".equals(slot.get("state"))))gaps++;}
-            if(Set.of("PAID_PENDING_FULFILLMENT","FULFILLMENT_RETRY").contains(state))pending++;if("FULFILLMENT_REVIEW".equals(state))review++;
+    public Object reconcile(java.time.LocalDate day) {
+        orders.enabled();
+        try {
+            return read.execute(status -> reconcileSnapshot(day));
+        } catch (org.springframework.dao.QueryTimeoutException | TransactionTimedOutException timeout) {
+            return Map.of("status","UNKNOWN","complete",false,"dayUtc",day.toString(),
+                    "reason","全局订单快照检查超过读取时限，请重新检查");
         }
-        for(var slot:slots){var order=byId.get(n(slot,"holder_id"));if(order==null||n(slot,"application_id")!=n(order,"application_id")||n(slot,"api_id")!=n(order,"api_id")||!Objects.equals(slot.get("period_yyyymm"),order.get("period_yyyymm"))||Set.of("CANCELLED","CLOSED_TIMEOUT").contains(s(order,"status"))||("REFUNDED".equals(order.get("status"))&&"HELD".equals(slot.get("state"))))gaps++;}
-        for(var grant:grants)if(!byId.containsKey(n(grant,"source_id")))gaps++;
-        boolean current=!day.isBefore(db.nowUtc().atZone(java.time.ZoneOffset.UTC).toLocalDate());return Map.of("status",gaps>0?"INTEGRITY_GAP":review>0?"REVIEW":pending>0?"PENDING":current?"PROVISIONAL":"MATCH","dayUtc",day.toString(),"scope","全局有界订单完整性；不作为按日资金结算","orders",all.size(),"integrityGaps",gaps,"paidPending",pending,"review",review,"simulationOnly",true);
-    });}
+    }
+
+    private Object reconcileSnapshot(java.time.LocalDate day) {
+        var asOf = db.nowUtc();
+        // 1. 在同一短时只读快照，以数据库联接核对每单收据、Slot、Grant、余额和用量。
+        var counts = db.need("""
+            SELECT COUNT(*) orders,
+              COALESCE(SUM(o.status IN ('PAID_PENDING_FULFILLMENT','FULFILLMENT_RETRY')),0) pending,
+              COALESCE(SUM(o.status='FULFILLMENT_REVIEW'),0) review,
+              COALESCE(SUM(CASE WHEN
+                ((o.status IN ('PAID_PENDING_FULFILLMENT','FULFILLMENT_RETRY','FULFILLMENT_REVIEW','FULFILLED','REFUNDED'))
+                    <> (p.id IS NOT NULL))
+                OR (p.id IS NOT NULL AND p.amount_cents<>o.price_cents)
+                OR ((o.status='REFUNDED') <> (r.id IS NOT NULL))
+                OR (r.id IS NOT NULL AND r.amount_cents<>o.price_cents)
+                OR ((p.id IS NOT NULL) <> (EXISTS(SELECT 1 FROM fg_business_outbox x WHERE x.aggregate_id=o.id)))
+                OR (o.status IN ('PENDING_PAYMENT','PAID_PENDING_FULFILLMENT','FULFILLMENT_RETRY','FULFILLMENT_REVIEW')
+                    AND NOT (COALESCE(k.holder_type='ORDER' AND k.holder_id=o.id AND k.state='HELD',FALSE)))
+                OR (o.status='FULFILLED' AND g.id IS NULL)
+                OR (g.id IS NOT NULL AND (
+                    o.status NOT IN ('FULFILLED','REFUNDED') OR g.application_id<>o.application_id
+                    OR g.api_id<>o.api_id OR g.period_yyyymm<>o.period_yyyymm OR g.units<>o.units_snapshot
+                    OR NOT COALESCE(k.holder_type='ORDER' AND k.holder_id=o.id AND k.state='GRANTED',FALSE)
+                    OR s.id IS NULL OR b.id IS NULL OR s.units_snapshot<>o.units_snapshot
+                    OR s.application_id<>o.application_id OR s.api_id<>o.api_id OR s.period_yyyymm<>o.period_yyyymm
+                    OR b.application_id<>o.application_id OR b.api_id<>o.api_id OR b.period_yyyymm<>o.period_yyyymm
+                    OR b.total_units<>o.units_snapshot OR (o.status='REFUNDED' AND s.status<>'SUSPENDED')
+                    OR b.total_units-b.remaining_units<>(SELECT COALESCE(SUM(l.units),0)
+                       FROM fg_api_quota_ledger l WHERE l.application_id=o.application_id
+                         AND l.api_id=o.api_id AND l.period_yyyymm=o.period_yyyymm)
+                )) THEN 1 ELSE 0 END),0) gaps
+            FROM fg_order o
+            LEFT JOIN fg_payment_record p ON p.order_id=o.id
+            LEFT JOIN fg_simulated_refund r ON r.order_id=o.id
+            LEFT JOIN fg_api_entitlement_slot k ON k.application_id=o.application_id
+                    AND k.api_id=o.api_id AND k.period_yyyymm=o.period_yyyymm
+            LEFT JOIN fg_entitlement_grant g ON g.source_type='PAID_ORDER' AND g.source_id=o.id
+            LEFT JOIN fg_api_subscription s ON s.grant_id=g.id
+            LEFT JOIN fg_api_quota_balance b ON b.subscription_id=s.id
+            """);
+        // 2. 反向检查确保没有订单的 Slot、Grant 或重复支付事件也进入结果。
+        long gaps = n(counts,"gaps") + n(db.need("""
+            SELECT (SELECT COUNT(*) FROM fg_api_entitlement_slot k LEFT JOIN fg_order o ON o.id=k.holder_id
+                    WHERE k.holder_type='ORDER' AND (o.id IS NULL OR k.application_id<>o.application_id
+                      OR k.api_id<>o.api_id OR k.period_yyyymm<>o.period_yyyymm
+                      OR o.status IN ('CANCELLED','CLOSED_TIMEOUT') OR (o.status='REFUNDED' AND k.state='HELD')))
+                 + (SELECT COUNT(*) FROM fg_entitlement_grant g LEFT JOIN fg_order o ON o.id=g.source_id
+                    WHERE g.source_type='PAID_ORDER' AND o.id IS NULL)
+                 + (SELECT COUNT(*) FROM (SELECT aggregate_id FROM fg_business_outbox
+                     GROUP BY aggregate_id HAVING COUNT(*)>1) duplicate) AS gaps
+            """),"gaps");
+        // 3. 指纹按原事件解析器校验。主键分页仅持有当前批的数据。
+        long cursor = 0;
+        while (true) {
+            var page = db.rows("""
+                SELECT x.id,x.event_id,x.aggregate_id,x.aggregate_revision,x.payload_json,
+                       c.aggregate_id AS consumed_order,c.payload_sha256,o.status AS order_status
+                FROM fg_business_outbox x JOIN fg_order o ON o.id=x.aggregate_id
+                LEFT JOIN fg_business_event_consumed c ON c.event_id=x.event_id
+                WHERE x.id>? ORDER BY x.id LIMIT 256
+                """,cursor);
+            for (var row : page) {
+                cursor = n(row,"id");
+                try {
+                    var event = CommerceEvent.parse(s(row,"payload_json"));
+                    boolean consumed = row.get("consumed_order")!=null;
+                    if (!event.eventId().equals(row.get("event_id")) || event.orderId()!=n(row,"aggregate_id")
+                            || event.orderVersion()!=n(row,"aggregate_revision")
+                            || (consumed && (event.orderId()!=n(row,"consumed_order")
+                                || !event.fingerprint().equals(row.get("payload_sha256"))))
+                            || (!consumed && "FULFILLED".equals(row.get("order_status")))) gaps++;
+                } catch (IllegalArgumentException invalid) {
+                    gaps++;
+                }
+            }
+            if (page.size()<256) break;
+        }
+        long pending = n(counts,"pending"), review = n(counts,"review");
+        boolean current = !day.isBefore(asOf.atZone(java.time.ZoneOffset.UTC).toLocalDate());
+        return Map.ofEntries(Map.entry("status",gaps>0?"INTEGRITY_GAP":review>0?"REVIEW":pending>0?"PENDING":current?"PROVISIONAL":"MATCH"),
+                Map.entry("dayUtc",day.toString()),Map.entry("scope","全局订单完整性，不作为按日资金结算"),
+                Map.entry("checked",n(counts,"orders")),Map.entry("complete",true),Map.entry("asOfUtc",asOf),
+                Map.entry("orders",n(counts,"orders")),Map.entry("integrityGaps",gaps),
+                Map.entry("paidPending",pending),Map.entry("review",review),Map.entry("simulationOnly",true));
+    }
 }

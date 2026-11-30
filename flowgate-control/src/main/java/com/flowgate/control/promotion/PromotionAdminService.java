@@ -55,22 +55,86 @@ public class PromotionAdminService {
             if(action.equals("publish")&&!"DRAFT".equals(before)||action.equals("resume")&&!Set.of("PAUSED","REBUILDING").contains(before)||action.equals("rebuild")&&Set.of("DRAFT","ENDED").contains(before))throw new ApiFailure(409,"PROMOTION_STATE_CONFLICT","活动状态不支持该操作");
             if(!db.nowUtc().isBefore(OrderService.instant(row,"ends_at")))throw new ApiFailure(409,"PROMOTION_ENDED","活动已经结束");market.paidOffer(n(row,"sku_id"));
             try{var template=rabbit.getIfAvailable();if(template==null)throw new IllegalStateException();template.execute(channel->{var info=channel.queueDeclarePassive(PromotionIntentRabbitConfiguration.QUEUE);channel.queueDeclarePassive(PromotionIntentRabbitConfiguration.RETRY);channel.queueDeclarePassive(PromotionIntentRabbitConfiguration.POISON);if(info.getConsumerCount()<1)throw new IllegalStateException();return true;});}catch(RuntimeException unavailable){throw new ApiFailure(503,"PROMOTION_WORKER_NOT_READY","活动消息队列或消费者尚未就绪");}
-            String target="rebuild".equals(action)&&Set.of("PAUSED","REBUILDING").contains(before)?"PAUSED":db.nowUtc().isBefore(OrderService.instant(row,"begins_at"))?"READY":"RUNNING";return gate.rebuild(id,actor,target);
+            String target="rebuild".equals(action)&&Set.of("PAUSED","REBUILDING").contains(before)?"PAUSED":db.nowUtc().isBefore(OrderService.instant(row,"begins_at"))?"READY":"RUNNING";return gate.rebuild(id,actor,target,n(row,"version"));
         }
         if(!Set.of("pause","end").contains(action))throw new ApiFailure(404,"NOT_FOUND","活动操作不存在");String target=action.equals("pause")?"PAUSED":"ENDED";
         var changed=tx.execute(status->{var current=db.need("SELECT * FROM fg_promotion WHERE id=? FOR UPDATE",id);if(Set.of("DRAFT","ENDED","REBUILDING").contains(s(current,"status")))throw new ApiFailure(409,"PROMOTION_STATE_CONFLICT","活动状态已变化");db.update("UPDATE fg_promotion SET status=?,version=version+1 WHERE id=?",target,id);audit.record(actor,"STATE_PROMOTION","promotion",Long.toString(id),null,target);cache.invalidateAfterCommit();return db.need("SELECT * FROM fg_promotion WHERE id=?",id);});gate.close(id,n(changed,"epoch"));return changed;
     }
     public Map<String,Object> queues(){try{var template=rabbit.getIfAvailable();if(template==null)throw new IllegalStateException();return template.execute(channel->{var main=channel.queueDeclarePassive(PromotionIntentRabbitConfiguration.QUEUE);var retry=channel.queueDeclarePassive(PromotionIntentRabbitConfiguration.RETRY);var poison=channel.queueDeclarePassive(PromotionIntentRabbitConfiguration.POISON);return Map.<String,Object>of("status","OBSERVED","pending",main.getMessageCount(),"consumers",main.getConsumerCount(),"retry",retry.getMessageCount(),"poison",poison.getMessageCount());});}catch(RuntimeException unavailable){return Map.of("status","UNKNOWN");}}
     private String publicSql(){return "SELECT p.id,p.name,p.api_id,p.sku_id,p.period_yyyymm,p.quota_units,p.sku_price_cents,p.promo_price_cents,p.currency,p.begins_at,p.ends_at,p.status,p.epoch,p.version,s.total_stock,l.title FROM fg_promotion p JOIN fg_promo_stock s ON s.promotion_id=p.id JOIN fg_api_sku sku ON sku.id=p.sku_id JOIN fg_api_listing l ON l.id=sku.listing_id ";}
-    public Object publicList(){if(!ready.available())return List.of();return cache.get("promotions:list",4,1,true,()->db.rows(publicSql()+"WHERE p.status<>'DRAFT' ORDER BY p.id DESC LIMIT 20").stream().map(this::publicProjection).toList());}
+    public Object publicList(String group, long beforeId, int limit) {
+        require(beforeId>0 && limit>=1 && limit<=20,"VALIDATION_ERROR","活动游标或页大小无效");
+        String live = "(p.status='RUNNING' AND p.begins_at<=UTC_TIMESTAMP(3) AND p.ends_at>UTC_TIMESTAMP(3))";
+        String upcoming = "(p.status='READY' AND p.begins_at>UTC_TIMESTAMP(3))";
+        String where = switch (group) {
+            case "all" -> "TRUE";
+            case "live" -> live;
+            case "upcoming" -> upcoming;
+            case "history" -> "NOT ("+live+" OR "+upcoming+")";
+            default -> throw new IllegalArgumentException("UNKNOWN_PROMOTION_GROUP");
+        };
+        if (!ready.available()) return List.of();
+        var order = "all".equals(group) ? "CASE WHEN "+live+" THEN 0 WHEN "+upcoming+" THEN 1 ELSE 2 END,p.id DESC" : "p.id DESC";
+        java.util.function.Supplier<Object> query = () -> db.rows(publicSql()
+                +"WHERE p.status<>'DRAFT' AND p.id<? AND "+where+" ORDER BY "+order+" LIMIT ?",beforeId,limit)
+                .stream().map(this::publicProjection).toList();
+        return beforeId==Long.MAX_VALUE ? cache.get("promotions:list:"+group+":"+limit,4,1,true,query) : query.get();
+    }
     public Map<String,Object> publicDetail(long id){ready.require();id(id);return (Map<String,Object>)cache.get("promotions:detail:"+id,4,1,true,()->publicProjection(db.need(publicSql()+"WHERE p.id=? AND p.status<>'DRAFT'",id)));}
     private Map<String,Object> publicProjection(Map<String,Object> row){var view=new LinkedHashMap<>(row);view.put("begins_at",OrderService.instant(row,"begins_at").toString());view.put("ends_at",OrderService.instant(row,"ends_at").toString());return view;}
-    @Scheduled(fixedDelay=30000) public void maintain(){if(!ready.available())return;try{
-        // 2. 时钟推进不是准入权威；受理事务仍校验DB UTC。软库存保守耗尽在租约过后节流重建。
-        db.update("UPDATE fg_promotion SET status='RUNNING',version=version+1 WHERE status='READY' AND begins_at<=UTC_TIMESTAMP(3) AND ends_at>UTC_TIMESTAMP(3)");
-        for(var row:db.rows("SELECT p.*,s.total_stock-s.reserved-s.sold available FROM fg_promotion p JOIN fg_promo_stock s ON s.promotion_id=p.id WHERE p.status IN ('READY','RUNNING') ORDER BY p.id LIMIT 20")){
-            long id=n(row,"id");if(!db.nowUtc().isBefore(OrderService.instant(row,"ends_at"))){db.update("UPDATE fg_promotion SET status='ENDED',version=version+1 WHERE id=? AND status IN ('READY','RUNNING')",id);gate.close(id,n(row,"epoch"));cache.invalidate();}
-            else if(gate.staleOrExhausted(id,n(row,"available")))gate.rebuild(id,0,db.nowUtc().isBefore(OrderService.instant(row,"begins_at"))?"READY":"RUNNING");
+    private long maintenanceCursor;
+
+    @Scheduled(fixedDelay=30000)
+    public void maintain() {
+        if (!ready.available()) return;
+        List<Map<String,Object>> batch;
+        Instant now;
+        try {
+            now = db.nowUtc();
+            batch = db.rows("""
+                SELECT p.*,s.total_stock-s.reserved-s.sold available
+                FROM fg_promotion p JOIN fg_promo_stock s ON s.promotion_id=p.id
+                WHERE p.id>? AND p.status IN ('READY','RUNNING') ORDER BY p.id LIMIT 20
+                """, maintenanceCursor);
+        } catch (RuntimeException unavailable) {
+            org.slf4j.LoggerFactory.getLogger(getClass()).warn("PROMOTION_MAINTENANCE_SCAN_PENDING");
+            return;
         }
-    }catch(RuntimeException unavailable){org.slf4j.LoggerFactory.getLogger(getClass()).warn("PROMOTION_MAINTENANCE_PENDING");}}
+        maintenanceCursor = batch.size() < 20 ? 0 : n(batch.get(batch.size()-1), "id");
+        for (var row : batch) {
+            try {
+                maintainOne(row, now);
+            } catch (RuntimeException failure) {
+                org.slf4j.LoggerFactory.getLogger(getClass()).warn(
+                        "PROMOTION_MAINTENANCE_PENDING promotionId={} reason={}", row.get("id"),
+                        failure instanceof ApiFailure api ? api.code : failure.getClass().getSimpleName());
+            }
+        }
+    }
+
+    private void maintainOne(Map<String,Object> row, Instant now) {
+        long id = n(row,"id"), version = n(row,"version");
+        // 1. 扫描结果只决定候选。CAS 避免覆盖另一节点或管理员的状态变更。
+        if (!now.isBefore(OrderService.instant(row,"ends_at"))) {
+            if (db.update("""
+                    UPDATE fg_promotion SET status='ENDED',version=version+1
+                    WHERE id=? AND version=? AND ends_at<=UTC_TIMESTAMP(3)
+                    """, id, version) == 1) {
+                gate.close(id,n(row,"epoch"));
+                cache.invalidate();
+            }
+            return;
+        }
+        String target = now.isBefore(OrderService.instant(row,"begins_at")) ? "READY" : "RUNNING";
+        // 2. 重建的独占锁内复核扫描版本；旧游标不能重新开放已暂停的活动。
+        if (gate.staleOrExhausted(id,n(row,"available"))) {
+            gate.rebuild(id,0,target,version);
+        } else if ("RUNNING".equals(target) && "READY".equals(s(row,"status"))
+                && db.update("""
+                    UPDATE fg_promotion SET status='RUNNING',version=version+1
+                    WHERE id=? AND version=? AND begins_at<=UTC_TIMESTAMP(3) AND ends_at>UTC_TIMESTAMP(3)
+                    """, id, version) == 1) {
+            cache.invalidate();
+        }
+    }
 }

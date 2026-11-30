@@ -17,6 +17,70 @@ public class MessagingDiagnosticsController {
         @Qualifier("legacyUsageRabbitTemplate") ObjectProvider<RabbitTemplate> legacy) {
         this.db=db;this.api=api;this.legacy=legacy;
     }
+    private record EventChain(String outbox, String consumed, String business, String result, String replayAfter) {}
+    private static final Map<String,EventChain> EVENT_CHAINS = Map.of(
+            "legacy", new EventChain("fg_outbox_event","fg_consumed_event",
+                    "JSON_UNQUOTE(JSON_EXTRACT(o.payload_json,'$.chargeId'))","NULL",
+                    "TIMESTAMPADD(SECOND, :grace, o.next_attempt_at)"),
+            "usage", new EventChain("fg_api_usage_outbox","fg_api_consumed_event","o.charge_id","NULL","o.next_attempt_at"),
+            "commerce", new EventChain("fg_business_outbox","fg_business_event_consumed","o.aggregate_id","c.result","o.next_attempt_at"),
+            "promotion", new EventChain("fg_promo_outbox","fg_promo_event_consumed","o.intent_id","c.result",
+                    "TIMESTAMPADD(SECOND,300,o.next_attempt_at)"));
+    @org.springframework.beans.factory.annotation.Value("${flowgate.async.replay-grace-seconds:300}")
+    private int legacyGrace;
+
+    @GetMapping("/admin/messaging/events")
+    public Object events(@RequestParam String chain, @RequestParam(defaultValue="0") long afterId,
+            @RequestParam(defaultValue="20") int limit, @RequestParam(required=false) String eventId,
+            @RequestParam(required=false) String businessId, @RequestParam(required=false) String state) {
+        com.flowgate.control.service.BusinessInputs.page(afterId,limit);
+        var spec = EVENT_CHAINS.get(chain);
+        if (spec==null) throw new IllegalArgumentException("UNKNOWN_EVENT_CHAIN");
+        if (eventId!=null && !UUID.fromString(eventId).toString().equals(eventId))
+            throw new IllegalArgumentException("INVALID_EVENT_ID");
+        // 1. 业务标识按链解释为 chargeId、订单 ID 或意图 ID，SQL 结构由服务端固定。
+        Object business = businessId;
+        if (businessId!=null) {
+            if ("legacy".equals(chain) || "usage".equals(chain)) {
+                if (!UUID.fromString(businessId).toString().equals(businessId)) throw new IllegalArgumentException("INVALID_CHARGE_ID");
+            } else {
+                business = Long.parseLong(businessId);
+                if ((long)business<=0) throw new IllegalArgumentException("INVALID_BUSINESS_ID");
+            }
+        }
+        String exhausted = "o.status='FAILED' AND o.attempt_count>=8 AND c.event_id IS NULL";
+        String promotable = "promotion".equals(chain) ? " OR ("+exhausted+")" : "";
+        String grace = spec.replayAfter.replace(":grace",Integer.toString(legacyGrace));
+        String eligible = "c.event_id IS NULL AND o.lease_owner IS NULL AND o.lease_until IS NULL AND "
+                + "(o.status='SENT'"+promotable+") AND "+grace+"<=UTC_TIMESTAMP(3)";
+        List<Object> params = new ArrayList<>();
+        params.add(afterId);
+        StringBuilder where = new StringBuilder(" WHERE o.id>?");
+        if (eventId!=null) { where.append(" AND o.event_id=?"); params.add(eventId); }
+        if (business!=null) { where.append(" AND ").append(spec.business).append("=?"); params.add(business); }
+        if (state!=null) {
+            switch (state) {
+                case "REPLAY_CANDIDATE" -> where.append(" AND (").append(eligible).append(")");
+                case "RETRY_EXHAUSTED" -> where.append(" AND ").append("promotion".equals(chain)?exhausted:"FALSE");
+                case "CONSUMED" -> where.append(" AND c.event_id IS NOT NULL");
+                case "NEW","SENT","LEASED","IN_FLIGHT","FAILED","FAILED_PERMANENT" -> {
+                    where.append(" AND o.status=?"); params.add(state);
+                }
+                default -> throw new IllegalArgumentException("INVALID_EVENT_STATUS");
+            }
+        }
+        params.add(limit);
+        String display = "promotion".equals(chain) ? "CASE WHEN "+exhausted+" THEN 'RETRY_EXHAUSTED' ELSE o.status END" : "o.status";
+        // 2. 候选只表示数据库时间已到。写入口复核进程冷却、原事件、权限与 CAS。
+        return db.rows("""
+            SELECT o.id,o.event_id,%s AS business_id,o.status AS raw_status,%s AS status,
+                   o.attempt_count,o.last_error_code,c.consumed_at,%s AS consumer_result,
+                   %s AS replay_available_at,(%s) AS replay_candidate
+            FROM %s o LEFT JOIN %s c ON c.event_id=o.event_id
+            """.formatted(spec.business,display,spec.result,grace,eligible,spec.outbox,spec.consumed)
+                +where+" ORDER BY o.id LIMIT ?",params.toArray());
+    }
+
     @GetMapping("/admin/messaging/diagnostics")
     public Object diagnostics() {
         var chains=new ArrayList<Map<String,Object>>();

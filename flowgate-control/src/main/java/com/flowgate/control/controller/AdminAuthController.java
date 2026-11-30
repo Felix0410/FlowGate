@@ -15,7 +15,10 @@ public class AdminAuthController {
     public record Login(String username, String password) {}
     public record Caller(String username, List<String> scopes) {}
     @PostMapping("/admin/auth/login")
-    public Object login(@RequestBody Login input) { return identity.login(input.username(), input.password()); }
+    public Object login(@RequestBody Login input, HttpServletRequest request) {
+        identity.limitAdminLogin(request.getRemoteAddr(), input.username());
+        return identity.login(input.username(), input.password());
+    }
     @PostMapping("/admin/auth/logout") @ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT)
     public void logout(HttpServletRequest request) { identity.logout((String)request.getAttribute("token")); }
     @PostMapping("/admin/callers") @ResponseStatus(org.springframework.http.HttpStatus.CREATED)
