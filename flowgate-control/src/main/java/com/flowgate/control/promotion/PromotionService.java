@@ -220,6 +220,7 @@ public class PromotionService {
                OR (i.status IN ('ORDER_READY','PAID','CLOSED','REFUNDED') AND o.id IS NULL)
                OR (i.status='ACCEPTED' AND NOT COALESCE(k.state='HELD' AND k.holder_type='PROMO' AND k.holder_id=i.id,FALSE))
                OR (i.status='ORDER_READY' AND NOT COALESCE(k.state='HELD' AND k.holder_type='ORDER' AND k.holder_id=o.id,FALSE))
+               OR (i.status<>'ACCEPTED' AND COALESCE(k.holder_type='PROMO' AND k.holder_id=i.id,FALSE))
                OR (i.status='ORDER_READY' AND o.status<>'PENDING_PAYMENT')
                OR (i.status='CLOSED' AND o.status NOT IN ('CANCELLED','CLOSED_TIMEOUT'))
                OR (i.status='REFUNDED' AND o.status<>'REFUNDED')
@@ -248,6 +249,10 @@ public class PromotionService {
             """,promotion);
         long reserved=n(totals,"reserved"), sold=n(totals,"sold"), gaps=n(totals,"gaps");
         if (reserved!=n(stock,"reserved") || sold!=n(stock,"sold")) gaps++;
+        gaps += n(db.need("""
+            SELECT COUNT(*) gaps FROM fg_promo_purchase_intent i JOIN fg_order o ON o.promo_intent_id=i.id
+            WHERE i.promotion_id=? AND NOT (i.order_id <=> o.id)
+            """,promotion),"gaps");
         // 2. 批量核对每个 Intent 的原事件与消费结果；退款不减少累计 sold。
         long cursor = 0;
         while (true) {

@@ -64,8 +64,9 @@ async function detail(id) {
 }
 const promoStatus = status => ({DRAFT:'草稿',READY:'即将开始',RUNNING:'进行中',PAUSED:'已暂停',REBUILDING:'正在恢复',ENDED:'已结束',ACCEPTED:'已受理，等待创建订单',ORDER_READY:'订单已生成，等待付款',PAID:'已模拟付款',CLOSED:'订单已关闭',EXPIRED:'创单已超时',REFUNDED:'已模拟退款',NOT_ACCEPTED:'尚未受理'})[status] || status;
 async function promotionsPage() {
-  const sections = await Promise.all([['live','进行中'],['upcoming','即将开始'],['history','其他已发布活动']]
-    .map(async ([group,label]) => {
+  const sections = [];
+  // 按展示顺序首次读取，避免冷缓存时同一页面占满 Control 的回源许可。
+  for (const [group,label] of [['live','进行中'],['upcoming','即将开始'],['history','其他已发布活动']]) {
       const body = el('div');
       const load = async (before = '') => {
         try {
@@ -81,8 +82,8 @@ async function promotionsPage() {
         }
       };
       await load();
-      return el('section',{},el('h2',{},label),body);
-    }));
+      sections.push(el('section',{},el('h2',{},label),body));
+  }
   return el('div',{},heading('限时套餐','活动价按固定 UTC 月生效。'), sections, action('刷新活动',render));
 }
 async function promotionPage(id,ticket){const p=await api.request('/promotions/'+id),apps=user?await appPage(0):[],mine=user?await api.request('/promotions/'+id+'/my-claim'):null;const content=el('div',{},heading(p.name,p.title),el('section',{class:'card'},el('p',{},promoStatus(p.status)+' · UTC月 '+p.period_yyyymm),el('h2',{},money(p.promo_price_cents)+' · '+p.quota_units+' 单位'),el('p',{},'原价 '+money(p.sku_price_cents)+'；活动总名额 '+p.total_stock+'，总名额不代表实时余量。'),el('p',{},'UTC '+p.begins_at+' 至 '+p.ends_at),message('每人每场限受理一次；同一应用/API/月不能同时持有免费权益、普通订单或其他活动名额。'),!user?link('登录后抢购','#login'):null));
