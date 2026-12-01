@@ -12,12 +12,12 @@ from v12_e4_arrival import run
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--owner', required=True)
-a = parser.parse_args()
+args = parser.parse_args()
 lab = Lab(authenticate=False)
-assert lab.state['owner'] == a.owner and lab.state['project'] != 'flowgate-local'
+assert lab.state['owner'] == args.owner and lab.state['project'] != 'flowgate-local'
 lab.admin = lab.login()
 fixture = json.loads((lab.work / 'e4-bench.json').read_text())
-assert fixture['owner'] == a.owner
+assert fixture['owner'] == args.owner
 gateways = fixture['gateways']
 routes = {(group, kind): row for group, kind, row in fixture['routes']}
 broker = lab.container('rabbitmq')
@@ -94,7 +94,7 @@ c.command(['docker','stop','-t','3',broker], timeout=20)
 try:
     for name in ('V11','V12'):
         route = routes['METERED_'+name,'fast']['path']
-        _, report = run(lambda n:(gateways[n%2]+route,app_tokens[name]),100,200,24)
+        _, report = run(lambda n:(gateways[n%2]+route,app_tokens[name]),40,200,64)
         assert report['counts']=={'200':200},report
         traffic[name]=report
     for i, order in enumerate(orders):
@@ -110,6 +110,7 @@ try:
 finally:
     restarted = time.monotonic()
     c.command(['docker','start',broker], timeout=25)
+    lab.wait(lambda: c.rabbit_probe(lab.env,lab.state['project'],args.owner),'Rabbit connectivity restored',60)
 
 samples = []
 first = {}

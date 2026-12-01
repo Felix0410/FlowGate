@@ -1,0 +1,229 @@
+{
+  "before": {
+    "V11": [
+      14903,
+      14903,
+      14903,
+      14903
+    ],
+    "V12": [
+      14964,
+      14964,
+      14964,
+      14964
+    ]
+  },
+  "after": {
+    "V11": [
+      23903,
+      23903,
+      23903,
+      23903
+    ],
+    "V12": [
+      23964,
+      23964,
+      23964,
+      23964
+    ]
+  },
+  "appCacheMiss": {
+    "planned": 600,
+    "sent": 600,
+    "completed": 600,
+    "success": 0,
+    "plannedRps": 120,
+    "actualSentRps": 119.98066311646106,
+    "maxInflight": 32,
+    "observedPeakInflight": 3,
+    "counts": {
+      "401:INVALID_CALLER": 600
+    },
+    "elapsedSeconds": 4.994592916999999,
+    "completedQps": 120.1299104793489,
+    "successQps": 0.0,
+    "successLatencyMs": {
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "completedLatencyMs": {
+      "p50": 2.5603750000007253,
+      "p95": 8.012708999999951,
+      "p99": 13.132667000000708
+    },
+    "dispatchLagMs": {
+      "p50": 1.3427496666666983,
+      "p95": 3.539417000000711,
+      "p99": 6.041249666665749
+    },
+    "expectedBusinessRejections": 600,
+    "unexpectedErrors": 0,
+    "redisBefore": "# Commandstats\ncmdstat_info:calls=26,usec=624,usec_per_call=24.00,rejected_calls=0,failed_calls=0\ncmdstat_set:calls=128,usec=816,usec_per_call=6.38,rejected_calls=0,failed_calls=0\ncmdstat_auth:calls=528,usec=2135,usec_per_call=4.04,rejected_calls=0,failed_calls=0\ncmdstat_get:calls=21760,usec=75934,usec_per_call=3.49,rejected_calls=0,failed_calls=0\ncmdstat_del:calls=10,usec=25,usec_per_call=2.50,rejected_calls=0,failed_calls=0\ncmdstat_time:calls=20594,usec=19374,usec_per_call=0.94,rejected_calls=0,failed_calls=0\ncmdstat_hmget:calls=20594,usec=64769,usec_per_call=3.15,rejected_calls=0,failed_calls=0\ncmdstat_hset:calls=20594,usec=53355,usec_per_call=2.59,rejected_calls=0,failed_calls=0\ncmdstat_mget:calls=133,usec=571,usec_per_call=4.29,rejected_calls=0,failed_calls=0\ncmdstat_expire:calls=20659,usec=58133,usec_per_call=2.81,rejected_calls=0,failed_calls=0\ncmdstat_incr:calls=165,usec=766,usec_per_call=4.64,rejected_calls=0,failed_calls=0\ncmdstat_client|setinfo:calls=50,usec=38,usec_per_call=0.76,rejected_calls=0,failed_calls=0\ncmdstat_decr:calls=16,usec=26,usec_per_call=1.62,rejected_calls=0,failed_calls=0\ncmdstat_psetex:calls=32,usec=88,usec_per_call=2.75,rejected_calls=0,failed_calls=0\ncmdstat_exists:calls=16,usec=6,usec_per_call=0.38,rejected_calls=0,failed_calls=0\ncmdstat_eval:calls=10,usec=958,usec_per_call=95.80,rejected_calls=0,failed_calls=0\ncmdstat_evalsha:calls=20805,usec=954844,usec_per_call=45.89,rejected_calls=0,failed_calls=10\ncmdstat_hello:calls=25,usec=191,usec_per_call=7.64,rejected_calls=0,failed_calls=0\ncmdstat_ping:calls=556,usec=246,usec_per_call=0.44,rejected_calls=0,failed_calls=0",
+    "redisAfter": "# Commandstats\ncmdstat_info:calls=27,usec=689,usec_per_call=25.52,rejected_calls=0,failed_calls=0\ncmdstat_set:calls=128,usec=816,usec_per_call=6.38,rejected_calls=0,failed_calls=0\ncmdstat_auth:calls=532,usec=2148,usec_per_call=4.04,rejected_calls=0,failed_calls=0\ncmdstat_get:calls=22360,usec=77398,usec_per_call=3.46,rejected_calls=0,failed_calls=0\ncmdstat_del:calls=10,usec=25,usec_per_call=2.50,rejected_calls=0,failed_calls=0\ncmdstat_time:calls=20594,usec=19374,usec_per_call=0.94,rejected_calls=0,failed_calls=0\ncmdstat_hmget:calls=20594,usec=64769,usec_per_call=3.15,rejected_calls=0,failed_calls=0\ncmdstat_hset:calls=20594,usec=53355,usec_per_call=2.59,rejected_calls=0,failed_calls=0\ncmdstat_mget:calls=133,usec=571,usec_per_call=4.29,rejected_calls=0,failed_calls=0\ncmdstat_expire:calls=20659,usec=58133,usec_per_call=2.81,rejected_calls=0,failed_calls=0\ncmdstat_incr:calls=165,usec=766,usec_per_call=4.64,rejected_calls=0,failed_calls=0\ncmdstat_client|setinfo:calls=50,usec=38,usec_per_call=0.76,rejected_calls=0,failed_calls=0\ncmdstat_decr:calls=16,usec=26,usec_per_call=1.62,rejected_calls=0,failed_calls=0\ncmdstat_psetex:calls=32,usec=88,usec_per_call=2.75,rejected_calls=0,failed_calls=0\ncmdstat_exists:calls=16,usec=6,usec_per_call=0.38,rejected_calls=0,failed_calls=0\ncmdstat_eval:calls=10,usec=958,usec_per_call=95.80,rejected_calls=0,failed_calls=0\ncmdstat_evalsha:calls=20805,usec=954844,usec_per_call=45.89,rejected_calls=0,failed_calls=10\ncmdstat_hello:calls=25,usec=191,usec_per_call=7.64,rejected_calls=0,failed_calls=0\ncmdstat_ping:calls=559,usec=248,usec_per_call=0.44,rejected_calls=0,failed_calls=0"
+  },
+  "hot": {
+    "planned": 100,
+    "sent": 100,
+    "completed": 100,
+    "success": 5,
+    "plannedRps": 200,
+    "actualSentRps": 199.69448421349054,
+    "maxInflight": 64,
+    "observedPeakInflight": 31,
+    "counts": {
+      "200": 5,
+      "429:QUOTA_EXHAUSTED": 95
+    },
+    "elapsedSeconds": 0.6774505840000007,
+    "completedQps": 147.61224266654392,
+    "successQps": 7.380612133327197,
+    "successLatencyMs": {
+      "p50": 27.294290999998694,
+      "p95": 33.934709000000396,
+      "p99": 33.934709000000396
+    },
+    "completedLatencyMs": {
+      "p50": 117.2711660000001,
+      "p95": 173.57904200000007,
+      "p99": 196.69087499999804
+    },
+    "dispatchLagMs": {
+      "p50": 0.7743340000008203,
+      "p95": 1.264500000001334,
+      "p99": 2.0391249999995864
+    },
+    "expectedBusinessRejections": 95,
+    "unexpectedErrors": 0,
+    "mode": "single-hot-app",
+    "remainingByApp": {
+      "80": "0"
+    }
+  },
+  "many": {
+    "planned": 100,
+    "sent": 100,
+    "completed": 100,
+    "success": 40,
+    "plannedRps": 200,
+    "actualSentRps": 199.62309522711686,
+    "maxInflight": 64,
+    "observedPeakInflight": 7,
+    "counts": {
+      "200": 40,
+      "429:QUOTA_EXHAUSTED": 60
+    },
+    "elapsedSeconds": 0.5114806670000007,
+    "completedQps": 195.5108109687357,
+    "successQps": 78.20432438749428,
+    "successLatencyMs": {
+      "p50": 24.809375000000244,
+      "p95": 32.653625000001796,
+      "p99": 34.22575000000094
+    },
+    "completedLatencyMs": {
+      "p50": 16.2467919999969,
+      "p95": 31.72512499999769,
+      "p99": 32.955709000003
+    },
+    "dispatchLagMs": {
+      "p50": 0.4693749999979957,
+      "p95": 1.2710419999990563,
+      "p99": 1.4324170000001857
+    },
+    "expectedBusinessRejections": 60,
+    "unexpectedErrors": 0,
+    "mode": "eight-parallel-apps",
+    "remainingByApp": {
+      "81": "0",
+      "82": "0",
+      "83": "0",
+      "84": "0",
+      "85": "0",
+      "86": "0",
+      "87": "0",
+      "88": "0"
+    }
+  },
+  "mixed": {
+    "planned": 36000,
+    "sent": 36000,
+    "completed": 36000,
+    "success": 36000,
+    "plannedRps": 120,
+    "actualSentRps": 119.99751095189576,
+    "maxInflight": 96,
+    "observedPeakInflight": 17,
+    "counts": {
+      "200": 36000
+    },
+    "elapsedSeconds": 300.12054995899996,
+    "completedQps": 119.95179938500722,
+    "successQps": 119.95179938500722,
+    "successLatencyMs": {
+      "p50": 11.849584000003688,
+      "p95": 31.825374999996825,
+      "p99": 54.41541699999419
+    },
+    "completedLatencyMs": {
+      "p50": 11.849584000003688,
+      "p95": 31.825374999996825,
+      "p99": 54.41541699999419
+    },
+    "dispatchLagMs": {
+      "p50": 0.7944166666646879,
+      "p95": 2.1849583333164446,
+      "p99": 5.6760423332775645
+    }
+  },
+  "rateLimit": {
+    "planned": 24,
+    "sent": 24,
+    "completed": 24,
+    "success": 4,
+    "plannedRps": 400,
+    "actualSentRps": 396.88609782418405,
+    "maxInflight": 16,
+    "observedPeakInflight": 3,
+    "counts": {
+      "200": 4,
+      "429:RATE_LIMITED": 20
+    },
+    "elapsedSeconds": 0.060680417000000375,
+    "completedQps": 395.51475066494436,
+    "successQps": 65.91912511082406,
+    "successLatencyMs": {
+      "p50": 4.328957999994998,
+      "p95": 5.381708000001595,
+      "p99": 5.381708000001595
+    },
+    "completedLatencyMs": {
+      "p50": 2.6129170000004365,
+      "p95": 5.162916999999823,
+      "p99": 5.381708000001595
+    },
+    "dispatchLagMs": {
+      "p50": 0.5472500000038849,
+      "p95": 1.1552080000072351,
+      "p99": 1.5852080000087199
+    }
+  },
+  "release": {
+    "version": 8,
+    "elapsedSeconds": 4.1787738750000045
+  },
+  "rollback": {
+    "version": 9,
+    "elapsedSeconds": 4.704960708999998
+  },
+  "beforeResources": {
+    "ps": "30852   0:24.93 519312\n30902   0:19.52 447488\n30950   0:18.59 424320\n96138   0:33.32 225056\n96255   1:23.06 397904\n",
+    "mysql": "Innodb_row_lock_time\t66459\nInnodb_row_lock_waits\t2724\nQuestions\t980116\nThreads_running\t2",
+    "redis": "# Stats\ntotal_connections_received:566\ntotal_commands_processed:168526\ninstantaneous_ops_per_sec:0\ntotal_net_input_bytes:5909790\ntotal_net_output_bytes:2580119\ntotal_net_repl_input_bytes:0\ntotal_net_repl_output_bytes:0\ninstantaneous_input_kbps:0.00\ninstantaneous_output_kbps:0.00\ninstantaneous_input_repl_kbps:0.00\ninstantaneous_output_repl_kbps:0.00\nrejected_connections:0\nsync_full:0\nsync_partial_ok:0\nsync_partial_err:0\nexpired_subkeys:0\nexpired_keys:133\nexpired_stale_perc:0.00\nexpired_time_cap_reached_count:0\nexpire_cycle_cpu_milliseconds:65\nevicted_keys:0\nevicted_clients:0\nevicted_scripts:0\ntotal_eviction_exceeded_time:0\ncurrent_eviction_exceeded_time:0\nkeyspace_hits:42470\nkeyspace_misses:1389\npubsub_channels:0\npubsub_patterns:0\npubsubshard_channels:0\nlatest_fork_usec:271\ntotal_forks:9\nmigrate_cached_sockets:0\nslave_expires_tracked_keys:0\nactive_defrag_hits:0\nactive_defrag_misses:0\nactive_defrag_key_hits:0\nactive_defrag_key_misses:0\ntotal_active_defrag_time:0\ncurrent_active_defrag_time:0\ntracking_total_keys:0\ntracking_total_items:0\ntracking_total_prefixes:0\nunexpected_error_replies:0\ntotal_error_replies:10\ndump_payload_sanitizations:0\ntotal_reads_processed:45334\ntotal_writes_processed:44772\nio_threaded_reads_processed:0\nio_threaded_writes_processed:0\nclient_query_buffer_limit_disconnections:0\nclient_output_buffer_limit_disconnections:0\nreply_buffer_shrinks:25\nreply_buffer_expands:0\neventloop_cycles:61483\neventloop_duration_sum:9945350\neventloop_duration_cmd_sum:1039500\ninstantaneous_eventloop_cycles_per_sec:9\ninstantaneous_eventloop_duration_usec:1000\nacl_access_denied_auth:0\nacl_access_denied_cmd:0\nacl_access_denied_key:0\nacl_access_denied_channel:0"
+  },
+  "afterResources": {
+    "ps": "30852   2:09.14 539200\n30902   0:51.58 809840\n30950   1:04.48 447328\n96138   0:40.84 225408\n96255   1:50.09 401872\n",
+    "mysql": "Innodb_row_lock_time\t71466\nInnodb_row_lock_waits\t3263\nQuestions\t1691820\nThreads_running\t2",
+    "redis": "# Stats\ntotal_connections_received:667\ntotal_commands_processed:330952\ninstantaneous_ops_per_sec:320\ntotal_net_input_bytes:13250432\ntotal_net_output_bytes:5819038\ntotal_net_repl_input_bytes:0\ntotal_net_repl_output_bytes:0\ninstantaneous_input_kbps:14.13\ninstantaneous_output_kbps:6.23\ninstantaneous_input_repl_kbps:0.00\ninstantaneous_output_repl_kbps:0.00\nrejected_connections:0\nsync_full:0\nsync_partial_ok:0\nsync_partial_err:0\nexpired_subkeys:0\nexpired_keys:140\nexpired_stale_perc:0.00\nexpired_time_cap_reached_count:0\nexpire_cycle_cpu_milliseconds:76\nevicted_keys:0\nevicted_clients:0\nevicted_scripts:0\ntotal_eviction_exceeded_time:0\ncurrent_eviction_exceeded_time:0\nkeyspace_hits:96707\nkeyspace_misses:1452\npubsub_channels:0\npubsub_patterns:0\npubsubshard_channels:0\nlatest_fork_usec:364\ntotal_forks:14\nmigrate_cached_sockets:0\nslave_expires_tracked_keys:0\nactive_defrag_hits:0\nactive_defrag_misses:0\nactive_defrag_key_hits:0\nactive_defrag_key_misses:0\ntotal_active_defrag_time:0\ncurrent_active_defrag_time:0\ntracking_total_keys:0\ntracking_total_items:0\ntracking_total_prefixes:0\nunexpected_error_replies:0\ntotal_error_replies:10\ndump_payload_sanitizations:0\ntotal_reads_processed:99518\ntotal_writes_processed:98855\nio_threaded_reads_processed:0\nio_threaded_writes_processed:0\nclient_query_buffer_limit_disconnections:0\nclient_output_buffer_limit_disconnections:0\nreply_buffer_shrinks:25\nreply_buffer_expands:0\neventloop_cycles:118258\neventloop_duration_sum:15629667\neventloop_duration_cmd_sum:2582433\ninstantaneous_eventloop_cycles_per_sec:116\ninstantaneous_eventloop_duration_usec:261\nacl_access_denied_auth:0\nacl_access_denied_cmd:0\nacl_access_denied_key:0\nacl_access_denied_channel:0"
+  }
+}

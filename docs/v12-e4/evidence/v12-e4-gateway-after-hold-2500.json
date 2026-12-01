@@ -1,0 +1,60 @@
+{
+  "phase": "after",
+  "baselineSource": "a09a6416c00152b44ad63e7df06a3aa2a5f21ffa",
+  "controlJarSha256": "33d255c6c5f1f3771a3a6fcb2167d7989ce75ac93c6a738ac606660c3dc299a7",
+  "gatewayJarSha256": "bcbb82227c852954b9df209e27cf80ea68648238d7e2b8dd54c2a64003b67c70",
+  "fixtureVersion": 14,
+  "transport": "HTTP/1.1 keep-alive per worker and loopback origin",
+  "qualifyingStage": "zero errors and shed, actual rate >=98% and successful p99 <=50ms over the scheduled stage",
+  "samples": [
+    {
+      "planned": 150000,
+      "sent": 150000,
+      "completed": 150000,
+      "success": 150000,
+      "plannedRps": 2500,
+      "actualSentRps": 2500.012904608278,
+      "maxInflight": 128,
+      "observedPeakInflight": 98,
+      "counts": {
+        "200": 150000
+      },
+      "elapsedSeconds": 60.002251709,
+      "completedQps": 2499.906182312502,
+      "successQps": 2499.906182312502,
+      "successLatencyMs": {
+        "p50": 0.5407500000007559,
+        "p95": 1.7718749999997563,
+        "p99": 8.82579200000011
+      },
+      "completedLatencyMs": {
+        "p50": 0.5407500000007559,
+        "p95": 1.7718749999997563,
+        "p99": 8.82579200000011
+      },
+      "dispatchLagMs": {
+        "p50": 0.1169590000031917,
+        "p95": 0.3401669999973933,
+        "p99": 7.1920419999997875
+      },
+      "name": "hold-PROXY-2500",
+      "groups": [
+        "PROXY"
+      ],
+      "resourcesBefore": {
+        "ps": "46478   0:08.86 145584\n48853   0:26.62 481696\n48933   0:24.94 468768\n54400   0:58.92 860000\n54432   0:31.93 494608\n",
+        "sql": "Innodb_row_lock_time\t113184\nInnodb_row_lock_waits\t4958\nQuestions\t2232731\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.poison\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t2"
+      },
+      "resourcesAfter": {
+        "ps": "46478   0:25.61 250688\n48853   1:01.45 530800\n48933   0:59.05 480720\n54400   0:59.75 860032\n54432   0:32.36 494416\n",
+        "sql": "Innodb_row_lock_time\t113184\nInnodb_row_lock_waits\t4958\nQuestions\t2238460\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.poison\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t2"
+      },
+      "startEpoch": 1796122141.613344,
+      "unexpectedErrors": 0,
+      "expectedBusinessRejections": 0,
+      "admissible": true
+    }
+  ]
+}

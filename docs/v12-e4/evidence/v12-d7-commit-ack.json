@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "promotionId": 12,
+  "intentId": 322,
+  "checks": [
+    "initial real worker transaction COMMIT then real Rabbit Channel closed at basicAck",
+    "broker redelivered on new Channel; one Order/Consumed remains",
+    "real promo retry TTL5sec then duplicate safely consumed",
+    "badJSON retained in separate promo Poison",
+    "B payment/Promo retry routes remain separate"
+  ],
+  "queues": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\tconsumers\nflowgate.commerce.v12.retry\t0\t0\nflowgate.usage.v12.poison\t0\t0\nflowgate.usage.v12.aggregate\t0\t4\nflowgate.commerce.v12.promo.intents\t0\t4\nflowgate.usage.legacy.poison\t0\t0\nflowgate.usage.v12.retry\t0\t0\nflowgate.commerce.v12.orders\t0\t4\nflowgate.commerce.v12.promo.retry\t1\t0\nflowgate.usage.legacy.retry\t0\t0\nflowgate.commerce.v12.poison\t2\t0\nflowgate.usage.legacy.aggregate\t0\t4\nflowgate.commerce.v12.promo.poison\t1\t0",
+  "notExecuted": [
+    "300sec SENT replay cooldown real wait",
+    "full12 retry exhaustion matrix"
+  ],
+  "sourceCommit": "e5dd462d0e6e390b120237fc5587c1f668bed559",
+  "controlJarSha256": "33d255c6c5f1f3771a3a6fcb2167d7989ce75ac93c6a738ac606660c3dc299a7",
+  "owner": "385510ce6e46454895a7528a3979e351",
+  "project": "flowgate-v11-demo-385510ce6e46",
+  "localRuntime": "/private/tmp/flowgate-e4.QZ1tDk/.local/v12-b/20261201t093848-cb6e",
+  "requests": [
+    {
+      "path": "/admin/promotions/1",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/my-developers",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps",
+      "status": 201
+    },
+    {
+      "path": "/portal/api/catalog/apis/1/offers",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/12/publish",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/12/claim",
+      "status": 202
+    }
+  ],
+  "rootEnvUnchanged": true
+}

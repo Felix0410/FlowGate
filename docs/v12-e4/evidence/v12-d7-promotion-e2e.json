@@ -1,0 +1,394 @@
+{
+  "passed": true,
+  "checks": [
+    "202 follows durable Intent/stock/slot/outbox",
+    "same request on other Control returns same Intent",
+    "cross-owner404 and changed request409",
+    "PROMOTION order frozen price100",
+    "ordinary B conflict",
+    "B simulated payment -> unique entitlement -> unused refund keeps sold",
+    "cancel releases reserved",
+    "real pay deadline closer releases reserved",
+    "Redis SCRIPT FLUSH -> EVALSHA fallback actual claim202"
+  ],
+  "promotionIds": [
+    7,
+    8,
+    9,
+    10
+  ],
+  "reconciliation": [
+    {
+      "sold": 1,
+      "promotionId": 7,
+      "intents": 1,
+      "asOfUtc": "2026-12-01T10:30:42.715Z",
+      "available": 2,
+      "expectedReserved": 0,
+      "complete": true,
+      "reserved": 0,
+      "status": "PROVISIONAL",
+      "integrityGaps": 0,
+      "total": 3,
+      "checked": 1,
+      "expectedSold": 1
+    },
+    {
+      "sold": 0,
+      "promotionId": 8,
+      "intents": 1,
+      "asOfUtc": "2026-12-01T10:30:42.725Z",
+      "available": 2,
+      "expectedReserved": 0,
+      "complete": true,
+      "reserved": 0,
+      "status": "PROVISIONAL",
+      "integrityGaps": 0,
+      "total": 2,
+      "checked": 1,
+      "expectedSold": 0
+    },
+    {
+      "sold": 0,
+      "promotionId": 9,
+      "intents": 1,
+      "asOfUtc": "2026-12-01T10:30:42.736Z",
+      "available": 2,
+      "expectedReserved": 0,
+      "complete": true,
+      "reserved": 0,
+      "status": "PROVISIONAL",
+      "integrityGaps": 0,
+      "total": 2,
+      "checked": 1,
+      "expectedSold": 0
+    },
+    {
+      "sold": 0,
+      "promotionId": 10,
+      "intents": 1,
+      "asOfUtc": "2026-12-01T10:30:42.748Z",
+      "available": 0,
+      "expectedReserved": 1,
+      "complete": true,
+      "reserved": 1,
+      "status": "PENDING",
+      "integrityGaps": 0,
+      "total": 1,
+      "checked": 1,
+      "expectedSold": 0
+    }
+  ],
+  "notExecuted": [
+    "real external payments (simulation only)",
+    "owner manual acceptance"
+  ],
+  "sourceCommit": "e5dd462d0e6e390b120237fc5587c1f668bed559",
+  "controlJarSha256": "33d255c6c5f1f3771a3a6fcb2167d7989ce75ac93c6a738ac606660c3dc299a7",
+  "owner": "385510ce6e46454895a7528a3979e351",
+  "project": "flowgate-v11-demo-385510ce6e46",
+  "localRuntime": "/private/tmp/flowgate-e4.QZ1tDk/.local/v12-b/20261201t093848-cb6e",
+  "requests": [
+    {
+      "path": "/portal/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/my-developers",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/catalog/apis/1/offers",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/7/publish",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps",
+      "status": 201
+    },
+    {
+      "path": "/portal/api/promotions/7/claim",
+      "status": 202
+    },
+    {
+      "path": "/portal/api/promotions/7/claim",
+      "status": 202
+    },
+    {
+      "path": "/portal/api/purchase-intents/317",
+      "status": 404
+    },
+    {
+      "path": "/portal/api/promotions/7/claim",
+      "status": 409
+    },
+    {
+      "path": "/portal/api/promotions/7/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/7/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders",
+      "status": 409
+    },
+    {
+      "path": "/portal/api/orders/b9e0b6b2-1626-485b-b96d-38714718041f/simulate-pay",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/b9e0b6b2-1626-485b-b96d-38714718041f",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/b9e0b6b2-1626-485b-b96d-38714718041f",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/b9e0b6b2-1626-485b-b96d-38714718041f",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/b9e0b6b2-1626-485b-b96d-38714718041f/simulate-refund",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/7",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/8/publish",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps",
+      "status": 201
+    },
+    {
+      "path": "/portal/api/promotions/8/claim",
+      "status": 202
+    },
+    {
+      "path": "/portal/api/purchase-intents/318",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/purchase-intents/318",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/purchase-intents/318",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/purchase-intents/318",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/a5a84387-a204-4465-8ef7-892e201f1e70/cancel",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/8",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/9/publish",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps",
+      "status": 201
+    },
+    {
+      "path": "/portal/api/promotions/9/claim",
+      "status": 202
+    },
+    {
+      "path": "/portal/api/purchase-intents/319",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/purchase-intents/319",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/purchase-intents/319",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/purchase-intents/319",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/23f8a820-a315-4905-98e0-e84cadfcc078",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/9",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/10/publish",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps",
+      "status": 201
+    },
+    {
+      "path": "/portal/api/promotions/10/claim",
+      "status": 202
+    },
+    {
+      "path": "/admin/promotions/7/reconciliation",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/8/reconciliation",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/9/reconciliation",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/10/reconciliation",
+      "status": 200
+    }
+  ],
+  "rootEnvUnchanged": true
+}

@@ -1,0 +1,969 @@
+{
+  "pausedBrokerCounts": {
+    "legacy": [
+      200,
+      0,
+      0
+    ],
+    "api": [
+      200,
+      0,
+      0
+    ],
+    "commerce": [
+      12,
+      0,
+      0
+    ],
+    "promotion": [
+      8,
+      0,
+      0
+    ]
+  },
+  "expected": {
+    "legacy": 200,
+    "api": 200,
+    "commerce": 12,
+    "promotion": 8
+  },
+  "usageRequestMetrics": {
+    "V11": {
+      "planned": 200,
+      "sent": 200,
+      "completed": 200,
+      "success": 200,
+      "plannedRps": 40,
+      "actualSentRps": 40.024360827217485,
+      "maxInflight": 64,
+      "observedPeakInflight": 2,
+      "counts": {
+        "200": 200
+      },
+      "elapsedSeconds": 4.992419249999999,
+      "completedQps": 40.060738088052204,
+      "successQps": 40.060738088052204,
+      "successLatencyMs": {
+        "p50": 20.95304199999859,
+        "p95": 29.51404199999974,
+        "p99": 36.700374999999674
+      },
+      "completedLatencyMs": {
+        "p50": 20.95304199999859,
+        "p95": 29.51404199999974,
+        "p99": 36.700374999999674
+      },
+      "dispatchLagMs": {
+        "p50": 2.294833999999746,
+        "p95": 5.062124999999362,
+        "p99": 5.27158399999994
+      }
+    },
+    "V12": {
+      "planned": 200,
+      "sent": 200,
+      "completed": 200,
+      "success": 200,
+      "plannedRps": 40,
+      "actualSentRps": 39.97741875501622,
+      "maxInflight": 64,
+      "observedPeakInflight": 2,
+      "counts": {
+        "200": 200
+      },
+      "elapsedSeconds": 5.002958167000001,
+      "completedQps": 39.97634865692451,
+      "successQps": 39.97634865692451,
+      "successLatencyMs": {
+        "p50": 18.97954100000021,
+        "p95": 31.38608300000101,
+        "p99": 37.22899999999996
+      },
+      "completedLatencyMs": {
+        "p50": 18.97954100000021,
+        "p95": 31.38608300000101,
+        "p99": 37.22899999999996
+      },
+      "dispatchLagMs": {
+        "p50": 2.600875000000613,
+        "p95": 5.122334000001061,
+        "p99": 6.065541999999979
+      }
+    }
+  },
+  "samples": [
+    {
+      "afterRestartSeconds": 6.133801833,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          0,
+          0
+        ],
+        "api": [
+          200,
+          0,
+          0
+        ],
+        "commerce": [
+          12,
+          0,
+          0
+        ],
+        "promotion": [
+          8,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 6.63244375,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          24,
+          0
+        ],
+        "api": [
+          200,
+          0,
+          0
+        ],
+        "commerce": [
+          12,
+          2,
+          0
+        ],
+        "promotion": [
+          8,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 7.148384792000002,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          24,
+          0
+        ],
+        "api": [
+          200,
+          32,
+          0
+        ],
+        "commerce": [
+          12,
+          4,
+          0
+        ],
+        "promotion": [
+          8,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 7.61168275,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          24,
+          0
+        ],
+        "api": [
+          200,
+          32,
+          0
+        ],
+        "commerce": [
+          12,
+          4,
+          0
+        ],
+        "promotion": [
+          8,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 8.133582,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          52,
+          0
+        ],
+        "api": [
+          200,
+          96,
+          0
+        ],
+        "commerce": [
+          12,
+          8,
+          0
+        ],
+        "promotion": [
+          8,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 8.588674791999999,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          52,
+          0
+        ],
+        "api": [
+          200,
+          96,
+          0
+        ],
+        "commerce": [
+          12,
+          8,
+          0
+        ],
+        "promotion": [
+          8,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 9.074718375,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          84,
+          61
+        ],
+        "api": [
+          200,
+          112,
+          95
+        ],
+        "commerce": [
+          12,
+          8,
+          0
+        ],
+        "promotion": [
+          8,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 9.627420791999999,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          84,
+          84
+        ],
+        "api": [
+          200,
+          122,
+          122
+        ],
+        "commerce": [
+          12,
+          8,
+          8
+        ],
+        "promotion": [
+          8,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 10.104252708,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          105,
+          104
+        ],
+        "api": [
+          200,
+          124,
+          124
+        ],
+        "commerce": [
+          12,
+          9,
+          9
+        ],
+        "promotion": [
+          8,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 10.633189583,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          116,
+          116
+        ],
+        "api": [
+          200,
+          176,
+          176
+        ],
+        "commerce": [
+          12,
+          9,
+          9
+        ],
+        "promotion": [
+          8,
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 11.110333333,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          117,
+          116
+        ],
+        "api": [
+          200,
+          176,
+          176
+        ],
+        "commerce": [
+          12,
+          9,
+          9
+        ],
+        "promotion": [
+          8,
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 11.595783916999999,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          160,
+          160
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          9,
+          9
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 12.093486500000001,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          160,
+          160
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          9,
+          9
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 12.588956875000001,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          186,
+          186
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          9,
+          9
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 13.114676458000002,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          190,
+          190
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          9,
+          9
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 13.585232375,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          194,
+          193
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          9,
+          9
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 14.0904205,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          198,
+          198
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          12,
+          12
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 14.564789874999999,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          198,
+          198
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          12,
+          12
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 15.115382292,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          198,
+          198
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          12,
+          12
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 15.614859207999999,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          198,
+          198
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          12,
+          12
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 16.12198425,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          198,
+          198
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          12,
+          12
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 16.608199791999997,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          198,
+          198
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          12,
+          12
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 17.130431625000003,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          198,
+          198
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          12,
+          12
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 17.640002374999998,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          198,
+          198
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          12,
+          12
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 18.143315750000003,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          198,
+          198
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          12,
+          12
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 18.634266375,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          198,
+          198
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          12,
+          12
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 19.124871958000004,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          198,
+          198
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          12,
+          12
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 19.614287125,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          198,
+          198
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          12,
+          12
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 20.138914916999997,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          198,
+          198
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          12,
+          12
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 20.650212958,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          198,
+          198
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          12,
+          12
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 21.155189625000002,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          198,
+          198
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          12,
+          12
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 21.623887542000002,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          198,
+          198
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          12,
+          12
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "afterRestartSeconds": 22.150317333,
+      "createdSentConsumed": {
+        "legacy": [
+          200,
+          200,
+          200
+        ],
+        "api": [
+          200,
+          200,
+          200
+        ],
+        "commerce": [
+          12,
+          12,
+          12
+        ],
+        "promotion": [
+          8,
+          8,
+          8
+        ]
+      }
+    }
+  ],
+  "observedDrainedAfterRestartSeconds": {
+    "api": 11.595783916999999,
+    "promotion": 11.595783916999999,
+    "commerce": 14.0904205,
+    "legacy": 22.150317333
+  },
+  "observedFirstProgressAfterRestartSeconds": {
+    "legacy": 6.63244375,
+    "commerce": 6.63244375,
+    "api": 7.148384792000002,
+    "promotion": 7.148384792000002
+  },
+  "observedPublishedAfterRestartSeconds": {
+    "api": 11.595783916999999,
+    "promotion": 11.595783916999999,
+    "commerce": 14.0904205,
+    "legacy": 22.150317333
+  },
+  "effectivePublishPerSecondIncludingRecovery": {
+    "api": 17.247648061705426,
+    "promotion": 0.6899059224682171,
+    "commerce": 0.8516424332403706,
+    "legacy": 9.029216014979427
+  },
+  "effectiveConsumePerSecondIncludingRecovery": {
+    "api": 17.247648061705426,
+    "promotion": 0.6899059224682171,
+    "commerce": 0.8516424332403706,
+    "legacy": 9.029216014979427
+  },
+  "paymentsFulfilled": 12,
+  "distinctPromotionIntents": 8,
+  "distinctPromotionOrders": 8,
+  "promotionReconciliation": {
+    "reserved": 8,
+    "status": "PROVISIONAL",
+    "integrityGaps": 0,
+    "total": 8,
+    "checked": 8,
+    "expectedSold": 0,
+    "sold": 0,
+    "promotionId": 44,
+    "intents": 8,
+    "asOfUtc": "2026-12-01T10:49:00.340Z",
+    "available": 0,
+    "expectedReserved": 8,
+    "complete": true
+  }
+}

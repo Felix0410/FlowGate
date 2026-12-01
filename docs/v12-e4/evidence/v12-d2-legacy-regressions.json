@@ -1,0 +1,472 @@
+{
+  "passed": true,
+  "exitCode": 0,
+  "checks": [
+    "Free5 dual Gateway100 actual concurrent:5x200/95x429; Ledger5",
+    "internal HTTP100 samecharge -> one Ledger; checksum/units/version conflict409",
+    "real generation rotate/revoke vs stale Redis session; APP/developer suspend no charge",
+    "ADMIN/Portal/APP purpose isolation; OPERATOR/VIEWER read four diagnostics200 and credential writes403",
+    "SSRF endpoints rejected before outbound access",
+    "real CB failure OPEN rejects before debit then HALF_OPEN probe recovers CLOSED",
+    "timeout after debit retains Ledger; rate/concurrency rejection before debit; permit returns",
+    "real client socket cancellation permits subsequent request without refund",
+    "snapshot rollback removes unpublished fault routes on both nodes",
+    "actual MySQL pause metered503, public proxy200; recovered without Ledger rollback"
+  ],
+  "actualConcurrentFree5": {
+    "requests": 100,
+    "passed": 5,
+    "exhausted": 95
+  },
+  "internalSameChargeMessages": 100,
+  "kafkaStarted": false,
+  "notExecuted": [
+    "legacy binary mixed-node live upgrade in this script",
+    "cross-month DB session clock injection",
+    "original Kafka partition pause matrix not applicable"
+  ],
+  "sourceCommit": "e5dd462d0e6e390b120237fc5587c1f668bed559",
+  "controlJarSha256": "33d255c6c5f1f3771a3a6fcb2167d7989ce75ac93c6a738ac606660c3dc299a7",
+  "owner": "385510ce6e46454895a7528a3979e351",
+  "project": "flowgate-v11-demo-385510ce6e46",
+  "localRuntime": "/private/tmp/flowgate-e4.QZ1tDk/.local/v12-b/20261201t093848-cb6e",
+  "requests": [
+    {
+      "path": "/admin/developers",
+      "status": 201
+    },
+    {
+      "path": "/admin/plans",
+      "status": 201
+    },
+    {
+      "path": "/admin/plans",
+      "status": 201
+    },
+    {
+      "path": "/admin/apps",
+      "status": 201
+    },
+    {
+      "path": "/admin/subscriptions",
+      "status": 201
+    },
+    {
+      "path": "/admin/apps/8286/credentials",
+      "status": 200
+    },
+    {
+      "path": "/admin/apps",
+      "status": 201
+    },
+    {
+      "path": "/admin/subscriptions",
+      "status": 201
+    },
+    {
+      "path": "/admin/apps/8287/credentials",
+      "status": 200
+    },
+    {
+      "path": "/admin/releases/current",
+      "status": 200
+    },
+    {
+      "path": "/admin/apps/8287/credentials/rotate",
+      "status": 200
+    },
+    {
+      "path": "/api/v11/legacy/1",
+      "status": 403
+    },
+    {
+      "path": "/api/v11/legacy/1",
+      "status": 200
+    },
+    {
+      "path": "/admin/apps/8287/credentials/revoke",
+      "status": 200
+    },
+    {
+      "path": "/api/v11/legacy/1",
+      "status": 403
+    },
+    {
+      "path": "/admin/apps/8287/credentials/rotate",
+      "status": 200
+    },
+    {
+      "path": "/admin/apps/8287",
+      "status": 200
+    },
+    {
+      "path": "/api/v11/legacy/1",
+      "status": 403
+    },
+    {
+      "path": "/admin/apps/8287",
+      "status": 200
+    },
+    {
+      "path": "/admin/developers/8223",
+      "status": 200
+    },
+    {
+      "path": "/api/v11/legacy/1",
+      "status": 403
+    },
+    {
+      "path": "/admin/developers/8223",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/v11/legacy/1",
+      "status": 401
+    },
+    {
+      "path": "/portal/api/me",
+      "status": 401
+    },
+    {
+      "path": "/internal/quota/charge",
+      "status": 401
+    },
+    {
+      "path": "/admin/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/admin/messaging/diagnostics",
+      "status": 200
+    },
+    {
+      "path": "/admin/apps/8287/credentials",
+      "status": 403
+    },
+    {
+      "path": "/admin/apps/8287/credentials/rotate",
+      "status": 403
+    },
+    {
+      "path": "/admin/apps/8287/credentials/revoke",
+      "status": 403
+    },
+    {
+      "path": "/admin/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/admin/messaging/diagnostics",
+      "status": 200
+    },
+    {
+      "path": "/admin/apps/8287/credentials",
+      "status": 403
+    },
+    {
+      "path": "/admin/apps/8287/credentials/rotate",
+      "status": 403
+    },
+    {
+      "path": "/admin/apps/8287/credentials/revoke",
+      "status": 403
+    },
+    {
+      "path": "/admin/services",
+      "status": 400
+    },
+    {
+      "path": "/admin/services",
+      "status": 400
+    },
+    {
+      "path": "/admin/services",
+      "status": 201
+    },
+    {
+      "path": "/admin/apis",
+      "status": 201
+    },
+    {
+      "path": "/admin/routes",
+      "status": 201
+    },
+    {
+      "path": "/admin/policies",
+      "status": 201
+    },
+    {
+      "path": "/admin/policies/70/bindings",
+      "status": 201
+    },
+    {
+      "path": "/admin/policies",
+      "status": 201
+    },
+    {
+      "path": "/admin/policies/71/bindings",
+      "status": 201
+    },
+    {
+      "path": "/admin/apis",
+      "status": 201
+    },
+    {
+      "path": "/admin/routes",
+      "status": 201
+    },
+    {
+      "path": "/admin/policies",
+      "status": 201
+    },
+    {
+      "path": "/admin/policies/72/bindings",
+      "status": 201
+    },
+    {
+      "path": "/admin/policies",
+      "status": 201
+    },
+    {
+      "path": "/admin/policies/73/bindings",
+      "status": 201
+    },
+    {
+      "path": "/admin/apis",
+      "status": 201
+    },
+    {
+      "path": "/admin/routes",
+      "status": 201
+    },
+    {
+      "path": "/admin/policies",
+      "status": 201
+    },
+    {
+      "path": "/admin/policies/74/bindings",
+      "status": 201
+    },
+    {
+      "path": "/admin/policies",
+      "status": 201
+    },
+    {
+      "path": "/admin/policies/75/bindings",
+      "status": 201
+    },
+    {
+      "path": "/admin/apis",
+      "status": 201
+    },
+    {
+      "path": "/admin/routes",
+      "status": 201
+    },
+    {
+      "path": "/admin/policies",
+      "status": 201
+    },
+    {
+      "path": "/admin/policies/76/bindings",
+      "status": 201
+    },
+    {
+      "path": "/admin/policies",
+      "status": 201
+    },
+    {
+      "path": "/admin/policies/77/bindings",
+      "status": 201
+    },
+    {
+      "path": "/admin/releases/current",
+      "status": 200
+    },
+    {
+      "path": "/admin/releases/current",
+      "status": 200
+    },
+    {
+      "path": "/admin/releases/publish",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/api/d-gates/49b0b246/fault",
+      "status": 503
+    },
+    {
+      "path": "/api/d-gates/49b0b246/fault",
+      "status": 503
+    },
+    {
+      "path": "/api/d-gates/49b0b246/fault",
+      "status": 200
+    },
+    {
+      "path": "/api/d-gates/49b0b246/timeout",
+      "status": 504
+    },
+    {
+      "path": "/api/d-gates/49b0b246/rate",
+      "status": 200
+    },
+    {
+      "path": "/api/d-gates/49b0b246/rate",
+      "status": 429
+    },
+    {
+      "path": "/api/d-gates/49b0b246/capacity",
+      "status": 503
+    },
+    {
+      "path": "/api/d-gates/49b0b246/capacity",
+      "status": 200
+    },
+    {
+      "path": "/api/d-gates/49b0b246/capacity",
+      "status": 200
+    },
+    {
+      "path": "/admin/releases/current",
+      "status": 200
+    },
+    {
+      "path": "/admin/releases/9/rollback",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/admin/nodes",
+      "status": 200
+    },
+    {
+      "path": "/api/d-gates/49b0b246/capacity",
+      "status": 404
+    },
+    {
+      "path": "/admin/apis",
+      "status": 200
+    },
+    {
+      "path": "/api/v11/legacy/1",
+      "status": 503
+    },
+    {
+      "path": "/api/d-bench/38d60759/proxy/fast/1",
+      "status": 200
+    }
+  ],
+  "rootEnvUnchanged": true
+}
