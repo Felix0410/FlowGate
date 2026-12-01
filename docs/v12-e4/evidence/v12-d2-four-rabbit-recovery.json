@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "exitCode": 0,
+  "queues": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\ttype\tmessages\tconsumers\nflowgate.commerce.v12.retry\tquorum\t0\t0\nflowgate.usage.v12.poison\tquorum\t0\t0\nflowgate.usage.v12.aggregate\tquorum\t0\t4\nflowgate.commerce.v12.promo.intents\tquorum\t0\t4\nflowgate.usage.legacy.poison\tquorum\t0\t0\nflowgate.usage.v12.retry\tquorum\t0\t0\nflowgate.commerce.v12.orders\tquorum\t0\t4\nflowgate.commerce.v12.promo.retry\tquorum\t0\t0\nflowgate.usage.legacy.retry\tquorum\t0\t0\nflowgate.commerce.v12.poison\tquorum\t2\t0\nflowgate.usage.legacy.aggregate\tquorum\t0\t4\nflowgate.commerce.v12.promo.poison\tquorum\t1\t0",
+  "probes": [
+    {
+      "probe": "LegacyRabbitFailureProbe.java",
+      "exitCode": 0,
+      "seconds": 0.7625753340000001,
+      "output": " Spring AMQP is generally compatible with this feature, there\nare some corner cases where problems arise. Spring AMQP\nprefers to use its own recovery mechanisms; when this option is true, you may receive\n'AutoRecoverConnectionNotCurrentlyOpenException's until the connection is recovered.\nIt has therefore been disabled; if you really wish to enable it, use\n'getRabbitConnectionFactory().setAutomaticRecoveryEnabled(true)',\nbut this is discouraged.\n18:32:31.400 [main] INFO org.springframework.amqp.rabbit.connection.CachingConnectionFactory -- Attempting to connect to: 127.0.0.1:53904\n18:32:31.407 [main] INFO org.springframework.amqp.rabbit.connection.CachingConnectionFactory -- Created new connection: SpringAMQP#592e843a:0/SimpleConnection@716a7124 [delegate=amqp://flowgate@127.0.0.1:53904//flowgate-v12, localPort=64717]\n18:32:31.445 [spring-rabbit-deferred-pool-11] WARN org.springframework.amqp.rabbit.core.RabbitTemplate -- Returned message but no callback available\nREAL_NACK_RETURN_PASS\n"
+    },
+    {
+      "probe": "D12RetryProbe.java",
+      "exitCode": 0,
+      "seconds": 61.22599225,
+      "output": "18:32:32.058 [main] INFO org.springframework.amqp.rabbit.connection.CachingConnectionFactory -- Attempting to connect to: 127.0.0.1:53904\n18:32:32.092 [main] INFO org.springframework.amqp.rabbit.connection.CachingConnectionFactory -- Created new connection: SpringAMQP#10ded6a9:0/SimpleConnection@1522d8a0 [delegate=amqp://flowgate@127.0.0.1:53904//flowgate-v12, localPort=64718]\n18:33:32.573 [main] WARN com.flowgate.control.messaging.RabbitDelivery -- V12_MESSAGE_RETRY_EXHAUSTED：消息保留在Poison等待运营检查\nREAL_12_RETRIES_13_DELIVERIES_POISON_PASS elapsedSeconds=60.467559375\n"
+    }
+  ],
+  "counts": {
+    "fg_quota_ledger": "23920",
+    "fg_outbox_event": "23920",
+    "fg_consumed_event": "23920",
+    "fg_api_quota_ledger": "23964",
+    "fg_api_usage_outbox": "23964",
+    "fg_api_consumed_event": "23964",
+    "fg_order": "381",
+    "fg_payment_record": "57",
+    "fg_entitlement_grant": "59",
+    "fg_promo_purchase_intent": "322",
+    "fg_promo_event_consumed": "322"
+  },
+  "coverage": "fresh D0 real A/B/M/V11 closed loops plus D1 promo longfault/cooldown/100 duplicates and separate handler true12retry TTLprobe",
+  "faultInjection": "12retry probe injects transient business callback error, all Broker delivery/confirm/x-death/TTL/dead-letter are real",
+  "notExecuted": [
+    "independent Kafka-era C26 exact replay (current Rabbit equivalents mapped separately)"
+  ],
+  "sourceCommit": "e5dd462d0e6e390b120237fc5587c1f668bed559",
+  "controlJarSha256": "33d255c6c5f1f3771a3a6fcb2167d7989ce75ac93c6a738ac606660c3dc299a7",
+  "owner": "385510ce6e46454895a7528a3979e351",
+  "project": "flowgate-v11-demo-385510ce6e46",
+  "localRuntime": "/private/tmp/flowgate-e4.QZ1tDk/.local/v12-b/20261201t093848-cb6e",
+  "requests": [],
+  "rootEnvUnchanged": true
+}

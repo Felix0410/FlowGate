@@ -1,0 +1,3569 @@
+{
+  "passed": true,
+  "exitCode": 0,
+  "fixtures": "5000 relational isolated identities/apps/sessions,20k stage repeats same request4times; not registrations",
+  "hardResourceLimits": {
+    "maxInflight": 128,
+    "maxRequests": 20000,
+    "perRequestClientTimeoutSeconds": 6
+  },
+  "stages": [
+    {
+      "planned": 1000,
+      "sent": 1000,
+      "completed": 1000,
+      "clientShed": 0,
+      "timeouts": 0,
+      "concurrency": 24,
+      "seconds": 2.4623539160000005,
+      "actualQps": 406.1154627294445,
+      "p50Ms": 43.729958000000124,
+      "p95Ms": 173.59595799999994,
+      "p99Ms": 265.28741600000006,
+      "httpCounts": {
+        "202": 100,
+        "409": 900
+      },
+      "uniqueAcceptedIntents": 100,
+      "uniqueOrders": 100,
+      "observedPeakInflight": 24,
+      "measuredSendWindowSeconds": 2.437495541,
+      "actualSentRps": 410.25716075350965,
+      "uniqueAcceptancePerSecond": 40.61154627294445,
+      "orderCompletionObservedSeconds": 27.122182332999998,
+      "uniqueOrdersPerSecondIncludingQueue": 3.687018941625814,
+      "businessCodes": {
+        "202:None": 100,
+        "409:PROMOTION_BUSY_OR_SOLD_OUT": 900
+      },
+      "promotionId": 4,
+      "authorityTotalReservedSoldPaymentGrant": "100\t90\t10\t10\t10",
+      "reconciliation": {
+        "sold": 0,
+        "promotionId": 4,
+        "intents": 100,
+        "asOfUtc": "2026-12-01T10:29:26.527Z",
+        "available": 0,
+        "expectedReserved": 100,
+        "complete": true,
+        "reserved": 100,
+        "status": "PROVISIONAL",
+        "integrityGaps": 0,
+        "total": 100,
+        "checked": 100,
+        "expectedSold": 0
+      },
+      "sqlBefore": "Innodb_row_lock_time\t74499\nInnodb_row_lock_waits\t3735\nQuestions\t1786455\nThreads_running\t2",
+      "sqlAfter": "Innodb_row_lock_time\t82487\nInnodb_row_lock_waits\t3834\nQuestions\t1804710\nThreads_running\t2",
+      "cacheBefore": [
+        {
+          "HIT": 16,
+          "MISS": 4,
+          "DB_LOAD": 4,
+          "NEGATIVE_HIT": 0,
+          "SINGLE_FLIGHT_WAIT": 0,
+          "DEGRADED": 0,
+          "INVALIDATED": 5,
+          "INVALIDATION_FAILED": 0
+        },
+        {
+          "HIT": 0,
+          "MISS": 0,
+          "DB_LOAD": 0,
+          "NEGATIVE_HIT": 0,
+          "SINGLE_FLIGHT_WAIT": 0,
+          "DEGRADED": 0,
+          "INVALIDATED": 0,
+          "INVALIDATION_FAILED": 0
+        }
+      ],
+      "cacheAfter": [
+        {
+          "HIT": 515,
+          "MISS": 13,
+          "DB_LOAD": 5,
+          "NEGATIVE_HIT": 0,
+          "SINGLE_FLIGHT_WAIT": 8,
+          "DEGRADED": 0,
+          "INVALIDATED": 5,
+          "INVALIDATION_FAILED": 0
+        },
+        {
+          "HIT": 500,
+          "MISS": 0,
+          "DB_LOAD": 0,
+          "NEGATIVE_HIT": 0,
+          "SINGLE_FLIGHT_WAIT": 0,
+          "DEGRADED": 0,
+          "INVALIDATED": 0,
+          "INVALIDATION_FAILED": 0
+        }
+      ],
+      "jvmResourceSamples": [
+        {
+          "elapsedSeconds": 0.0,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 134.97,
+              "rssKiB": 539280
+            },
+            "control2": {
+              "cpuSeconds": 56.84,
+              "rssKiB": 810160
+            },
+            "gateway1": {
+              "cpuSeconds": 143.38,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.5,
+              "rssKiB": 448224
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 0.2687124999999999,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 135.22,
+              "rssKiB": 539776
+            },
+            "control2": {
+              "cpuSeconds": 57.88,
+              "rssKiB": 814448
+            },
+            "gateway1": {
+              "cpuSeconds": 143.38,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.5,
+              "rssKiB": 448224
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 0.5334000830000001,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 135.49,
+              "rssKiB": 539952
+            },
+            "control2": {
+              "cpuSeconds": 58.6,
+              "rssKiB": 818608
+            },
+            "gateway1": {
+              "cpuSeconds": 143.38,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.5,
+              "rssKiB": 448224
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 0.7975994580000001,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 135.8,
+              "rssKiB": 540512
+            },
+            "control2": {
+              "cpuSeconds": 59.15,
+              "rssKiB": 819680
+            },
+            "gateway1": {
+              "cpuSeconds": 143.38,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.5,
+              "rssKiB": 448224
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 1.0598927910000002,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 136.22,
+              "rssKiB": 540704
+            },
+            "control2": {
+              "cpuSeconds": 59.74,
+              "rssKiB": 820640
+            },
+            "gateway1": {
+              "cpuSeconds": 143.38,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.5,
+              "rssKiB": 448224
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 1.324952541,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 136.68,
+              "rssKiB": 540864
+            },
+            "control2": {
+              "cpuSeconds": 60.29,
+              "rssKiB": 821312
+            },
+            "gateway1": {
+              "cpuSeconds": 143.38,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.5,
+              "rssKiB": 448224
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 1.5895817500000002,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 137.06,
+              "rssKiB": 543168
+            },
+            "control2": {
+              "cpuSeconds": 60.79,
+              "rssKiB": 821888
+            },
+            "gateway1": {
+              "cpuSeconds": 143.38,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.5,
+              "rssKiB": 448224
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 1.8551215829999999,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 137.32,
+              "rssKiB": 543296
+            },
+            "control2": {
+              "cpuSeconds": 61.21,
+              "rssKiB": 822128
+            },
+            "gateway1": {
+              "cpuSeconds": 143.39,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.5,
+              "rssKiB": 448224
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 2.1205542500000005,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 137.69,
+              "rssKiB": 543504
+            },
+            "control2": {
+              "cpuSeconds": 61.6,
+              "rssKiB": 822880
+            },
+            "gateway1": {
+              "cpuSeconds": 143.39,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.5,
+              "rssKiB": 448224
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 2.3926110830000002,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 138.03,
+              "rssKiB": 543520
+            },
+            "control2": {
+              "cpuSeconds": 62.09,
+              "rssKiB": 823536
+            },
+            "gateway1": {
+              "cpuSeconds": 143.39,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.5,
+              "rssKiB": 448224
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 2.4724312500000005,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 138.13,
+              "rssKiB": 543536
+            },
+            "control2": {
+              "cpuSeconds": 62.22,
+              "rssKiB": 823584
+            },
+            "gateway1": {
+              "cpuSeconds": 143.39,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.5,
+              "rssKiB": 448224
+            }
+          }
+        }
+      ]
+    },
+    {
+      "planned": 5000,
+      "sent": 5000,
+      "completed": 5000,
+      "clientShed": 0,
+      "timeouts": 0,
+      "concurrency": 64,
+      "seconds": 7.778199707999995,
+      "actualQps": 642.822270924392,
+      "p50Ms": 78.8343330000032,
+      "p95Ms": 217.4203749999961,
+      "p99Ms": 455.08112499999953,
+      "httpCounts": {
+        "409": 4900,
+        "202": 100
+      },
+      "uniqueAcceptedIntents": 100,
+      "uniqueOrders": 100,
+      "observedPeakInflight": 64,
+      "measuredSendWindowSeconds": 7.710127458999999,
+      "actualSentRps": 648.497709874241,
+      "uniqueAcceptancePerSecond": 12.85644541848784,
+      "orderCompletionObservedSeconds": 26.774798667,
+      "uniqueOrdersPerSecondIncludingQueue": 3.734855348258892,
+      "businessCodes": {
+        "409:BASE_ENTITLEMENT_CONFLICT": 100,
+        "202:None": 100,
+        "409:PROMOTION_BUSY_OR_SOLD_OUT": 4800
+      },
+      "promotionId": 5,
+      "authorityTotalReservedSoldPaymentGrant": "100\t100\t0\t0\t0",
+      "reconciliation": {
+        "sold": 0,
+        "promotionId": 5,
+        "intents": 100,
+        "asOfUtc": "2026-12-01T10:29:57.129Z",
+        "available": 0,
+        "expectedReserved": 100,
+        "complete": true,
+        "reserved": 100,
+        "status": "PROVISIONAL",
+        "integrityGaps": 0,
+        "total": 100,
+        "checked": 100,
+        "expectedSold": 0
+      },
+      "sqlBefore": "Innodb_row_lock_time\t82487\nInnodb_row_lock_waits\t3834\nQuestions\t1804795\nThreads_running\t2",
+      "sqlAfter": "Innodb_row_lock_time\t92177\nInnodb_row_lock_waits\t3933\nQuestions\t1859432\nThreads_running\t2",
+      "cacheBefore": [
+        {
+          "HIT": 515,
+          "MISS": 15,
+          "DB_LOAD": 7,
+          "NEGATIVE_HIT": 0,
+          "SINGLE_FLIGHT_WAIT": 8,
+          "DEGRADED": 0,
+          "INVALIDATED": 8,
+          "INVALIDATION_FAILED": 0
+        },
+        {
+          "HIT": 500,
+          "MISS": 0,
+          "DB_LOAD": 0,
+          "NEGATIVE_HIT": 0,
+          "SINGLE_FLIGHT_WAIT": 0,
+          "DEGRADED": 0,
+          "INVALIDATED": 0,
+          "INVALIDATION_FAILED": 0
+        }
+      ],
+      "cacheAfter": [
+        {
+          "HIT": 3014,
+          "MISS": 37,
+          "DB_LOAD": 8,
+          "NEGATIVE_HIT": 0,
+          "SINGLE_FLIGHT_WAIT": 29,
+          "DEGRADED": 0,
+          "INVALIDATED": 8,
+          "INVALIDATION_FAILED": 0
+        },
+        {
+          "HIT": 2999,
+          "MISS": 21,
+          "DB_LOAD": 1,
+          "NEGATIVE_HIT": 0,
+          "SINGLE_FLIGHT_WAIT": 20,
+          "DEGRADED": 0,
+          "INVALIDATED": 0,
+          "INVALIDATION_FAILED": 0
+        }
+      ],
+      "jvmResourceSamples": [
+        {
+          "elapsedSeconds": 0.0,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 138.9,
+              "rssKiB": 543568
+            },
+            "control2": {
+              "cpuSeconds": 62.73,
+              "rssKiB": 823824
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 0.2651746249999931,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 139.2,
+              "rssKiB": 544128
+            },
+            "control2": {
+              "cpuSeconds": 63.13,
+              "rssKiB": 827216
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 0.529795957999994,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 139.53,
+              "rssKiB": 544464
+            },
+            "control2": {
+              "cpuSeconds": 63.66,
+              "rssKiB": 827600
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 0.7944288749999942,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 139.74,
+              "rssKiB": 544544
+            },
+            "control2": {
+              "cpuSeconds": 63.94,
+              "rssKiB": 834240
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 1.062170166999998,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 140.07,
+              "rssKiB": 544608
+            },
+            "control2": {
+              "cpuSeconds": 64.24,
+              "rssKiB": 834592
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 1.3310792499999948,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 140.49,
+              "rssKiB": 545088
+            },
+            "control2": {
+              "cpuSeconds": 64.64,
+              "rssKiB": 835520
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 1.6028666669999936,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 140.93,
+              "rssKiB": 545152
+            },
+            "control2": {
+              "cpuSeconds": 64.99,
+              "rssKiB": 836576
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 1.875261249999994,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 141.34,
+              "rssKiB": 545168
+            },
+            "control2": {
+              "cpuSeconds": 65.37,
+              "rssKiB": 836688
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 2.1389212499999957,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 141.61,
+              "rssKiB": 545120
+            },
+            "control2": {
+              "cpuSeconds": 65.83,
+              "rssKiB": 837088
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 2.4030980419999963,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 141.89,
+              "rssKiB": 545136
+            },
+            "control2": {
+              "cpuSeconds": 66.26,
+              "rssKiB": 837632
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 2.6691774999999964,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 142.1,
+              "rssKiB": 545152
+            },
+            "control2": {
+              "cpuSeconds": 66.71,
+              "rssKiB": 838144
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 2.9387259999999955,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 142.35,
+              "rssKiB": 545152
+            },
+            "control2": {
+              "cpuSeconds": 67.08,
+              "rssKiB": 838304
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 3.2075637499999985,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 142.68,
+              "rssKiB": 545152
+            },
+            "control2": {
+              "cpuSeconds": 67.36,
+              "rssKiB": 838416
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 3.473679499999996,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 142.92000000000002,
+              "rssKiB": 545152
+            },
+            "control2": {
+              "cpuSeconds": 67.86,
+              "rssKiB": 838608
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 3.739426416999997,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 143.21,
+              "rssKiB": 545216
+            },
+            "control2": {
+              "cpuSeconds": 68.18,
+              "rssKiB": 838800
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 4.005709832999997,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 143.57,
+              "rssKiB": 545360
+            },
+            "control2": {
+              "cpuSeconds": 68.53,
+              "rssKiB": 838928
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 4.270428249999995,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 144.06,
+              "rssKiB": 545616
+            },
+            "control2": {
+              "cpuSeconds": 68.84,
+              "rssKiB": 839008
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 4.538162957999994,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 144.36,
+              "rssKiB": 545712
+            },
+            "control2": {
+              "cpuSeconds": 69.3,
+              "rssKiB": 839152
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 4.812346457999993,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 144.6,
+              "rssKiB": 545760
+            },
+            "control2": {
+              "cpuSeconds": 69.75,
+              "rssKiB": 839152
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 5.080460957999996,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 144.8,
+              "rssKiB": 545808
+            },
+            "control2": {
+              "cpuSeconds": 70.25,
+              "rssKiB": 839280
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 5.346797832999997,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 145.11,
+              "rssKiB": 545856
+            },
+            "control2": {
+              "cpuSeconds": 70.57,
+              "rssKiB": 839392
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.6,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 5.619320291999998,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 145.37,
+              "rssKiB": 545920
+            },
+            "control2": {
+              "cpuSeconds": 70.86,
+              "rssKiB": 839424
+            },
+            "gateway1": {
+              "cpuSeconds": 143.43,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.61,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 5.892654957999994,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 145.67000000000002,
+              "rssKiB": 545984
+            },
+            "control2": {
+              "cpuSeconds": 71.14,
+              "rssKiB": 839456
+            },
+            "gateway1": {
+              "cpuSeconds": 143.44,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.61,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 6.1624818749999974,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 145.89,
+              "rssKiB": 546032
+            },
+            "control2": {
+              "cpuSeconds": 71.4,
+              "rssKiB": 839504
+            },
+            "gateway1": {
+              "cpuSeconds": 143.44,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.61,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 6.429870957999995,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 146.12,
+              "rssKiB": 546080
+            },
+            "control2": {
+              "cpuSeconds": 71.6,
+              "rssKiB": 839504
+            },
+            "gateway1": {
+              "cpuSeconds": 143.44,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.61,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 6.706621707999993,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 146.38,
+              "rssKiB": 546128
+            },
+            "control2": {
+              "cpuSeconds": 71.81,
+              "rssKiB": 839472
+            },
+            "gateway1": {
+              "cpuSeconds": 143.44,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.61,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 6.973590499999993,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 146.6,
+              "rssKiB": 546160
+            },
+            "control2": {
+              "cpuSeconds": 72.08,
+              "rssKiB": 839520
+            },
+            "gateway1": {
+              "cpuSeconds": 143.44,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.61,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 7.236410624999998,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 146.79,
+              "rssKiB": 546160
+            },
+            "control2": {
+              "cpuSeconds": 72.39,
+              "rssKiB": 839648
+            },
+            "gateway1": {
+              "cpuSeconds": 143.44,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.61,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 7.503318166999996,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 147.04,
+              "rssKiB": 546192
+            },
+            "control2": {
+              "cpuSeconds": 72.69,
+              "rssKiB": 839744
+            },
+            "gateway1": {
+              "cpuSeconds": 143.44,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.61,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 7.771330416999994,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 147.31,
+              "rssKiB": 546384
+            },
+            "control2": {
+              "cpuSeconds": 72.94,
+              "rssKiB": 839792
+            },
+            "gateway1": {
+              "cpuSeconds": 143.44,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.61,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 7.789032666999994,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 147.32,
+              "rssKiB": 546384
+            },
+            "control2": {
+              "cpuSeconds": 72.94,
+              "rssKiB": 839792
+            },
+            "gateway1": {
+              "cpuSeconds": 143.44,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.61,
+              "rssKiB": 448352
+            }
+          }
+        }
+      ]
+    },
+    {
+      "planned": 20000,
+      "sent": 20000,
+      "completed": 20000,
+      "clientShed": 0,
+      "timeouts": 0,
+      "concurrency": 128,
+      "seconds": 25.581552541,
+      "actualQps": 781.8133777434208,
+      "p50Ms": 110.28279199999247,
+      "p95Ms": 472.61245900000404,
+      "p99Ms": 747.481250000007,
+      "httpCounts": {
+        "409": 19600,
+        "202": 400
+      },
+      "uniqueAcceptedIntents": 100,
+      "uniqueOrders": 100,
+      "observedPeakInflight": 128,
+      "measuredSendWindowSeconds": 25.457519791999992,
+      "actualSentRps": 785.6224865348032,
+      "uniqueAcceptancePerSecond": 3.909066888717104,
+      "orderCompletionObservedSeconds": 31.483188500000004,
+      "uniqueOrdersPerSecondIncludingQueue": 3.1762983599961605,
+      "businessCodes": {
+        "409:BASE_ENTITLEMENT_CONFLICT": 200,
+        "202:None": 400,
+        "409:PROMOTION_BUSY_OR_SOLD_OUT": 19400
+      },
+      "promotionId": 6,
+      "authorityTotalReservedSoldPaymentGrant": "100\t100\t0\t0\t0",
+      "reconciliation": {
+        "sold": 0,
+        "promotionId": 6,
+        "intents": 100,
+        "asOfUtc": "2026-12-01T10:30:29.945Z",
+        "available": 0,
+        "expectedReserved": 100,
+        "complete": true,
+        "reserved": 100,
+        "status": "PROVISIONAL",
+        "integrityGaps": 0,
+        "total": 100,
+        "checked": 100,
+        "expectedSold": 0
+      },
+      "sqlBefore": "Innodb_row_lock_time\t92177\nInnodb_row_lock_waits\t3933\nQuestions\t1859517\nThreads_running\t2",
+      "sqlAfter": "Innodb_row_lock_time\t98505\nInnodb_row_lock_waits\t4031\nQuestions\t2050022\nThreads_running\t2",
+      "cacheBefore": [
+        {
+          "HIT": 3014,
+          "MISS": 39,
+          "DB_LOAD": 10,
+          "NEGATIVE_HIT": 0,
+          "SINGLE_FLIGHT_WAIT": 29,
+          "DEGRADED": 0,
+          "INVALIDATED": 11,
+          "INVALIDATION_FAILED": 0
+        },
+        {
+          "HIT": 2999,
+          "MISS": 21,
+          "DB_LOAD": 1,
+          "NEGATIVE_HIT": 0,
+          "SINGLE_FLIGHT_WAIT": 20,
+          "DEGRADED": 0,
+          "INVALIDATED": 0,
+          "INVALIDATION_FAILED": 0
+        }
+      ],
+      "cacheAfter": [
+        {
+          "HIT": 12871,
+          "MISS": 124,
+          "DB_LOAD": 15,
+          "NEGATIVE_HIT": 0,
+          "SINGLE_FLIGHT_WAIT": 109,
+          "DEGRADED": 0,
+          "INVALIDATED": 11,
+          "INVALIDATION_FAILED": 0
+        },
+        {
+          "HIT": 12832,
+          "MISS": 127,
+          "DB_LOAD": 6,
+          "NEGATIVE_HIT": 0,
+          "SINGLE_FLIGHT_WAIT": 121,
+          "DEGRADED": 0,
+          "INVALIDATED": 0,
+          "INVALIDATION_FAILED": 0
+        }
+      ],
+      "jvmResourceSamples": [
+        {
+          "elapsedSeconds": 0.0,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 147.68,
+              "rssKiB": 546400
+            },
+            "control2": {
+              "cpuSeconds": 73.21000000000001,
+              "rssKiB": 839744
+            },
+            "gateway1": {
+              "cpuSeconds": 143.47,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.65,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 0.26668654099999856,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 147.94,
+              "rssKiB": 549520
+            },
+            "control2": {
+              "cpuSeconds": 73.45,
+              "rssKiB": 842752
+            },
+            "gateway1": {
+              "cpuSeconds": 143.47,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.65,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 0.533529166000001,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 148.17000000000002,
+              "rssKiB": 550288
+            },
+            "control2": {
+              "cpuSeconds": 73.7,
+              "rssKiB": 842912
+            },
+            "gateway1": {
+              "cpuSeconds": 143.47,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.65,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 0.7993134999999967,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 148.43,
+              "rssKiB": 550656
+            },
+            "control2": {
+              "cpuSeconds": 73.97,
+              "rssKiB": 843232
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.65,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 1.0639821660000024,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 148.67000000000002,
+              "rssKiB": 550864
+            },
+            "control2": {
+              "cpuSeconds": 74.24,
+              "rssKiB": 848544
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.65,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 1.3305176659999987,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 148.94,
+              "rssKiB": 550896
+            },
+            "control2": {
+              "cpuSeconds": 74.57,
+              "rssKiB": 850000
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.65,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 1.5983546659999988,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 149.14,
+              "rssKiB": 550896
+            },
+            "control2": {
+              "cpuSeconds": 74.98,
+              "rssKiB": 850256
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.65,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 1.8760278749999983,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 149.4,
+              "rssKiB": 550976
+            },
+            "control2": {
+              "cpuSeconds": 75.35,
+              "rssKiB": 850512
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.65,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 2.1482506249999958,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 149.57999999999998,
+              "rssKiB": 550944
+            },
+            "control2": {
+              "cpuSeconds": 75.62,
+              "rssKiB": 850656
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.65,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 2.4197664160000016,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 149.75,
+              "rssKiB": 550960
+            },
+            "control2": {
+              "cpuSeconds": 75.99,
+              "rssKiB": 850976
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.65,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 2.6852129999999974,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 149.89,
+              "rssKiB": 550960
+            },
+            "control2": {
+              "cpuSeconds": 76.23,
+              "rssKiB": 851136
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.65,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 2.9498621250000028,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 150.12,
+              "rssKiB": 550976
+            },
+            "control2": {
+              "cpuSeconds": 76.51,
+              "rssKiB": 851216
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.65,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 3.2176582499999924,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 150.32,
+              "rssKiB": 550976
+            },
+            "control2": {
+              "cpuSeconds": 76.72,
+              "rssKiB": 851216
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.65,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 3.480383041000003,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 150.53,
+              "rssKiB": 550992
+            },
+            "control2": {
+              "cpuSeconds": 76.92,
+              "rssKiB": 851824
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.65,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 3.7547312080000026,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 150.73,
+              "rssKiB": 550992
+            },
+            "control2": {
+              "cpuSeconds": 77.13,
+              "rssKiB": 852000
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.65,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 4.024503875000001,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 150.95,
+              "rssKiB": 550992
+            },
+            "control2": {
+              "cpuSeconds": 77.36,
+              "rssKiB": 852000
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.65,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 4.290222457999995,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 151.17000000000002,
+              "rssKiB": 551008
+            },
+            "control2": {
+              "cpuSeconds": 77.57,
+              "rssKiB": 852224
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.65,
+              "rssKiB": 448352
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 4.560711000000005,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 151.38,
+              "rssKiB": 551008
+            },
+            "control2": {
+              "cpuSeconds": 77.78,
+              "rssKiB": 852336
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 4.831553290999999,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 151.59,
+              "rssKiB": 551040
+            },
+            "control2": {
+              "cpuSeconds": 78.0,
+              "rssKiB": 852368
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 5.094958416000004,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 151.89,
+              "rssKiB": 551136
+            },
+            "control2": {
+              "cpuSeconds": 78.25,
+              "rssKiB": 854368
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 5.361507124999996,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 152.22,
+              "rssKiB": 551216
+            },
+            "control2": {
+              "cpuSeconds": 78.53999999999999,
+              "rssKiB": 854448
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 5.626970041,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 152.6,
+              "rssKiB": 551216
+            },
+            "control2": {
+              "cpuSeconds": 78.81,
+              "rssKiB": 854496
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 5.892790874999996,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 152.88,
+              "rssKiB": 551216
+            },
+            "control2": {
+              "cpuSeconds": 79.11,
+              "rssKiB": 854592
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 6.159180374999998,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 153.24,
+              "rssKiB": 551216
+            },
+            "control2": {
+              "cpuSeconds": 79.47,
+              "rssKiB": 854672
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 6.4326000409999935,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 153.59,
+              "rssKiB": 551216
+            },
+            "control2": {
+              "cpuSeconds": 79.78999999999999,
+              "rssKiB": 854832
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 6.7038404159999985,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 153.89,
+              "rssKiB": 551216
+            },
+            "control2": {
+              "cpuSeconds": 80.14,
+              "rssKiB": 854992
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 6.970972332999999,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 154.19,
+              "rssKiB": 551232
+            },
+            "control2": {
+              "cpuSeconds": 80.56,
+              "rssKiB": 855104
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 7.236821166000006,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 154.36,
+              "rssKiB": 551232
+            },
+            "control2": {
+              "cpuSeconds": 80.99,
+              "rssKiB": 855760
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 7.502975666000005,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 154.53,
+              "rssKiB": 551232
+            },
+            "control2": {
+              "cpuSeconds": 81.26,
+              "rssKiB": 855840
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 7.767171541000003,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 154.78,
+              "rssKiB": 551248
+            },
+            "control2": {
+              "cpuSeconds": 81.51,
+              "rssKiB": 855856
+            },
+            "gateway1": {
+              "cpuSeconds": 143.48,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 8.038184875000006,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 155.02,
+              "rssKiB": 551248
+            },
+            "control2": {
+              "cpuSeconds": 81.72,
+              "rssKiB": 855856
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 8.305769207999994,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 155.28,
+              "rssKiB": 551248
+            },
+            "control2": {
+              "cpuSeconds": 81.9,
+              "rssKiB": 855872
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 8.572788291000002,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 155.59,
+              "rssKiB": 551248
+            },
+            "control2": {
+              "cpuSeconds": 82.1,
+              "rssKiB": 855872
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 8.844281000000002,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 155.82999999999998,
+              "rssKiB": 551264
+            },
+            "control2": {
+              "cpuSeconds": 82.39,
+              "rssKiB": 855904
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 9.122514790999993,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 156.26,
+              "rssKiB": 551344
+            },
+            "control2": {
+              "cpuSeconds": 82.78999999999999,
+              "rssKiB": 856064
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 9.391934708,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 156.46,
+              "rssKiB": 551392
+            },
+            "control2": {
+              "cpuSeconds": 83.28999999999999,
+              "rssKiB": 856368
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.66,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 9.668306875000006,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 156.67000000000002,
+              "rssKiB": 551392
+            },
+            "control2": {
+              "cpuSeconds": 83.74,
+              "rssKiB": 856464
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 9.936312749999992,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 156.89,
+              "rssKiB": 551392
+            },
+            "control2": {
+              "cpuSeconds": 83.98,
+              "rssKiB": 856496
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 10.198161000000006,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 157.1,
+              "rssKiB": 551392
+            },
+            "control2": {
+              "cpuSeconds": 84.2,
+              "rssKiB": 856496
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 10.465303374999998,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 157.29,
+              "rssKiB": 551392
+            },
+            "control2": {
+              "cpuSeconds": 84.39,
+              "rssKiB": 856496
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 10.731305041000006,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 157.49,
+              "rssKiB": 551424
+            },
+            "control2": {
+              "cpuSeconds": 84.6,
+              "rssKiB": 856496
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 10.998945124999999,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 157.72,
+              "rssKiB": 551440
+            },
+            "control2": {
+              "cpuSeconds": 84.78999999999999,
+              "rssKiB": 856496
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 11.273180290999996,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 157.91,
+              "rssKiB": 551440
+            },
+            "control2": {
+              "cpuSeconds": 85.05,
+              "rssKiB": 856496
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 11.536403916000005,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 158.02,
+              "rssKiB": 551440
+            },
+            "control2": {
+              "cpuSeconds": 85.21000000000001,
+              "rssKiB": 856560
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 11.813196124999997,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 158.15,
+              "rssKiB": 551440
+            },
+            "control2": {
+              "cpuSeconds": 85.65,
+              "rssKiB": 856592
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 12.083220000000004,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 158.27,
+              "rssKiB": 551440
+            },
+            "control2": {
+              "cpuSeconds": 85.87,
+              "rssKiB": 856752
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 12.346923999999994,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 158.39,
+              "rssKiB": 551456
+            },
+            "control2": {
+              "cpuSeconds": 85.98,
+              "rssKiB": 856752
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 12.616837333,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 158.49,
+              "rssKiB": 551456
+            },
+            "control2": {
+              "cpuSeconds": 86.08,
+              "rssKiB": 856752
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 12.883867458000005,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 158.6,
+              "rssKiB": 551456
+            },
+            "control2": {
+              "cpuSeconds": 86.19,
+              "rssKiB": 856768
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 13.148317374999998,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 158.72,
+              "rssKiB": 551456
+            },
+            "control2": {
+              "cpuSeconds": 86.31,
+              "rssKiB": 856768
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 13.421901708,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 158.88,
+              "rssKiB": 551488
+            },
+            "control2": {
+              "cpuSeconds": 86.51,
+              "rssKiB": 856768
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 13.692241415999995,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 159.05,
+              "rssKiB": 551488
+            },
+            "control2": {
+              "cpuSeconds": 86.77,
+              "rssKiB": 856864
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 13.961668749999994,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 159.18,
+              "rssKiB": 551488
+            },
+            "control2": {
+              "cpuSeconds": 86.9,
+              "rssKiB": 856864
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 14.224941499999993,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 159.32,
+              "rssKiB": 551488
+            },
+            "control2": {
+              "cpuSeconds": 87.05,
+              "rssKiB": 856880
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 14.496030499999996,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 159.5,
+              "rssKiB": 551488
+            },
+            "control2": {
+              "cpuSeconds": 87.23,
+              "rssKiB": 856880
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 14.758909707999997,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 159.68,
+              "rssKiB": 551488
+            },
+            "control2": {
+              "cpuSeconds": 87.41,
+              "rssKiB": 856880
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.67,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 15.023407041000006,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 159.87,
+              "rssKiB": 551504
+            },
+            "control2": {
+              "cpuSeconds": 87.62,
+              "rssKiB": 856896
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 15.290015958000005,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 160.03,
+              "rssKiB": 551504
+            },
+            "control2": {
+              "cpuSeconds": 87.94,
+              "rssKiB": 857088
+            },
+            "gateway1": {
+              "cpuSeconds": 143.49,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 15.556252790999999,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 160.23,
+              "rssKiB": 551504
+            },
+            "control2": {
+              "cpuSeconds": 88.13,
+              "rssKiB": 857056
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 15.829911165999995,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 160.43,
+              "rssKiB": 551536
+            },
+            "control2": {
+              "cpuSeconds": 88.35,
+              "rssKiB": 858208
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 16.097260958,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 160.63,
+              "rssKiB": 551536
+            },
+            "control2": {
+              "cpuSeconds": 88.53999999999999,
+              "rssKiB": 858208
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 16.364127915999994,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 160.82999999999998,
+              "rssKiB": 551536
+            },
+            "control2": {
+              "cpuSeconds": 88.72,
+              "rssKiB": 858208
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 16.632761416,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 161.07999999999998,
+              "rssKiB": 551552
+            },
+            "control2": {
+              "cpuSeconds": 88.89,
+              "rssKiB": 858208
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 16.908753833,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 161.36,
+              "rssKiB": 551680
+            },
+            "control2": {
+              "cpuSeconds": 89.03,
+              "rssKiB": 858224
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 17.173691291000004,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 161.52,
+              "rssKiB": 551680
+            },
+            "control2": {
+              "cpuSeconds": 89.19,
+              "rssKiB": 858224
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 17.441376249999998,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 161.68,
+              "rssKiB": 551680
+            },
+            "control2": {
+              "cpuSeconds": 89.35,
+              "rssKiB": 858224
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 17.711175207999993,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 161.86,
+              "rssKiB": 551680
+            },
+            "control2": {
+              "cpuSeconds": 89.53,
+              "rssKiB": 858224
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403104
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 17.979950666,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 162.04,
+              "rssKiB": 551712
+            },
+            "control2": {
+              "cpuSeconds": 89.73,
+              "rssKiB": 858256
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 18.247115165999993,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 162.25,
+              "rssKiB": 551728
+            },
+            "control2": {
+              "cpuSeconds": 89.94,
+              "rssKiB": 858256
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 18.51558325,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 162.47,
+              "rssKiB": 551728
+            },
+            "control2": {
+              "cpuSeconds": 90.17,
+              "rssKiB": 858256
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 18.782342082999996,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 162.69,
+              "rssKiB": 551760
+            },
+            "control2": {
+              "cpuSeconds": 90.39,
+              "rssKiB": 858272
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 19.062046415999994,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 162.9,
+              "rssKiB": 551760
+            },
+            "control2": {
+              "cpuSeconds": 90.59,
+              "rssKiB": 858272
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 19.335675708000004,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 163.04,
+              "rssKiB": 551776
+            },
+            "control2": {
+              "cpuSeconds": 90.74,
+              "rssKiB": 858272
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 19.601689874999998,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 163.24,
+              "rssKiB": 551808
+            },
+            "control2": {
+              "cpuSeconds": 90.93,
+              "rssKiB": 858272
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 19.866506957999995,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 163.45,
+              "rssKiB": 551824
+            },
+            "control2": {
+              "cpuSeconds": 91.13,
+              "rssKiB": 858272
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 20.141709041000006,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 163.57999999999998,
+              "rssKiB": 551824
+            },
+            "control2": {
+              "cpuSeconds": 91.28,
+              "rssKiB": 858288
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 20.406795916,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 163.78,
+              "rssKiB": 551824
+            },
+            "control2": {
+              "cpuSeconds": 91.48,
+              "rssKiB": 858304
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 20.673864333000004,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 163.96,
+              "rssKiB": 551840
+            },
+            "control2": {
+              "cpuSeconds": 91.67,
+              "rssKiB": 858368
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 20.941767707999993,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 164.15,
+              "rssKiB": 551840
+            },
+            "control2": {
+              "cpuSeconds": 91.86,
+              "rssKiB": 858368
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 21.210411040999993,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 164.32999999999998,
+              "rssKiB": 551840
+            },
+            "control2": {
+              "cpuSeconds": 92.05,
+              "rssKiB": 858368
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 21.473362958000003,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 164.42000000000002,
+              "rssKiB": 551840
+            },
+            "control2": {
+              "cpuSeconds": 92.14,
+              "rssKiB": 858368
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 21.73935325,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 164.57999999999998,
+              "rssKiB": 551840
+            },
+            "control2": {
+              "cpuSeconds": 92.3,
+              "rssKiB": 858368
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 22.004591624999996,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 164.74,
+              "rssKiB": 551856
+            },
+            "control2": {
+              "cpuSeconds": 92.45,
+              "rssKiB": 858368
+            },
+            "gateway1": {
+              "cpuSeconds": 143.5,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 22.271177958000003,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 164.99,
+              "rssKiB": 551904
+            },
+            "control2": {
+              "cpuSeconds": 92.71000000000001,
+              "rssKiB": 858368
+            },
+            "gateway1": {
+              "cpuSeconds": 143.51,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 22.5361495,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 165.14,
+              "rssKiB": 551904
+            },
+            "control2": {
+              "cpuSeconds": 92.88,
+              "rssKiB": 858448
+            },
+            "gateway1": {
+              "cpuSeconds": 143.51,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 22.803124915999994,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 165.28,
+              "rssKiB": 551920
+            },
+            "control2": {
+              "cpuSeconds": 93.02000000000001,
+              "rssKiB": 858448
+            },
+            "gateway1": {
+              "cpuSeconds": 143.51,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 23.06770425,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 165.46,
+              "rssKiB": 551920
+            },
+            "control2": {
+              "cpuSeconds": 93.2,
+              "rssKiB": 858448
+            },
+            "gateway1": {
+              "cpuSeconds": 143.51,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 23.331713415999992,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 165.68,
+              "rssKiB": 551920
+            },
+            "control2": {
+              "cpuSeconds": 93.42,
+              "rssKiB": 858448
+            },
+            "gateway1": {
+              "cpuSeconds": 143.51,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.68,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 23.596029541,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 165.88,
+              "rssKiB": 551920
+            },
+            "control2": {
+              "cpuSeconds": 93.61,
+              "rssKiB": 858448
+            },
+            "gateway1": {
+              "cpuSeconds": 143.51,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.69,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 23.862295791,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 166.11,
+              "rssKiB": 551984
+            },
+            "control2": {
+              "cpuSeconds": 93.8,
+              "rssKiB": 858448
+            },
+            "gateway1": {
+              "cpuSeconds": 143.51,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.69,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 24.132984833000002,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 166.34,
+              "rssKiB": 551984
+            },
+            "control2": {
+              "cpuSeconds": 94.03,
+              "rssKiB": 858448
+            },
+            "gateway1": {
+              "cpuSeconds": 143.51,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.69,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 24.397030624999992,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 166.55,
+              "rssKiB": 551984
+            },
+            "control2": {
+              "cpuSeconds": 94.22999999999999,
+              "rssKiB": 858448
+            },
+            "gateway1": {
+              "cpuSeconds": 143.51,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.69,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 24.660087874999995,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 166.74,
+              "rssKiB": 551984
+            },
+            "control2": {
+              "cpuSeconds": 94.42,
+              "rssKiB": 858448
+            },
+            "gateway1": {
+              "cpuSeconds": 143.51,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.69,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 24.924354040999994,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 166.94,
+              "rssKiB": 551984
+            },
+            "control2": {
+              "cpuSeconds": 94.62,
+              "rssKiB": 858464
+            },
+            "gateway1": {
+              "cpuSeconds": 143.51,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.69,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 25.190955457999998,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 167.11,
+              "rssKiB": 551984
+            },
+            "control2": {
+              "cpuSeconds": 94.8,
+              "rssKiB": 858464
+            },
+            "gateway1": {
+              "cpuSeconds": 143.51,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.69,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 25.460740291,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 167.31,
+              "rssKiB": 551984
+            },
+            "control2": {
+              "cpuSeconds": 95.0,
+              "rssKiB": 858464
+            },
+            "gateway1": {
+              "cpuSeconds": 143.51,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.69,
+              "rssKiB": 448384
+            }
+          }
+        },
+        {
+          "elapsedSeconds": 25.592677000000002,
+          "processes": {
+            "control1": {
+              "cpuSeconds": 167.36,
+              "rssKiB": 551984
+            },
+            "control2": {
+              "cpuSeconds": 95.13,
+              "rssKiB": 858544
+            },
+            "gateway1": {
+              "cpuSeconds": 143.51,
+              "rssKiB": 403120
+            },
+            "gateway2": {
+              "cpuSeconds": 98.69,
+              "rssKiB": 448384
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "publicHot": {
+    "count": 1000,
+    "seconds": 0.383538915999992,
+    "publicProjectionDbLoads": 0,
+    "sqlBefore": "Innodb_row_lock_time\t98505\nInnodb_row_lock_waits\t4031\nQuestions\t2050085\nThreads_running\t3",
+    "sqlAfter": "Innodb_row_lock_time\t98505\nInnodb_row_lock_waits\t4031\nQuestions\t2050137\nThreads_running\t2",
+    "before": [
+      {
+        "HIT": 12871,
+        "MISS": 125,
+        "DB_LOAD": 16,
+        "NEGATIVE_HIT": 0,
+        "SINGLE_FLIGHT_WAIT": 109,
+        "DEGRADED": 0,
+        "INVALIDATED": 11,
+        "INVALIDATION_FAILED": 0
+      },
+      {
+        "HIT": 12832,
+        "MISS": 127,
+        "DB_LOAD": 6,
+        "NEGATIVE_HIT": 0,
+        "SINGLE_FLIGHT_WAIT": 121,
+        "DEGRADED": 0,
+        "INVALIDATED": 0,
+        "INVALIDATION_FAILED": 0
+      }
+    ],
+    "after": [
+      {
+        "HIT": 13371,
+        "MISS": 125,
+        "DB_LOAD": 16,
+        "NEGATIVE_HIT": 0,
+        "SINGLE_FLIGHT_WAIT": 109,
+        "DEGRADED": 0,
+        "INVALIDATED": 11,
+        "INVALIDATION_FAILED": 0
+      },
+      {
+        "HIT": 13332,
+        "MISS": 127,
+        "DB_LOAD": 6,
+        "NEGATIVE_HIT": 0,
+        "SINGLE_FLIGHT_WAIT": 121,
+        "DEGRADED": 0,
+        "INVALIDATED": 0,
+        "INVALIDATION_FAILED": 0
+      }
+    ]
+  },
+  "negative404Repeated": 3,
+  "qpsClaim": "20k HTTP requests completed; not20k QPS",
+  "notExecuted": [
+    "production or independent Linux load",
+    "max sustained saturation",
+    "Redis adversarial slow-reader test in separate D cache probe"
+  ],
+  "sourceCommit": "e5dd462d0e6e390b120237fc5587c1f668bed559",
+  "controlJarSha256": "33d255c6c5f1f3771a3a6fcb2167d7989ce75ac93c6a738ac606660c3dc299a7",
+  "owner": "385510ce6e46454895a7528a3979e351",
+  "project": "flowgate-v11-demo-385510ce6e46",
+  "localRuntime": "/private/tmp/flowgate-e4.QZ1tDk/.local/v12-b/20261201t093848-cb6e",
+  "requests": [
+    {
+      "path": "/portal/api/catalog/apis/1/offers",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/4/publish",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/cache",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/cache",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/4/reconciliation",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/4/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/8807ee6f-b650-46d7-b36d-bdaef5be2b3b/simulate-pay",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/4/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/ad2d8924-75a8-4866-aff4-6f0f4c0f15eb/simulate-pay",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/4/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/040e2889-4bad-43cc-a6c2-e87458da7c85/simulate-pay",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/4/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/7f376ff1-348e-4579-a2a6-8e56d90e6941/simulate-pay",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/4/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/a45ad60e-9d61-4df7-a76a-9240d104ece7/simulate-pay",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/4/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/282e61c5-c162-4a95-af69-0d6491e63daf/simulate-pay",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/4/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/e1518541-fdab-4521-8fa1-cd90ffa264dc/simulate-pay",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/4/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/3c70f669-917a-4d56-9539-c315e408884c/simulate-pay",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/4/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/b8b9162f-6a50-4f6e-9107-9fcc5368f501/simulate-pay",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/4/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/orders/aa012643-8800-4117-8010-fdc461e3062d/simulate-pay",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/cache",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/cache",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/catalog/apis/1/offers",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/5/publish",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/cache",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/cache",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/5/reconciliation",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/5/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/5/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/5/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/5/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/5/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/5/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/5/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/5/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/5/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/5/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/cache",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/cache",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/catalog/apis/1/offers",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/6/publish",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/cache",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/cache",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/6/reconciliation",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/6/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/6/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/6/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/6/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/6/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/6/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/6/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/6/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/6/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/6/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/cache",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/cache",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/catalog/apis?limit=20",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/cache",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/cache",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/cache",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/cache",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/catalog/apis/999999999",
+      "status": 404
+    },
+    {
+      "path": "/portal/api/catalog/apis/999999999",
+      "status": 404
+    },
+    {
+      "path": "/portal/api/catalog/apis/999999999",
+      "status": 404
+    }
+  ],
+  "rootEnvUnchanged": true
+}

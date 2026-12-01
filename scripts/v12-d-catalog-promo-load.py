@@ -59,11 +59,19 @@ if args.resource_evidence:
 raw=[];stages=[]
 for count,concurrency in [(1000,24),(5000,64),(20000,128)]:
  p=l.promotion('D请求阶梯 '+str(count),100);pid=p['id'];sql_before=sql_stats();cache_before=caches();start=time.perf_counter()
+ concurrency_state={'active':0,'peak':0};active_lock=threading.Lock()
  def claim(n):
   _,a,t=rows[n%5000];st=time.perf_counter()
-  try:code,value=c.http_json([l.base,l.second][n%2],f'/portal/api/promotions/{pid}/claim',t,{'applicationId':a,'clientRequestId':'d-'+run+'-'+str(pid)+'-'+str(n%5000)})
-  except c.LocalFailure:code='CLIENT_TIMEOUT';value={}
-  return n,code,value.get('intentId'),(time.perf_counter()-st)*1000
+  with active_lock:
+   concurrency_state['active']+=1
+   concurrency_state['peak']=max(concurrency_state['peak'],concurrency_state['active'])
+  try:
+   try:code,value=c.http_json([l.base,l.second][n%2],f'/portal/api/promotions/{pid}/claim',t,{'applicationId':a,'clientRequestId':'d-'+run+'-'+str(pid)+'-'+str(n%5000)})
+   except c.LocalFailure:code='CLIENT_TIMEOUT';value={}
+   return n,code,value.get('intentId'),(time.perf_counter()-st)*1000,value.get('code'),st-start
+  finally:
+   with active_lock:
+    concurrency_state['active']-=1
  samples = []
  with concurrent.futures.ThreadPoolExecutor(max_workers=concurrency + bool(pids)) as pool:
   stop = threading.Event()
@@ -82,6 +90,7 @@ for count,concurrency in [(1000,24),(5000,64),(20000,128)]:
    sampler.result()
    samples.append(sample_jvms(pids, start))
  counts=collections.Counter(str(x[1]) for x in out);ids={x[2] for x in out if x[1]==202};assert len(ids)==100,(counts,len(ids));l.wait(lambda:l.sql(f'SELECT COUNT(DISTINCT order_id) FROM fg_promo_purchase_intent WHERE promotion_id={pid}')=='100','100 distinct orders',90)
+ orders_observed=time.perf_counter()-start
  authority=l.sql(f"SELECT COUNT(*),COUNT(DISTINCT principal_id),COUNT(DISTINCT order_id) FROM fg_promo_purchase_intent WHERE promotion_id={pid}");assert authority=='100\t100\t100';report=l.request('/admin/promotions/'+str(pid)+'/reconciliation',l.admin);assert report['integrityGaps']==0 and report['reserved']+report['sold']==100,report
  # Pay real first10 via fixture sessions; unique receipt/grant, no synthetic paid KPI.
  for user,a,t in rows[:10]:
@@ -89,7 +98,12 @@ for count,concurrency in [(1000,24),(5000,64),(20000,128)]:
   if mine['status']=='ORDER_READY':l.request('/portal/api/orders/'+mine['order']['orderNo']+'/simulate-pay',t,{})
  l.wait(lambda:l.sql(f"SELECT COUNT(*) FROM fg_promo_purchase_intent i JOIN fg_order o ON o.id=i.order_id WHERE i.promotion_id={pid} AND o.status IN ('PAID_PENDING_FULFILLMENT','FULFILLMENT_RETRY')")=='0','paid grants settle',40)
  db=l.sql(f"SELECT s.total_stock,s.reserved,s.sold,(SELECT COUNT(*) FROM fg_payment_record p JOIN fg_promo_purchase_intent i ON i.order_id=p.order_id WHERE i.promotion_id={pid}),(SELECT COUNT(*) FROM fg_entitlement_grant g JOIN fg_promo_purchase_intent i ON g.source_type='PAID_ORDER' AND g.source_id=i.order_id WHERE i.promotion_id={pid}) FROM fg_promo_stock s WHERE promotion_id={pid}")
- lat=sorted(x[3] for x in out);stages.append({'planned':count,'sent':count,'completed':sum(isinstance(x[1],int) for x in out),'clientShed':0,'timeouts':counts.get('CLIENT_TIMEOUT',0),'concurrency':concurrency,'seconds':seconds,'actualQps':count/seconds,'p50Ms':lat[int(count*.5)],'p95Ms':lat[int(count*.95)],'p99Ms':lat[min(count-1,int(count*.99))],'httpCounts':dict(counts),'uniqueAcceptedIntents':100,'uniqueOrders':100,'promotionId':pid,'authorityTotalReservedSoldPaymentGrant':db,'reconciliation':report,'sqlBefore':sql_before,'sqlAfter':sql_stats(),'cacheBefore':cache_before,'cacheAfter':caches()});raw.extend([[count,*x] for x in out]);print('LOAD '+str(count)+' '+str(counts),flush=True)
+ lat=sorted(x[3] for x in out);stages.append({'planned':count,'sent':count,'completed':sum(isinstance(x[1],int) for x in out),'clientShed':0,'timeouts':counts.get('CLIENT_TIMEOUT',0),'concurrency':concurrency,'seconds':seconds,'actualQps':count/seconds,'p50Ms':lat[int(count*.5)],'p95Ms':lat[int(count*.95)],'p99Ms':lat[min(count-1,int(count*.99))],'httpCounts':dict(counts),'uniqueAcceptedIntents':100,'uniqueOrders':100,'observedPeakInflight':concurrency_state['peak'],
+ 'measuredSendWindowSeconds':max(x[5] for x in out)-min(x[5] for x in out),
+ 'actualSentRps':count/(max(x[5] for x in out)-min(x[5] for x in out)),
+ 'uniqueAcceptancePerSecond':len(ids)/seconds,'orderCompletionObservedSeconds':orders_observed,
+ 'uniqueOrdersPerSecondIncludingQueue':len(ids)/orders_observed,
+ 'businessCodes':dict(collections.Counter(str(x[1])+':'+str(x[4]) for x in out)),'promotionId':pid,'authorityTotalReservedSoldPaymentGrant':db,'reconciliation':report,'sqlBefore':sql_before,'sqlAfter':sql_stats(),'cacheBefore':cache_before,'cacheAfter':caches()});raw.extend([[count,*x] for x in out]);print('LOAD '+str(count)+' '+str(counts),flush=True)
  if samples:
   stages[-1]['jvmResourceSamples'] = samples
 # Real public cold/hot scope; all MySQLQuestions includes readiness/auth/schedulers unlike projection DB_LOAD.
@@ -99,5 +113,5 @@ assert hot==[200]*1000;after=caches();hotreport={'count':1000,'seconds':time.per
 for _ in range(3):l.request('/portal/api/catalog/apis/999999999',expected=404)
 pathout=c.ROOT/'docs/acceptance/evidence';pathout.mkdir(parents=True,exist_ok=True)
 suffix = '-resources' if args.resource_evidence else ''
-with (pathout/('v12-d-promo-load'+suffix+'.csv')).open('w') as f:w=csv.writer(f);w.writerow(['stage','request','status','intentId','latencyMs']);w.writerows(raw)
+with (pathout/('v12-d-promo-load'+suffix+'.csv')).open('w') as f:w=csv.writer(f);w.writerow(['stage','request','status','intentId','latencyMs','businessCode','dispatchSeconds']);w.writerows(raw)
 l.save('v12-d5-catalog-promo-load'+suffix+'.json',{'passed':True,'exitCode':0,'fixtures':'5000 relational isolated identities/apps/sessions,20k stage repeats same request4times; not registrations','hardResourceLimits':{'maxInflight':128,'maxRequests':20000,'perRequestClientTimeoutSeconds':6},'stages':stages,'publicHot':hotreport,'negative404Repeated':3,'qpsClaim':'20k HTTP requests completed; not20k QPS','notExecuted':['production or independent Linux load','max sustained saturation','Redis adversarial slow-reader test in separate D cache probe']});print('D_LOAD_LADDER_PASS',flush=True)

@@ -1,0 +1,127 @@
+{
+  "exitCode": 0,
+  "cases": [
+    {
+      "id": 325,
+      "intent": 325,
+      "eventId": "cfc59552-6a3d-4e1c-bf94-dc408329f715",
+      "attempt": 7,
+      "boundary": "LEASE_BEFORE_PUBLISH",
+      "processExit": 27
+    },
+    {
+      "id": 326,
+      "intent": 326,
+      "eventId": "1bcebdfb-bbbc-44a9-af2a-29a8902c6094",
+      "attempt": 8,
+      "boundary": "LEASE_BEFORE_PUBLISH",
+      "processExit": 27
+    },
+    {
+      "id": 327,
+      "intent": 327,
+      "eventId": "8bd836a7-fe5b-45fa-bdff-4fa889d8e843",
+      "attempt": 8,
+      "boundary": "CONFIRM_BEFORE_WRITEBACK",
+      "processExit": 27
+    }
+  ],
+  "states": [
+    "SENT\t-\tAPPLIED\t1",
+    "FAILED\tFINAL_LEASE_EXPIRED\t-\t0",
+    "FAILED\tFINAL_LEASE_EXPIRED\tAPPLIED\t1"
+  ],
+  "staleWritesChecked": true,
+  "dualControls": true,
+  "pendingValidation": [
+    "300 秒冷却后的 ADMIN 补投"
+  ],
+  "sourceCommit": "e5dd462d0e6e390b120237fc5587c1f668bed559",
+  "controlJarSha256": "33d255c6c5f1f3771a3a6fcb2167d7989ce75ac93c6a738ac606660c3dc299a7",
+  "owner": "385510ce6e46454895a7528a3979e351",
+  "project": "flowgate-v11-demo-385510ce6e46",
+  "localRuntime": "/private/tmp/flowgate-e4.QZ1tDk/.local/v12-b/20261201t093848-cb6e",
+  "requests": [
+    {
+      "path": "/portal/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/my-developers",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps",
+      "status": 201
+    },
+    {
+      "path": "/portal/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/catalog/apis/1/offers",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/15/publish",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/catalog/apis/1/offers",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/publish",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/catalog/apis/1/offers",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/17/publish",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/my-developers",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps",
+      "status": 201
+    },
+    {
+      "path": "/portal/api/my-developers",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps",
+      "status": 201
+    },
+    {
+      "path": "/portal/api/promotions/15/claim",
+      "status": 202
+    },
+    {
+      "path": "/portal/api/promotions/16/claim",
+      "status": 202
+    },
+    {
+      "path": "/portal/api/promotions/17/claim",
+      "status": 202
+    }
+  ],
+  "rootEnvUnchanged": true
+}

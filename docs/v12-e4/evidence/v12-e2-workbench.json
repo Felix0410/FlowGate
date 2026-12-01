@@ -1,0 +1,138 @@
+{
+  "exitCode": 0,
+  "fixtureCounts": [
+    101,
+    101,
+    101
+  ],
+  "pages": {
+    "app": 9,
+    "entitlement": 6,
+    "listing": 6
+  },
+  "foreignAccess": 404,
+  "app": 8400,
+  "entitlementApp": 8299,
+  "subscription": 160,
+  "listing": 109,
+  "sourceCommit": "e5dd462d0e6e390b120237fc5587c1f668bed559",
+  "controlJarSha256": "33d255c6c5f1f3771a3a6fcb2167d7989ce75ac93c6a738ac606660c3dc299a7",
+  "owner": "385510ce6e46454895a7528a3979e351",
+  "project": "flowgate-v11-demo-385510ce6e46",
+  "localRuntime": "/private/tmp/flowgate-e4.QZ1tDk/.local/v12-b/20261201t093848-cb6e",
+  "requests": [
+    {
+      "path": "/portal/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/my-developers",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/my-developers",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps",
+      "status": 201
+    },
+    {
+      "path": "/portal/api/apps?limit=20&afterId=0",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps?limit=20&afterId=25",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps?limit=20&afterId=62",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps?limit=20&afterId=8281",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps?limit=20&afterId=8305",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps?limit=20&afterId=8325",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps?limit=20&afterId=8345",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps?limit=20&afterId=8365",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps?limit=20&afterId=8385",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/subscriptions?applicationId=8299&limit=20&afterId=0",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/subscriptions?applicationId=8299&limit=20&afterId=79",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/subscriptions?applicationId=8299&limit=20&afterId=99",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/subscriptions?applicationId=8299&limit=20&afterId=119",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/subscriptions?applicationId=8299&limit=20&afterId=139",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/subscriptions?applicationId=8299&limit=20&afterId=159",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/listings?limit=20&afterId=0",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/listings?limit=20&afterId=20",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/listings?limit=20&afterId=40",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/listings?limit=20&afterId=60",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/listings?limit=20&afterId=80",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/listings?limit=20&afterId=100",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/subscriptions?applicationId=8299",
+      "status": 404
+    },
+    {
+      "path": "/portal/api/apps?afterId=8399",
+      "status": 200
+    }
+  ],
+  "rootEnvUnchanged": true
+}

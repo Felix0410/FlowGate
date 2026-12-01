@@ -1,0 +1,31 @@
+{
+  "before": {
+    "eventCounts": {
+      "jdk.ExecutionSample": 243,
+      "jdk.ObjectAllocationSample": 9321
+    },
+    "stackMatches": {
+      "jdk.ObjectAllocationSample:v11Authorization": 2170,
+      "jdk.ObjectAllocationSample:verifySnapshot": 2411,
+      "jdk.ObjectAllocationSample:freezeQuotaPolicy": 798,
+      "jdk.ObjectAllocationSample:v12Authorization": 2468,
+      "jdk.ExecutionSample:v12Authorization": 31,
+      "jdk.ExecutionSample:verifySnapshot": 43,
+      "jdk.ExecutionSample:v11Authorization": 34,
+      "jdk.ExecutionSample:freezeQuotaPolicy": 1
+    }
+  },
+  "after": {
+    "eventCounts": {
+      "jdk.ObjectAllocationSample": 6505,
+      "jdk.ExecutionSample": 192
+    },
+    "stackMatches": {
+      "jdk.ObjectAllocationSample:v11Authorization": 273,
+      "jdk.ObjectAllocationSample:v12Authorization": 391,
+      "jdk.ExecutionSample:v12Authorization": 11,
+      "jdk.ExecutionSample:v11Authorization": 3
+    }
+  },
+  "method": "Single primary Control, JDK JFR profile 34s, both captured under the 3300-request 110 rps scenario. Counts are sampled stacks, not calls or causal CPU deltas. After is the snapshot-only trial. Sanitized extract excludes environment and raw JFR."
+}

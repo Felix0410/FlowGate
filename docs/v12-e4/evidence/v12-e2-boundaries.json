@@ -1,0 +1,107 @@
+{
+  "exitCode": 0,
+  "commerce": [
+    {
+      "orders": 1000,
+      "httpSeconds": 0.038
+    },
+    {
+      "orders": 1001,
+      "httpSeconds": 0.032
+    }
+  ],
+  "usage": [
+    {
+      "events": 10000,
+      "httpSeconds": 0.749
+    },
+    {
+      "events": 10001,
+      "httpSeconds": 0.602
+    }
+  ],
+  "orphansDetected": 2,
+  "utcAdjacentEvents": 0,
+  "capacity": 99000,
+  "capacityHttpSeconds": 1.403,
+  "usageExplain": "1\tSIMPLE\to\tNULL\trange\tPRIMARY,ix_e2_usage_event_day\tPRIMARY\t8\tNULL\t16736\t10.00\tUsing where",
+  "promotionExplain": "1\tSIMPLE\tfg_promo_purchase_intent\tNULL\trange\tPRIMARY,promotion_id,ix_e2_promo_intent_page\tPRIMARY\t8\tNULL\t49665\t50.00\tUsing where",
+  "historicalLookup": true,
+  "loginRateLimit429": true,
+  "sourceCommit": "e5dd462d0e6e390b120237fc5587c1f668bed559",
+  "controlJarSha256": "33d255c6c5f1f3771a3a6fcb2167d7989ce75ac93c6a738ac606660c3dc299a7",
+  "owner": "385510ce6e46454895a7528a3979e351",
+  "project": "flowgate-v11-demo-385510ce6e46",
+  "localRuntime": "/private/tmp/flowgate-e4.QZ1tDk/.local/v12-b/20261201t093848-cb6e",
+  "requests": [
+    {
+      "path": "/admin/commerce/reconciliation",
+      "status": 200
+    },
+    {
+      "path": "/admin/commerce/reconciliation",
+      "status": 200
+    },
+    {
+      "path": "/admin/commerce/reconciliation",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/my-developers",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps",
+      "status": 201
+    },
+    {
+      "path": "/admin/commerce/reconciliation",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/reconciliation?day=2026-10-27",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/reconciliation?day=2026-10-27",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/reconciliation?day=2026-10-28",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/catalog/apis/1/offers",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/41/publish",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/41/reconciliation",
+      "status": 200
+    },
+    {
+      "path": "/admin/messaging/events?chain=promotion&limit=1",
+      "status": 200
+    },
+    {
+      "path": "/admin/messaging/events?chain=promotion&eventId=b3fcde78-e658-41b3-b7f1-293ece8a637b",
+      "status": 200
+    },
+    {
+      "path": "/admin/auth/login",
+      "status": 429
+    }
+  ],
+  "rootEnvUnchanged": true
+}

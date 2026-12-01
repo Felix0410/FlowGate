@@ -16,16 +16,15 @@ import org.springframework.transaction.support.TransactionTemplate;
 @Service
 public class QuotaChargeService {
  private final ApplicationEntryMapper apps;private final DeveloperEntryMapper developers;private final PrincipalMapper principals;private final AppPrincipalEntryMapper links;private final AppCredentialStateMapper states;private final SubscriptionEntryMapper subscriptions;private final ApiPlanEntryMapper plans;
- private final QuotaBalanceEntryMapper balances;private final QuotaLedgerEntryMapper ledger;private final OutboxEventEntryMapper outbox;private final ConfigReleaseMapper releases;private final QuotaActivationService activation;private final TransactionTemplate tx;
- public QuotaChargeService(ApplicationEntryMapper apps,DeveloperEntryMapper developers,PrincipalMapper principals,AppPrincipalEntryMapper links,AppCredentialStateMapper states,SubscriptionEntryMapper subscriptions,ApiPlanEntryMapper plans,QuotaBalanceEntryMapper balances,QuotaLedgerEntryMapper ledger,OutboxEventEntryMapper outbox,ConfigReleaseMapper releases,QuotaActivationService activation,PlatformTransactionManager manager){this.apps=apps;this.developers=developers;this.principals=principals;this.links=links;this.states=states;this.subscriptions=subscriptions;this.plans=plans;this.balances=balances;this.ledger=ledger;this.outbox=outbox;this.releases=releases;this.activation=activation;this.tx=new TransactionTemplate(manager);tx.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);tx.setTimeout(4);tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);}
- private record Context(ApplicationEntry app,RouteSpec route,long policy,String fingerprint){}
+ private final QuotaBalanceEntryMapper balances;private final QuotaLedgerEntryMapper ledger;private final OutboxEventEntryMapper outbox;private final ConfigReleaseMapper releases;private final QuotaActivationService activation;private final QuotaReleasePlans releasePlans;private final TransactionTemplate tx;
+ public QuotaChargeService(ApplicationEntryMapper apps,DeveloperEntryMapper developers,PrincipalMapper principals,AppPrincipalEntryMapper links,AppCredentialStateMapper states,SubscriptionEntryMapper subscriptions,ApiPlanEntryMapper plans,QuotaBalanceEntryMapper balances,QuotaLedgerEntryMapper ledger,OutboxEventEntryMapper outbox,ConfigReleaseMapper releases,QuotaActivationService activation,QuotaReleasePlans releasePlans,PlatformTransactionManager manager){this.apps=apps;this.developers=developers;this.principals=principals;this.links=links;this.states=states;this.subscriptions=subscriptions;this.plans=plans;this.balances=balances;this.ledger=ledger;this.outbox=outbox;this.releases=releases;this.activation=activation;this.releasePlans=releasePlans;this.tx=new TransactionTemplate(manager);tx.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);tx.setTimeout(4);tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);}
+ private record Context(ApplicationEntry app,long policy,String fingerprint){}
  private ApiFailure denied(String code,String text){return new ApiFailure(403,code,text);}
  private Context context(QuotaCharge q){
   var release=releases.selectOne(new QueryWrapper<ConfigRelease>().eq("version",q.appliedVersion()));
   if(release==null||!release.sha256.equals(q.snapshotChecksum()))throw new ApiFailure(409,"CONFIG_VERSION_MISMATCH","历史配置版本或校验和不匹配");
-  var snapshot=SnapshotCodec.JSON.readValue(release.snapshotJson,Snapshot.class);SnapshotCodec.verify(snapshot);
-  var route=snapshot.routes().stream().filter(r->r.routeId().equals(q.routeId())).findFirst().orElseThrow(()->new ApiFailure(409,"CONFIG_VERSION_MISMATCH","历史路由不存在"));
-  var plan=QuotaPolicy.freeze(snapshot,route);
+  var rule=releasePlans.resolve(q.appliedVersion(),release.snapshotJson,q.routeId());
+  var plan=rule.plan();
   if(plan.mode()!=QuotaPolicy.Mode.V11_APP||plan.apiId()!=q.apiId()||plan.units()!=q.units())throw new ApiFailure(409,"CONFIG_VERSION_MISMATCH","历史计量策略/API/单位不匹配");
   var link=links.selectById(q.principalId());if(link==null)throw denied("APP_TOKEN_REVOKED","应用主体关联无效");
   // 1. 先应用共享锁再查客户/身份，和停用、轮换的应用独占锁形成一致授权边界。
@@ -33,9 +32,9 @@ public class QuotaChargeService {
   var developer=developers.shareById(app.developerId);if(developer==null||!"ACTIVE".equals(developer.status))throw denied("DEVELOPER_DISABLED","客户已停用");
   var principal=principals.shareById(q.principalId());var state=states.shareById(q.principalId());
   if(principal==null||!"APP_CALLER".equals(principal.principalType)||!"APP_CALLER".equals(principal.role)||!Boolean.TRUE.equals(principal.enabled)||state==null||!Boolean.TRUE.equals(state.enabled)||state.generation!=q.credentialGeneration())throw denied("APP_TOKEN_REVOKED","应用凭证已撤销或代次过期");
-  var scopes=SnapshotCodec.JSON.readValue(principal.scopesJson,List.class);if(!scopes.contains(route.requiredScope()))throw denied("INSUFFICIENT_SCOPE","应用未获API所需Scope");
+  var scopes=SnapshotCodec.JSON.readValue(principal.scopesJson,List.class);if(!scopes.contains(rule.requiredScope()))throw denied("INSUFFICIENT_SCOPE","应用未获API所需Scope");
   String fingerprint=SnapshotCodec.digest(SnapshotCodec.JSON.writeValueAsString(List.of(app.id,q.principalId(),q.credentialGeneration(),q.apiId(),q.routeId(),plan.policyId(),q.units(),q.appliedVersion(),q.snapshotChecksum())));
-  return new Context(app,route,plan.policyId(),fingerprint);
+  return new Context(app,plan.policyId(),fingerprint);
  }
  /** 余额冻结后不可切换套餐/订阅；仅比较并拒绝，不修改已有额度、流水或订阅。 */
  static void requireFrozenBalance(QuotaBalanceEntry balance,SubscriptionEntry sub,ApiPlanEntry plan){
@@ -68,8 +67,13 @@ public class QuotaChargeService {
   long occupied=subscriptions.selectCount(new QueryWrapper<SubscriptionEntry>()
       .eq("application_id",c.app.id).lt("effective_at",end).gt("expires_at",begin));
   if(occupied!=1)throw new ApiFailure(409,"QUOTA_SUBSCRIPTION_MISMATCH","本月存在多条历史订阅，请先完成只读迁移核查");
-  balances.initialize(c.app.id,period,sub.id,plan.id,sub.planVersionSnapshot,plan.monthlyUnits);var balance=balances.locked(c.app.id,period);
-  // 5. ON DUPLICATE KEY只是防止双建余额，不代表旧余额所冻结的套餐仍与当前授权一致。
+  // 5. 已冻结月份直接锁定余额，避免每次授权都尝试 INSERT。首次并发初始化仍由唯一键收敛，
+  //    插入后重新锁定读取，并校验最终行所冻结的套餐和订阅。
+  var balance=balances.locked(c.app.id,period);
+  if(balance==null){
+   balances.initialize(c.app.id,period,sub.id,plan.id,sub.planVersionSnapshot,plan.monthlyUnits);
+   balance=balances.locked(c.app.id,period);
+  }
   requireFrozenBalance(balance,sub,plan);
   // 持余额行锁后的当前读还可识别同应用并发重复，额度恰好耗尽时也不误返回429。
   old=ledger.current(q.chargeId());if(old!=null)return duplicate(old,c);

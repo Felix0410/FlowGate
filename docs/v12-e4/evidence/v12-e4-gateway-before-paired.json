@@ -1,0 +1,501 @@
+{
+  "phase": "before",
+  "source": "a09a6416c00152b44ad63e7df06a3aa2a5f21ffa",
+  "controlJarSha256": "ad4cfbcc1814f943cab90efb6e5b3c7b37b84c0f5033a7ec5e6cddc7e3bd0b3c",
+  "gatewayJarSha256": "bcbb82227c852954b9df209e27cf80ea68648238d7e2b8dd54c2a64003b67c70",
+  "fixtureVersion": 7,
+  "transport": "HTTP/1.1 keep-alive per worker and loopback origin",
+  "qualifyingStage": "zero errors and shed, actual rate >=98% and successful p99 <=50ms over the scheduled stage",
+  "samples": [
+    {
+      "planned": 800,
+      "sent": 800,
+      "completed": 800,
+      "success": 800,
+      "plannedRps": 100,
+      "actualSentRps": 99.9915449899324,
+      "maxInflight": 32,
+      "observedPeakInflight": 3,
+      "counts": {
+        "200": 800
+      },
+      "elapsedSeconds": 7.991476125,
+      "completedQps": 100.10666208428421,
+      "successQps": 100.10666208428421,
+      "successLatencyMs": {
+        "p50": 0.5429580000004819,
+        "p95": 1.7287079999999122,
+        "p99": 3.380333000000846
+      },
+      "completedLatencyMs": {
+        "p50": 0.5429580000004819,
+        "p95": 1.7287079999999122,
+        "p99": 3.380333000000846
+      },
+      "dispatchLagMs": {
+        "p50": 1.6172089999990646,
+        "p95": 2.566417000000598,
+        "p99": 4.514542000000787
+      },
+      "name": "1-DIRECT",
+      "groups": [
+        "DIRECT"
+      ],
+      "resourcesBefore": {
+        "ps": "  628   0:16.08 475680\n  714   0:15.89 439104\n96138   0:28.12 223440\n96255   1:05.37 387904\n96658   1:05.51 403360\n",
+        "sql": "Innodb_row_lock_time\t36793\nInnodb_row_lock_waits\t1259\nQuestions\t223861\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "resourcesAfter": {
+        "ps": "  628   0:16.71 478960\n  714   0:16.70 443152\n96138   0:28.35 223456\n96255   1:05.40 387856\n96658   1:05.59 403360\n",
+        "sql": "Innodb_row_lock_time\t36793\nInnodb_row_lock_waits\t1259\nQuestions\t225865\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t1\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "startEpoch": 1796119152.1657321,
+      "unexpectedErrors": 0,
+      "expectedBusinessRejections": 0,
+      "admissible": true
+    },
+    {
+      "planned": 800,
+      "sent": 800,
+      "completed": 800,
+      "success": 800,
+      "plannedRps": 100,
+      "actualSentRps": 99.99596110063368,
+      "maxInflight": 32,
+      "observedPeakInflight": 2,
+      "counts": {
+        "200": 800
+      },
+      "elapsedSeconds": 7.9914171660000015,
+      "completedQps": 100.10740065024405,
+      "successQps": 100.10740065024405,
+      "successLatencyMs": {
+        "p50": 1.2220830000018168,
+        "p95": 2.998665999999872,
+        "p99": 4.543458999997085
+      },
+      "completedLatencyMs": {
+        "p50": 1.2220830000018168,
+        "p95": 2.998665999999872,
+        "p99": 4.543458999997085
+      },
+      "dispatchLagMs": {
+        "p50": 1.4386249999986944,
+        "p95": 2.4798329999988766,
+        "p99": 2.828790999998887
+      },
+      "name": "1-PROXY",
+      "groups": [
+        "PROXY"
+      ],
+      "resourcesBefore": {
+        "ps": "  628   0:16.84 479168\n  714   0:16.78 443360\n96138   0:28.38 223456\n96255   1:05.55 387920\n96658   1:05.81 403392\n",
+        "sql": "Innodb_row_lock_time\t36793\nInnodb_row_lock_waits\t1259\nQuestions\t226098\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t1\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "resourcesAfter": {
+        "ps": "  628   0:17.44 480496\n  714   0:17.59 447120\n96138   0:28.59 223472\n96255   1:06.20 388208\n96658   1:06.49 403552\n",
+        "sql": "Innodb_row_lock_time\t36796\nInnodb_row_lock_waits\t1260\nQuestions\t228055\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "startEpoch": 1796119161.917142,
+      "unexpectedErrors": 0,
+      "expectedBusinessRejections": 0,
+      "admissible": true
+    },
+    {
+      "planned": 800,
+      "sent": 800,
+      "completed": 800,
+      "success": 800,
+      "plannedRps": 100,
+      "actualSentRps": 99.98631072421928,
+      "maxInflight": 32,
+      "observedPeakInflight": 2,
+      "counts": {
+        "200": 800
+      },
+      "elapsedSeconds": 7.997066584000002,
+      "completedQps": 100.03668115013406,
+      "successQps": 100.03668115013406,
+      "successLatencyMs": {
+        "p50": 2.7542079999989255,
+        "p95": 5.3383750000008945,
+        "p99": 6.681874999998172
+      },
+      "completedLatencyMs": {
+        "p50": 2.7542079999989255,
+        "p95": 5.3383750000008945,
+        "p99": 6.681874999998172
+      },
+      "dispatchLagMs": {
+        "p50": 1.4214999999992983,
+        "p95": 2.500916999998992,
+        "p99": 3.376000000002932
+      },
+      "name": "1-GOVERNED",
+      "groups": [
+        "GOVERNED"
+      ],
+      "resourcesBefore": {
+        "ps": "  628   0:17.48 480544\n  714   0:17.66 447200\n96138   0:28.61 223472\n96255   1:06.30 388240\n96658   1:06.61 403552\n",
+        "sql": "Innodb_row_lock_time\t36796\nInnodb_row_lock_waits\t1260\nQuestions\t228332\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "resourcesAfter": {
+        "ps": "  628   0:18.05 481728\n  714   0:18.16 448960\n96138   0:28.80 223472\n96255   1:07.02 388464\n96658   1:07.39 403648\n",
+        "sql": "Innodb_row_lock_time\t36797\nInnodb_row_lock_waits\t1261\nQuestions\t230340\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "startEpoch": 1796119171.852054,
+      "unexpectedErrors": 0,
+      "expectedBusinessRejections": 0,
+      "admissible": true
+    },
+    {
+      "planned": 800,
+      "sent": 800,
+      "completed": 800,
+      "success": 800,
+      "plannedRps": 100,
+      "actualSentRps": 100.00087397013812,
+      "maxInflight": 32,
+      "observedPeakInflight": 14,
+      "counts": {
+        "200": 800
+      },
+      "elapsedSeconds": 8.005541542000003,
+      "completedQps": 99.93077867411056,
+      "successQps": 99.93077867411056,
+      "successLatencyMs": {
+        "p50": 19.675833000000864,
+        "p95": 94.76633400000622,
+        "p99": 131.9266249999984
+      },
+      "completedLatencyMs": {
+        "p50": 19.675833000000864,
+        "p95": 94.76633400000622,
+        "p99": 131.9266249999984
+      },
+      "dispatchLagMs": {
+        "p50": 0.614125000005572,
+        "p95": 2.318082999998694,
+        "p99": 2.501000000002307
+      },
+      "name": "1-METERED_V11",
+      "groups": [
+        "METERED_V11"
+      ],
+      "resourcesBefore": {
+        "ps": "  628   0:20.98 571792\n  714   0:18.36 449392\n96138   0:28.84 223488\n96255   1:07.21 388496\n96658   1:07.58 403648\n",
+        "sql": "Innodb_row_lock_time\t36797\nInnodb_row_lock_waits\t1261\nQuestions\t235648\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "resourcesAfter": {
+        "ps": "  628   0:29.41 839088\n  714   0:18.88 450336\n96138   0:29.02 223504\n96255   1:08.12 388768\n96658   1:08.56 403712\n",
+        "sql": "Innodb_row_lock_time\t41597\nInnodb_row_lock_waits\t1389\nQuestions\t259242\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "startEpoch": 1796119184.929051,
+      "unexpectedErrors": 0,
+      "expectedBusinessRejections": 0,
+      "admissible": false
+    },
+    {
+      "planned": 800,
+      "sent": 800,
+      "completed": 800,
+      "success": 800,
+      "plannedRps": 100,
+      "actualSentRps": 99.98507046674237,
+      "maxInflight": 32,
+      "observedPeakInflight": 9,
+      "counts": {
+        "200": 800
+      },
+      "elapsedSeconds": 8.003612125000004,
+      "completedQps": 99.95486881493518,
+      "successQps": 99.95486881493518,
+      "successLatencyMs": {
+        "p50": 13.329667000000711,
+        "p95": 50.8294580000026,
+        "p99": 83.57170800000091
+      },
+      "completedLatencyMs": {
+        "p50": 13.329667000000711,
+        "p95": 50.8294580000026,
+        "p99": 83.57170800000091
+      },
+      "dispatchLagMs": {
+        "p50": 0.3906250000014211,
+        "p95": 2.327499999999816,
+        "p99": 2.485124999999755
+      },
+      "name": "1-METERED_V12",
+      "groups": [
+        "METERED_V12"
+      ],
+      "resourcesBefore": {
+        "ps": "  628   0:30.38 839936\n  714   0:18.98 450336\n96138   0:29.06 223504\n96255   1:08.48 388960\n96658   1:08.78 403744\n",
+        "sql": "Innodb_row_lock_time\t41597\nInnodb_row_lock_waits\t1389\nQuestions\t262827\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "resourcesAfter": {
+        "ps": "  628   0:34.16 842064\n  714   0:19.37 451056\n96138   0:29.24 223520\n96255   1:09.42 389440\n96658   1:09.67 403792\n",
+        "sql": "Innodb_row_lock_time\t43904\nInnodb_row_lock_waits\t1476\nQuestions\t279255\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "startEpoch": 1796119196.797359,
+      "unexpectedErrors": 0,
+      "expectedBusinessRejections": 0,
+      "admissible": false
+    },
+    {
+      "planned": 800,
+      "sent": 800,
+      "completed": 800,
+      "success": 800,
+      "plannedRps": 100,
+      "actualSentRps": 99.99420762303573,
+      "maxInflight": 32,
+      "observedPeakInflight": 6,
+      "counts": {
+        "200": 800
+      },
+      "elapsedSeconds": 8.001513125000002,
+      "completedQps": 99.98108951424106,
+      "successQps": 99.98108951424106,
+      "successLatencyMs": {
+        "p50": 12.617250000005242,
+        "p95": 27.366083000003982,
+        "p99": 39.75016600000458
+      },
+      "completedLatencyMs": {
+        "p50": 12.617250000005242,
+        "p95": 27.366083000003982,
+        "p99": 39.75016600000458
+      },
+      "dispatchLagMs": {
+        "p50": 0.5089590000011412,
+        "p95": 2.185167000007482,
+        "p99": 2.4794999999926404
+      },
+      "name": "2-METERED_V12",
+      "groups": [
+        "METERED_V12"
+      ],
+      "resourcesBefore": {
+        "ps": "  628   0:34.84 842256\n  714   0:19.46 451072\n96138   0:29.27 223520\n96255   1:09.66 389584\n96658   1:09.90 403904\n",
+        "sql": "Innodb_row_lock_time\t43904\nInnodb_row_lock_waits\t1476\nQuestions\t282814\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "resourcesAfter": {
+        "ps": "  628   0:38.44 843008\n  714   0:19.70 451296\n96138   0:29.56 223648\n96255   1:10.37 389632\n96658   1:10.60 403984\n",
+        "sql": "Innodb_row_lock_time\t44573\nInnodb_row_lock_waits\t1553\nQuestions\t299194\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t1\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "startEpoch": 1796119208.525252,
+      "unexpectedErrors": 0,
+      "expectedBusinessRejections": 0,
+      "admissible": true
+    },
+    {
+      "planned": 800,
+      "sent": 800,
+      "completed": 800,
+      "success": 800,
+      "plannedRps": 100,
+      "actualSentRps": 99.99352593166273,
+      "maxInflight": 32,
+      "observedPeakInflight": 5,
+      "counts": {
+        "200": 800
+      },
+      "elapsedSeconds": 8.006022916999996,
+      "completedQps": 99.92477017537377,
+      "successQps": 99.92477017537377,
+      "successLatencyMs": {
+        "p50": 17.43283299998666,
+        "p95": 28.764375000008613,
+        "p99": 33.588374999993675
+      },
+      "completedLatencyMs": {
+        "p50": 17.43283299998666,
+        "p95": 28.764375000008613,
+        "p99": 33.588374999993675
+      },
+      "dispatchLagMs": {
+        "p50": 0.7324999999980264,
+        "p95": 2.299708999998984,
+        "p99": 2.480583999997066
+      },
+      "name": "2-METERED_V11",
+      "groups": [
+        "METERED_V11"
+      ],
+      "resourcesBefore": {
+        "ps": "  628   0:39.49 843200\n  714   0:19.78 451344\n96138   0:29.59 223648\n96255   1:10.53 389648\n96658   1:10.75 403984\n",
+        "sql": "Innodb_row_lock_time\t44573\nInnodb_row_lock_waits\t1553\nQuestions\t304461\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "resourcesAfter": {
+        "ps": "  628   0:44.37 844064\n  714   0:20.10 449968\n96138   0:29.76 223664\n96255   1:11.48 389840\n96658   1:11.72 404304\n",
+        "sql": "Innodb_row_lock_time\t44654\nInnodb_row_lock_waits\t1591\nQuestions\t328043\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "startEpoch": 1796119220.981022,
+      "unexpectedErrors": 0,
+      "expectedBusinessRejections": 0,
+      "admissible": true
+    },
+    {
+      "planned": 800,
+      "sent": 800,
+      "completed": 800,
+      "success": 800,
+      "plannedRps": 100,
+      "actualSentRps": 99.97586051605376,
+      "maxInflight": 32,
+      "observedPeakInflight": 3,
+      "counts": {
+        "200": 800
+      },
+      "elapsedSeconds": 7.996004583000001,
+      "completedQps": 100.04996766770861,
+      "successQps": 100.04996766770861,
+      "successLatencyMs": {
+        "p50": 2.9278749999974707,
+        "p95": 5.74749999999824,
+        "p99": 8.715875000007145
+      },
+      "completedLatencyMs": {
+        "p50": 2.9278749999974707,
+        "p95": 5.74749999999824,
+        "p99": 8.715875000007145
+      },
+      "dispatchLagMs": {
+        "p50": 1.5164999999939255,
+        "p95": 2.5024579999950447,
+        "p99": 4.4531659999904605
+      },
+      "name": "2-GOVERNED",
+      "groups": [
+        "GOVERNED"
+      ],
+      "resourcesBefore": {
+        "ps": "  628   0:44.39 844064\n  714   0:20.12 449984\n96138   0:29.77 223664\n96255   1:11.56 389840\n96658   1:11.80 404320\n",
+        "sql": "Innodb_row_lock_time\t44654\nInnodb_row_lock_waits\t1591\nQuestions\t328295\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "resourcesAfter": {
+        "ps": "  628   0:44.62 844144\n  714   0:20.55 450208\n96138   0:29.96 223680\n96255   1:12.19 389872\n96658   1:12.44 404400\n",
+        "sql": "Innodb_row_lock_time\t44654\nInnodb_row_lock_waits\t1591\nQuestions\t330282\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "startEpoch": 1796119230.843179,
+      "unexpectedErrors": 0,
+      "expectedBusinessRejections": 0,
+      "admissible": true
+    },
+    {
+      "planned": 800,
+      "sent": 800,
+      "completed": 800,
+      "success": 800,
+      "plannedRps": 100,
+      "actualSentRps": 99.99624650339251,
+      "maxInflight": 32,
+      "observedPeakInflight": 2,
+      "counts": {
+        "200": 800
+      },
+      "elapsedSeconds": 7.991769000000005,
+      "completedQps": 100.1029934674037,
+      "successQps": 100.1029934674037,
+      "successLatencyMs": {
+        "p50": 1.4408329999895386,
+        "p95": 3.3364169999998694,
+        "p99": 5.195542000009823
+      },
+      "completedLatencyMs": {
+        "p50": 1.4408329999895386,
+        "p95": 3.3364169999998694,
+        "p99": 5.195542000009823
+      },
+      "dispatchLagMs": {
+        "p50": 1.4101249999924903,
+        "p95": 2.539791000003788,
+        "p99": 4.645707999998194
+      },
+      "name": "2-PROXY",
+      "groups": [
+        "PROXY"
+      ],
+      "resourcesBefore": {
+        "ps": "  628   0:44.63 844144\n  714   0:20.57 450224\n96138   0:29.98 223680\n96255   1:12.24 389872\n96658   1:12.48 404400\n",
+        "sql": "Innodb_row_lock_time\t44654\nInnodb_row_lock_waits\t1591\nQuestions\t330527\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "resourcesAfter": {
+        "ps": "  628   0:44.85 844208\n  714   0:21.07 450560\n96138   0:30.19 223680\n96255   1:12.60 389888\n96658   1:12.84 404480\n",
+        "sql": "Innodb_row_lock_time\t44655\nInnodb_row_lock_waits\t1593\nQuestions\t332511\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "startEpoch": 1796119240.5414279,
+      "unexpectedErrors": 0,
+      "expectedBusinessRejections": 0,
+      "admissible": true
+    },
+    {
+      "planned": 800,
+      "sent": 800,
+      "completed": 800,
+      "success": 800,
+      "plannedRps": 100,
+      "actualSentRps": 99.99747090146502,
+      "maxInflight": 32,
+      "observedPeakInflight": 2,
+      "counts": {
+        "200": 800
+      },
+      "elapsedSeconds": 7.990863832999992,
+      "completedQps": 100.11433265778199,
+      "successQps": 100.11433265778199,
+      "successLatencyMs": {
+        "p50": 0.7367920000120876,
+        "p95": 2.0814580000063643,
+        "p99": 3.9316659999997228
+      },
+      "completedLatencyMs": {
+        "p50": 0.7367920000120876,
+        "p95": 2.0814580000063643,
+        "p99": 3.9316659999997228
+      },
+      "dispatchLagMs": {
+        "p50": 1.6159169999951928,
+        "p95": 2.8051669999911155,
+        "p99": 5.396125000004304
+      },
+      "name": "2-DIRECT",
+      "groups": [
+        "DIRECT"
+      ],
+      "resourcesBefore": {
+        "ps": "  628   0:44.87 844208\n  714   0:21.09 450560\n96138   0:30.21 223696\n96255   1:12.60 389888\n96658   1:12.84 404480\n",
+        "sql": "Innodb_row_lock_time\t44655\nInnodb_row_lock_waits\t1593\nQuestions\t332685\nThreads_running\t2",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t0\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "resourcesAfter": {
+        "ps": "  628   0:45.14 844272\n  714   0:21.43 450640\n96138   0:30.45 223696\n96255   1:12.64 389888\n96658   1:12.86 404480\n",
+        "sql": "Innodb_row_lock_time\t44655\nInnodb_row_lock_waits\t1593\nQuestions\t334692\nThreads_running\t3",
+        "rabbit": "Timeout: 60.0 seconds ...\nListing queues for vhost /flowgate-v12 ...\nname\tmessages\nflowgate.usage.v12.poison\t0\nflowgate.commerce.v12.retry\t0\nflowgate.usage.v12.aggregate\t1\nflowgate.commerce.v12.promo.intents\t0\nflowgate.usage.legacy.poison\t0\nflowgate.usage.v12.retry\t0\nflowgate.commerce.v12.orders\t0\nflowgate.commerce.v12.promo.retry\t0\nflowgate.usage.legacy.retry\t0\nflowgate.commerce.v12.poison\t2\nflowgate.usage.legacy.aggregate\t0\nflowgate.commerce.v12.promo.poison\t0"
+      },
+      "startEpoch": 1796119250.182347,
+      "unexpectedErrors": 0,
+      "expectedBusinessRejections": 0,
+      "admissible": true
+    }
+  ]
+}

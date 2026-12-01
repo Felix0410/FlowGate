@@ -1,0 +1,2084 @@
+{
+  "exitCode": 0,
+  "eventId": "1bcebdfb-bbbc-44a9-af2a-29a8902c6094",
+  "adminStatuses": [
+    200,
+    409
+  ],
+  "consumedDenied": true,
+  "terminal": "IGNORED_TERMINAL",
+  "expiredOrders": 0,
+  "replayedAuditRows": 1,
+  "sourceCommit": "e5dd462d0e6e390b120237fc5587c1f668bed559",
+  "controlJarSha256": "33d255c6c5f1f3771a3a6fcb2167d7989ce75ac93c6a738ac606660c3dc299a7",
+  "owner": "385510ce6e46454895a7528a3979e351",
+  "project": "flowgate-v11-demo-385510ce6e46",
+  "localRuntime": "/private/tmp/flowgate-e4.QZ1tDk/.local/v12-b/20261201t093848-cb6e",
+  "requests": [
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/16/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/17/events",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/events/8bd836a7-fe5b-45fa-bdff-4fa889d8e843/replay",
+      "status": 409
+    },
+    {
+      "path": "/admin/messaging/diagnostics",
+      "status": 200
+    }
+  ],
+  "rootEnvUnchanged": true
+}

@@ -1,0 +1,173 @@
+{
+  "passed": true,
+  "checks": [
+    "actual isolated Redis FLUSHDB fails claim503 without MySQL reservation",
+    "ADMIN rebuild advances DB epoch and derives capacity from DB",
+    "SCRIPT FLUSH with EVALSHA fallback",
+    "real Rabbit container stopped: HTTP202 durable before broker confirmation",
+    "ACCEPTED creation deadline releases stock/own slot",
+    "Rabbit restart late event ignored without resurrecting order",
+    "MySQL pause/unpause: public response or client timeout, then recovery",
+    "existing isolated API Ledger rows/units unchanged",
+    "100-stock Intent/Order/Payment/Outbox/Consumed/Slot/Grant enhanced RR check has zero gaps"
+  ],
+  "promotionId": 11,
+  "epochBefore": 2,
+  "epochAfter": 3,
+  "reconciliation": {
+    "promotionId": 11,
+    "intents": 1,
+    "asOfUtc": "2026-12-01T10:31:12.258Z",
+    "available": 3,
+    "expectedReserved": 0,
+    "complete": true,
+    "reserved": 0,
+    "status": "PROVISIONAL",
+    "integrityGaps": 0,
+    "total": 3,
+    "checked": 1,
+    "expectedSold": 0,
+    "sold": 0
+  },
+  "loadReconciliation": {
+    "promotionId": 5,
+    "intents": 100,
+    "asOfUtc": "2026-12-01T10:31:12.329Z",
+    "available": 0,
+    "expectedReserved": 100,
+    "complete": true,
+    "reserved": 100,
+    "status": "PROVISIONAL",
+    "integrityGaps": 0,
+    "total": 100,
+    "checked": 100,
+    "expectedSold": 0,
+    "sold": 0
+  },
+  "mysqlPauseStatus": 503,
+  "notExecuted": [
+    "full historical B23/C26 matrices",
+    "5000/20000 load levels",
+    "owner manual acceptance"
+  ],
+  "sourceCommit": "e5dd462d0e6e390b120237fc5587c1f668bed559",
+  "controlJarSha256": "33d255c6c5f1f3771a3a6fcb2167d7989ce75ac93c6a738ac606660c3dc299a7",
+  "owner": "385510ce6e46454895a7528a3979e351",
+  "project": "flowgate-v11-demo-385510ce6e46",
+  "localRuntime": "/private/tmp/flowgate-e4.QZ1tDk/.local/v12-b/20261201t093848-cb6e",
+  "requests": [
+    {
+      "path": "/portal/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/my-developers",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/catalog/apis/1/offers",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/11/publish",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/apps",
+      "status": 201
+    },
+    {
+      "path": "/admin/promotions/11",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/11/claim",
+      "status": 503
+    },
+    {
+      "path": "/portal/api/promotions/11/my-claim",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/11/rebuild",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/promotions/11/claim",
+      "status": 202
+    },
+    {
+      "path": "/portal/api/purchase-intents/321",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/purchase-intents/321",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/purchase-intents/321",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/purchase-intents/321",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/purchase-intents/321",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/purchase-intents/321",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/purchase-intents/321",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/purchase-intents/321",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/purchase-intents/321",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/purchase-intents/321",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/purchase-intents/321",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/purchase-intents/321",
+      "status": 200
+    },
+    {
+      "path": "/portal/api/purchase-intents/321",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/11",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/11/reconciliation",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/5/reconciliation",
+      "status": 200
+    }
+  ],
+  "rootEnvUnchanged": true
+}

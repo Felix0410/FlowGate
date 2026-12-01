@@ -29,7 +29,9 @@ sql("INSERT INTO fg_audit_log(actor_id,action,target_type,target_id,summary,crea
 seedseconds=time.perf_counter()-seedstart;queries={};plans={};raw=[]
 for table in ['fg_quota_ledger','fg_api_quota_ledger']:
  where=sql('SELECT CONCAT(\'application_id=\',application_id,\' AND period_yyyymm=\\\'\',period_yyyymm,\'\\\'\') FROM '+table+' WHERE charge_id LIKE \'d00000%\' LIMIT 1;')
- queries[table]='SELECT id,created_at FROM '+table+' WHERE '+where+" AND (created_at>'2026-11-01 00:15:00' OR (created_at='2026-11-01 00:15:00' AND id>0)) ORDER BY created_at,id LIMIT 20"
+  # 测试数据沿用 fixture 授权的 UTC 月；游标必须落入该月，避免空查询或读到整月开头。
+ anchor=sql("SELECT DATE_FORMAT(MIN(created_at)+INTERVAL 15 MINUTE,'%Y-%m-%d %H:%i:%s') FROM "+table+" WHERE charge_id LIKE 'd00000%';")
+ queries[table]='SELECT id,created_at FROM '+table+' WHERE '+where+f" AND (created_at>'{anchor}' OR (created_at='{anchor}' AND id>0)) ORDER BY created_at,id LIMIT 20"
 for stage in ['before','after']:
  if stage=='after':
   for table in queries:sql('ALTER TABLE '+table+' ADD INDEX ix_d_ledger_app_period_created(application_id,period_yyyymm,created_at,id);')

@@ -1,0 +1,20 @@
+{
+  "redis": {
+    "metered": 503,
+    "public": 200,
+    "durationSeconds": 2.253337209,
+    "uncharged": true
+  },
+  "control": {
+    "metered": 503,
+    "public": 200,
+    "secondControl": 200,
+    "durationSeconds": 0.30642370799999963,
+    "uncharged": true
+  },
+  "gateway": {
+    "primaryPublic": 200,
+    "secondPortClosed": true
+  },
+  "restoredMeteredLedgerDelta": 2
+}

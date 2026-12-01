@@ -1,0 +1,151 @@
+{
+  "passed": true,
+  "exitCode": 0,
+  "benchmarkSchema": "fgd_sql_d3d9c46fb3",
+  "businessDatabaseUnmodifiedByFixture": true,
+  "fixture": "deterministic synthetic Ledger/Outbox/Consumed/Daily plus audit in separate full schema clone, FK parents copied; not actual HTTP authorizations",
+  "seed": 23,
+  "seedSeconds": 10.941669875,
+  "counts": {
+    "fg_quota_ledger": 123920,
+    "fg_api_quota_ledger": 123964,
+    "fg_outbox_event": 123920,
+    "fg_api_usage_outbox": 123964,
+    "fg_consumed_event": 123920,
+    "fg_api_consumed_event": 123964,
+    "fg_audit_log": 100452
+  },
+  "measurements": {
+    "before": {
+      "fg_quota_ledger": {
+        "explainAnalyze": "-> Limit: 20 row(s)  (cost=2510 rows=20) (actual time=120..120 rows=20 loops=1)\\n    -> Sort: fg_quota_ledger.created_at, fg_quota_ledger.id, limit input to 20 row(s) per chunk  (cost=2510 rows=61797) (actual time=119..119 rows=20 loops=1)\\n        -> Filter: ((fg_quota_ledger.created_at > TIMESTAMP'2026-12-01 00:15:00') or ((fg_quota_ledger.created_at = TIMESTAMP'2026-12-01 00:15:00') and (fg_quota_ledger.id > 0)))  (cost=2510 rows=61797) (actual time=0.119..118 rows=10006 loops=1)\\n            -> Index lookup on fg_quota_ledger using ix_ledger_app_period_id (application_id=11, period_yyyymm='202612'), with index condition: (fg_quota_ledger.period_yyyymm = '202612')  (cost=2510 rows=61797) (actual time=0.116..109 rows=100005 loops=1)\\n",
+        "clientRoundtripP95Ms": 210.77354099999823,
+        "note": "includes docker exec/client overhead; server times in EXPLAIN",
+        "serverActual": [
+          [
+            "120",
+            "120",
+            "20",
+            "1"
+          ],
+          [
+            "119",
+            "119",
+            "20",
+            "1"
+          ],
+          [
+            "0.119",
+            "118",
+            "10006",
+            "1"
+          ],
+          [
+            "0.116",
+            "109",
+            "100005",
+            "1"
+          ]
+        ]
+      },
+      "fg_api_quota_ledger": {
+        "explainAnalyze": "-> Limit: 20 row(s)  (cost=532 rows=20) (actual time=141..141 rows=20 loops=1)\\n    -> Sort: fg_api_quota_ledger.created_at, fg_api_quota_ledger.id, limit input to 20 row(s) per chunk  (cost=532 rows=61547) (actual time=141..141 rows=20 loops=1)\\n        -> Filter: ((fg_api_quota_ledger.created_at > TIMESTAMP'2026-12-01 00:15:00') or ((fg_api_quota_ledger.created_at = TIMESTAMP'2026-12-01 00:15:00') and (fg_api_quota_ledger.id > 0)))  (cost=532 rows=61547) (actual time=0.154..140 rows=10006 loops=1)\\n            -> Index lookup on fg_api_quota_ledger using ix_v12_ledger_app (application_id=1), with index condition: (fg_api_quota_ledger.period_yyyymm = '202612')  (cost=532 rows=61547) (actual time=0.151..130 rows=100005 loops=1)\\n",
+        "clientRoundtripP95Ms": 208.69145900000063,
+        "note": "includes docker exec/client overhead; server times in EXPLAIN",
+        "serverActual": [
+          [
+            "141",
+            "141",
+            "20",
+            "1"
+          ],
+          [
+            "141",
+            "141",
+            "20",
+            "1"
+          ],
+          [
+            "0.154",
+            "140",
+            "10006",
+            "1"
+          ],
+          [
+            "0.151",
+            "130",
+            "100005",
+            "1"
+          ]
+        ]
+      }
+    },
+    "after": {
+      "fg_quota_ledger": {
+        "explainAnalyze": "-> Limit: 20 row(s)  (cost=3925 rows=20) (actual time=0.0395..0.0457 rows=20 loops=1)\\n    -> Filter: ((fg_quota_ledger.period_yyyymm = '202612') and (fg_quota_ledger.application_id = 11) and ((fg_quota_ledger.created_at > TIMESTAMP'2026-12-01 00:15:00') or ((fg_quota_ledger.created_at = TIMESTAMP'2026-12-01 00:15:00') and (fg_quota_ledger.id > 0))))  (cost=3925 rows=18996) (actual time=0.0385..0.0439 rows=20 loops=1)\\n        -> Covering index range scan on fg_quota_ledger using ix_d_ledger_app_period_created over (application_id = 11 AND period_yyyymm = '202612' AND created_at = '2026-12-01 00:15:00.000' AND 0 < id) OR (application_id = 11 AND period_yyyymm = '202612' AND '2026-12-01 00:15:00.000' < created_at)  (cost=3925 rows=18996) (actual time=0.0346..0.0367 rows=20 loops=1)\\n",
+        "clientRoundtripP95Ms": 53.69504200000108,
+        "note": "includes docker exec/client overhead; server times in EXPLAIN",
+        "serverActual": [
+          [
+            "0.0395",
+            "0.0457",
+            "20",
+            "1"
+          ],
+          [
+            "0.0385",
+            "0.0439",
+            "20",
+            "1"
+          ],
+          [
+            "0.0346",
+            "0.0367",
+            "20",
+            "1"
+          ]
+        ]
+      },
+      "fg_api_quota_ledger": {
+        "explainAnalyze": "-> Limit: 20 row(s)  (cost=3925 rows=20) (actual time=0.0372..0.0431 rows=20 loops=1)\\n    -> Filter: ((fg_api_quota_ledger.period_yyyymm = '202612') and (fg_api_quota_ledger.application_id = 1) and ((fg_api_quota_ledger.created_at > TIMESTAMP'2026-12-01 00:15:00') or ((fg_api_quota_ledger.created_at = TIMESTAMP'2026-12-01 00:15:00') and (fg_api_quota_ledger.id > 0))))  (cost=3925 rows=18996) (actual time=0.0363..0.0413 rows=20 loops=1)\\n        -> Covering index range scan on fg_api_quota_ledger using ix_d_ledger_app_period_created over (application_id = 1 AND period_yyyymm = '202612' AND created_at = '2026-12-01 00:15:00.000' AND 0 < id) OR (application_id = 1 AND period_yyyymm = '202612' AND '2026-12-01 00:15:00.000' < created_at)  (cost=3925 rows=18996) (actual time=0.0327..0.0346 rows=20 loops=1)\\n",
+        "clientRoundtripP95Ms": 70.90295800000135,
+        "note": "includes docker exec/client overhead; server times in EXPLAIN",
+        "serverActual": [
+          [
+            "0.0372",
+            "0.0431",
+            "20",
+            "1"
+          ],
+          [
+            "0.0363",
+            "0.0413",
+            "20",
+            "1"
+          ],
+          [
+            "0.0327",
+            "0.0346",
+            "20",
+            "1"
+          ]
+        ]
+      }
+    }
+  },
+  "stableTiedTimestampPages": true,
+  "tableSizes": "fg_api_quota_ledger\t6832128\t8994816\nfg_quota_ledger\t29949952\t22659072",
+  "recommendedMigration": "sql/flowgate-v12-d-indexes.sql; not applied to user database",
+  "notExecuted": [
+    "100k order/promo tables (ledger/outbox/audit100k exercised)",
+    "production index migration",
+    "physical index write amplification benchmark"
+  ],
+  "sourceCommit": "e5dd462d0e6e390b120237fc5587c1f668bed559",
+  "controlJarSha256": "33d255c6c5f1f3771a3a6fcb2167d7989ce75ac93c6a738ac606660c3dc299a7",
+  "owner": "385510ce6e46454895a7528a3979e351",
+  "project": "flowgate-v11-demo-385510ce6e46",
+  "localRuntime": "/private/tmp/flowgate-e4.QZ1tDk/.local/v12-b/20261201t093848-cb6e",
+  "requests": [],
+  "rootEnvUnchanged": true
+}

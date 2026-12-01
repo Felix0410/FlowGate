@@ -1,0 +1,93 @@
+{
+  "exitCode": 0,
+  "lateConsumptionOriginalDay": true,
+  "snapshotCount": 99000,
+  "snapshotHttpSeconds": 1.351,
+  "concurrentWriteCompletedSeconds": 0.448,
+  "snapshotGapBefore": 0,
+  "snapshotGapAfter": 1,
+  "usagePlan": "-> Limit: 256 row(s)  (cost=0.71 rows=1) (actual time=0.0455..0.308 rows=256 loops=1)\\n    -> Filter: ((cast(left(json_unquote(json_extract(payload_json,_utf8mb4'$.eventTime')),10) as char(10) charset ascii) = '2026-10-27') and (o.id > 0))  (cost=0.71 rows=1) (actual time=0.0448..0.296 rows=256 loops=1)\\n        -> Index range scan on o using ix_e2_usage_event_day over (cast(left(json_unquote(json_extract(`payload_json`,_utf8mb4'$.eventTime')),10) as char(10) charset ascii) = '2026-10-27' AND 0 < id)  (cost=0.71 rows=1) (actual time=0.0425..0.275 rows=256 loops=1)\\n",
+  "promotionPlan": "-> Limit: 256 row(s)  (cost=0.46 rows=1) (actual time=0.0462..0.108 rows=256 loops=1)\\n    -> Filter: ((i.promotion_id = 41) and (i.id > 0))  (cost=0.46 rows=1) (actual time=0.0448..0.0959 rows=256 loops=1)\\n        -> Covering index range scan on i using ix_e2_promo_intent_page over (promotion_id = 41 AND 0 < id)  (cost=0.46 rows=1) (actual time=0.0403..0.0738 rows=256 loops=1)\\n",
+  "mysqlMemorySample": "778.7MiB / 7.748GiB",
+  "rolesReadAllWrite403": true,
+  "sourceCommit": "e5dd462d0e6e390b120237fc5587c1f668bed559",
+  "controlJarSha256": "33d255c6c5f1f3771a3a6fcb2167d7989ce75ac93c6a738ac606660c3dc299a7",
+  "owner": "385510ce6e46454895a7528a3979e351",
+  "project": "flowgate-v11-demo-385510ce6e46",
+  "localRuntime": "/private/tmp/flowgate-e4.QZ1tDk/.local/v12-b/20261201t093848-cb6e",
+  "requests": [
+    {
+      "path": "/admin/market/reconciliation?day=2026-10-27",
+      "status": 200
+    },
+    {
+      "path": "/admin/market/reconciliation?day=2026-10-28",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/41/reconciliation",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/41/reconciliation",
+      "status": 200
+    },
+    {
+      "path": "/admin/messaging/events?chain=promotion&limit=1",
+      "status": 200
+    },
+    {
+      "path": "/admin/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/admin/messaging/events?limit=1&chain=legacy",
+      "status": 200
+    },
+    {
+      "path": "/admin/messaging/events?limit=1&chain=usage",
+      "status": 200
+    },
+    {
+      "path": "/admin/messaging/events?limit=1&chain=commerce",
+      "status": 200
+    },
+    {
+      "path": "/admin/messaging/events?limit=1&chain=promotion",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/events/b3fcde78-e658-41b3-b7f1-293ece8a637b/replay",
+      "status": 403
+    },
+    {
+      "path": "/admin/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/admin/messaging/events?limit=1&chain=legacy",
+      "status": 200
+    },
+    {
+      "path": "/admin/messaging/events?limit=1&chain=usage",
+      "status": 200
+    },
+    {
+      "path": "/admin/messaging/events?limit=1&chain=commerce",
+      "status": 200
+    },
+    {
+      "path": "/admin/messaging/events?limit=1&chain=promotion",
+      "status": 200
+    },
+    {
+      "path": "/admin/promotions/events/b3fcde78-e658-41b3-b7f1-293ece8a637b/replay",
+      "status": 403
+    },
+    {
+      "path": "/internal/snapshots/current",
+      "status": 401
+    }
+  ],
+  "rootEnvUnchanged": true
+}

@@ -2,6 +2,7 @@ package com.flowgate.control.portal;
 
 import com.flowgate.contract.*;
 import com.flowgate.control.security.ApiFailure;
+import com.flowgate.control.service.QuotaReleasePlans;
 import java.time.*;
 import java.util.*;
 import org.springframework.stereotype.Service;
@@ -12,22 +13,21 @@ import static com.flowgate.control.portal.PortalStore.*;
 /** V12权威授权事务；仅扣APP/API/UTC月新池，不读写旧月余额和旧Outbox。 */
 @Service
 public class ApiQuotaChargeService {
-    private final PortalStore db;private final V12Readiness readiness;private final TransactionTemplate tx;
-    public ApiQuotaChargeService(PortalStore db,V12Readiness readiness,PlatformTransactionManager manager){this.db=db;this.readiness=readiness;tx=new TransactionTemplate(manager);tx.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);tx.setTimeout(4);}
+    private final PortalStore db;private final V12Readiness readiness;private final QuotaReleasePlans releasePlans;private final TransactionTemplate tx;
+    public ApiQuotaChargeService(PortalStore db,V12Readiness readiness,QuotaReleasePlans releasePlans,PlatformTransactionManager manager){this.db=db;this.readiness=readiness;this.releasePlans=releasePlans;tx=new TransactionTemplate(manager);tx.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);tx.setTimeout(4);}
     private ApiFailure denied(String code,String message){return new ApiFailure(403,code,message);}
     public Object charge(QuotaCharge q){readiness.enabled();return tx.execute(status->grant(q));}
     private Object grant(QuotaCharge q){
         // 1. 所有身份/规则来自数据库与不可变快照，不接受调用者指定应用或月份。
         var release=db.need("SELECT snapshot_json,sha256 FROM fg_config_release WHERE version=?",q.appliedVersion());if(!q.snapshotChecksum().equals(release.get("sha256")))throw new ApiFailure(409,"CONFIG_VERSION_MISMATCH","计量版本校验和不一致");
-        var snapshot=SnapshotCodec.JSON.readValue(s(release,"snapshot_json"),Snapshot.class);SnapshotCodec.verify(snapshot);
-        var route=snapshot.routes().stream().filter(r->r.routeId().equals(q.routeId())).findFirst().orElseThrow(()->new ApiFailure(409,"CONFIG_VERSION_MISMATCH","计量路由不存在"));var plan=QuotaPolicy.freeze(snapshot,route);
+        var rule=releasePlans.resolve(q.appliedVersion(),s(release,"snapshot_json"),q.routeId());var plan=rule.plan();
         if(plan.mode()!=QuotaPolicy.Mode.V12_APP_API||plan.apiId()!=q.apiId()||plan.units()!=q.units())throw new ApiFailure(409,"CONFIG_VERSION_MISMATCH","API计量模式或单位不匹配");
         var link=db.one("SELECT application_id FROM fg_app_principal WHERE principal_id=?",q.principalId());if(link==null)throw denied("APP_TOKEN_REVOKED","凭证未关联应用");long app=n(link,"application_id");
         var application=db.need("SELECT * FROM fg_application WHERE id=? FOR UPDATE",app);if(!"ACTIVE".equals(application.get("status")))throw denied("APP_DISABLED","应用已停用");
         var developer=db.need("SELECT status FROM fg_developer WHERE id=? FOR SHARE",application.get("developer_id"));if(!"ACTIVE".equals(developer.get("status")))throw denied("DEVELOPER_DISABLED","工作区已停用");
         var principal=db.need("SELECT p.principal_type,p.role,p.enabled,p.scopes_json,c.generation,c.enabled AS credential_enabled FROM fg_principal p JOIN fg_app_credential_state c ON c.principal_id=p.id WHERE p.id=? FOR SHARE",q.principalId());
         if(!"APP_CALLER".equals(principal.get("principal_type"))||!"APP_CALLER".equals(principal.get("role"))||!Boolean.TRUE.equals(principal.get("enabled"))||!Boolean.TRUE.equals(principal.get("credential_enabled"))||n(principal,"generation")!=q.credentialGeneration())throw denied("APP_TOKEN_REVOKED","凭证已撤销或过期");
-        if(!SnapshotCodec.JSON.readValue(s(principal,"scopes_json"),List.class).contains(route.requiredScope()))throw denied("INSUFFICIENT_SCOPE","应用未获得此API调用范围");
+        if(!SnapshotCodec.JSON.readValue(s(principal,"scopes_json"),List.class).contains(rule.requiredScope()))throw denied("INSUFFICIENT_SCOPE","应用未获得此API调用范围");
         var members=db.rows("SELECT u.status,p.enabled,m.status AS member_status FROM fg_developer_member m JOIN fg_portal_user u ON u.principal_id=m.principal_id JOIN fg_principal p ON p.id=u.principal_id WHERE m.developer_id=? AND m.role='OWNER' FOR SHARE",application.get("developer_id"));
         if(!members.isEmpty()&&members.stream().noneMatch(m->"ACTIVE".equals(m.get("status"))&&"ACTIVE".equals(m.get("member_status"))&&Boolean.TRUE.equals(m.get("enabled"))))throw denied("APP_DISABLED","应用所有者已停用");
         String fingerprint=SnapshotCodec.digest(SnapshotCodec.JSON.writeValueAsString(List.of(app,q.principalId(),q.credentialGeneration(),q.apiId(),q.routeId(),plan.policyId(),q.units(),q.appliedVersion(),q.snapshotChecksum())));
