@@ -3,6 +3,7 @@
 import argparse
 import concurrent.futures
 import datetime as dt
+import json
 import pathlib
 import subprocess
 import tempfile
@@ -98,6 +99,22 @@ def smoke(server, cli):
             assert results.count("QUOTA_EXHAUSTED") == 66
             assert redis("HMGET", quota, "remaining_units", "next_seq") == "0\n32"
             assert all(redis("HEXISTS", quota, f"event:{seq}") == "1" for seq in range(1, 33))
+            def checkpoint(seq):
+                return redis("--eval", SCRIPTS / "quota-checkpoint.lua", runtime, quota, ",", 1, run, 1, 1, seq)
+
+            assert checkpoint(33) == "CHECKPOINT_CONFLICT"
+            assert checkpoint(1) == "CHECKPOINTED"
+            assert redis("HMGET", quota, "settled_seq", "cleanup_seq") == "1\n0"
+            assert redis("HEXISTS", quota, f"idem:{charge}") == "1"
+            old_event = json.loads(redis("HGET", quota, "event:1"))
+            old_event[18] = str(milliseconds() - 601000)
+            put(quota, **{"event:1": json.dumps(old_event)})
+            assert checkpoint(1) == "CHECKPOINTED"
+            assert redis("HMGET", quota, "settled_seq", "cleanup_seq") == "1\n1"
+            assert redis("HEXISTS", quota, "event:1") == redis("HEXISTS", quota, f"idem:{charge}") == "0"
+            assert redis("HEXISTS", quota, "event:2") == "1"
+            assert checkpoint(0) == "STALE_CHECKPOINT"
+            print("PASS checkpoint: rejects future/stale sequence, preserves active receipts and unsettled events")
             print("PASS redis_lua: 96 concurrent grant calls, 30 grants, 66 exhausted, 32 contiguous events")
         finally:
             if process.poll() is None:

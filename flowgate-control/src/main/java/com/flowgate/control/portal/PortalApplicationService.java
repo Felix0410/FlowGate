@@ -60,5 +60,22 @@ public class PortalApplicationService {
         view.put("actualRemainingUnits","SYNC_DB".equals(mode)&&"ACTIVE".equals(status)?row.get("remaining_units"):null);
         return view;}
     public Object ledger(long user,long app,long api,String period,long after,int limit){owner.app(user,app);validPeriod(period);page(after,limit);return db.rows("SELECT id,charge_id,api_id,route_id,period_yyyymm,units,remaining_units_after,created_at FROM fg_api_quota_ledger WHERE application_id=? AND api_id=? AND period_yyyymm=? AND id>? ORDER BY id LIMIT ?",app,api,period,after,limit);}
-    public Object usage(long user,long app,long api,String period){owner.app(user,app);validPeriod(period);var pending=db.need("SELECT COUNT(*) AS pending FROM fg_api_quota_ledger l LEFT JOIN fg_api_consumed_event c ON c.charge_id=l.charge_id WHERE l.application_id=? AND l.api_id=? AND l.period_yyyymm=? AND c.charge_id IS NULL",app,api,period);return Map.of("pending",n(pending,"pending"),"source","RABBITMQ_DELAYED","daily",db.rows("SELECT day_utc,authorized_units,grant_count FROM fg_api_usage_daily WHERE application_id=? AND api_id=? AND DATE_FORMAT(day_utc,'%Y%m')=? ORDER BY day_utc",app,api,period),"message","日报仅含已消费事件；空列表表示尚无统计，不代表零使用量");}
+    public Object usage(long user,long app,long api,String period){
+        owner.app(user,app);validPeriod(period);
+        var balance=db.one("SELECT b.* FROM fg_api_quota_balance b WHERE application_id=? AND api_id=? AND period_yyyymm=?",app,api,period);
+        boolean v13=balance!=null&&"REDIS_V13".equals(balance.get("metering_mode"));
+        var daily=db.rows("SELECT day_utc,authorized_units,grant_count FROM fg_api_usage_daily WHERE application_id=? AND api_id=? AND DATE_FORMAT(day_utc,'%Y%m')=? ORDER BY day_utc",app,api,period);
+        if(v13){
+            // V13 已结算流水没有旧 Outbox/Consumed 对照行，未知 Redis 积压不能算作待消费笔数。
+            var result=new LinkedHashMap<String,Object>();
+            result.put("pending",null);
+            result.put("source","REDIS_V13");
+            result.put("daily",daily);
+            result.put("message","日报仅含已结算授权，实时积压未知");
+            return result;
+        }
+        var pending=db.need("SELECT COUNT(*) AS pending FROM fg_api_quota_ledger l LEFT JOIN fg_api_consumed_event c ON c.charge_id=l.charge_id WHERE l.application_id=? AND l.api_id=? AND l.period_yyyymm=? AND c.charge_id IS NULL",app,api,period);
+        return Map.of("pending",n(pending,"pending"),"source","RABBITMQ_DELAYED","daily",daily,
+                "message","日报仅含已消费事件；空列表表示尚无统计，不代表零使用量");
+    }
 }

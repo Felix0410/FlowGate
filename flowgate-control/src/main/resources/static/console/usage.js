@@ -59,6 +59,30 @@ export async function replaySentEvent(api, role, id) {
   if (role !== 'ADMIN') throw new Error('只有ADMIN可补投SENT未消费事件');
   return api.request('/admin/async-events/' + id + '/replay', {method: 'POST'});
 }
+function quotaSettlementPanel(api) {
+  const details = h('div', {'aria-live': 'polite'}), next = button('读取下一页预留', () => load(after));
+  let after = 0;
+  next.hidden = true;
+  async function load(cursor) {
+    next.disabled = true;
+    try {
+      const result = await api.request('/admin/quota/v13/reservations?limit=20&afterId=' + cursor);
+      const status = result.runtime.status;
+      details.replaceChildren(notice('V13 运行门禁：' + status + '；结算：' + (result.settlementEnabled ? '已配置' : '关闭')),
+        table(['预留 ID', '应用', 'API', 'UTC 月', '状态', '划拨', '已结算', '已归还', '结算序号', '终止序号'],
+          result.rows.map(r => [r.id,r.application_id,r.api_id,r.period_yyyymm,r.status,r.issued_units,
+            r.settled_units,r.returned_units,r.settled_seq,r.final_seq ?? '未终止']), '暂无可确认的预留记录。'));
+      after = result.rows.at(-1)?.id ?? cursor;
+      next.hidden = result.rows.length < 20;
+    } catch (error) {
+      details.replaceChildren(notice('V13 结算状态未知：' + error.message, 'error'));
+      next.hidden = true;
+    } finally { next.disabled = false; }
+  }
+  return h('section', {class: 'card'}, h('h2', {}, 'V13 额度结算'),
+    button('查询 V13 预留', () => load(0)), details, next);
+}
+
 export async function renderAsyncEvents(ctx) {
   ctx.heading('异步事件', 'NEW待投递、LEASED发送中、SENT仅表示RabbitMQ已确认、FAILED需处理。是否已消费单独显示；重投保留原事件，不再扣额度。');
   const fields = formFields([{name: 'status', label: '事件状态', value: '', options: [{value: '', label: '全部'}, ...['NEW', 'LEASED', 'SENT', 'FAILED'].map(value => ({value, label: value}))]}]);
@@ -84,5 +108,5 @@ export async function renderAsyncEvents(ctx) {
     } catch (e) { summary.replaceChildren(notice('状态未取得')); if (reset) body.replaceChildren(); error.replaceChildren(notice(e.message, 'error')); more.hidden = true; }
     finally { busy = false; reload.disabled = more.disabled = false; }
   }
-  await load(true); return h('div', {}, h('section', {class: 'card query-panel', 'aria-label': '异步事件查询条件'}, h('h2', {}, '筛选事件'), fields.node, h('div', {class: 'query-actions'}, reload)), error, summary, body, more);
+  await load(true); return h('div', {}, h('section', {class: 'card query-panel', 'aria-label': '异步事件查询条件'}, h('h2', {}, '筛选事件'), fields.node, h('div', {class: 'query-actions'}, reload)), error, summary, body, more, quotaSettlementPanel(ctx.api));
 }

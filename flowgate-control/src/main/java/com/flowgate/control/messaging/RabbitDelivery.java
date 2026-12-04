@@ -29,8 +29,11 @@ public final class RabbitDelivery {
         receive(message,channel,rabbit,exchange,"retry",process);
     }
     public static void receive(Message message,Channel channel,RabbitTemplate rabbit,String exchange,String retryRoute,java.util.function.Consumer<String> process)throws Exception{
+        receive(message,channel,rabbit,exchange,retryRoute,4096,process);
+    }
+    public static void receive(Message message,Channel channel,RabbitTemplate rabbit,String exchange,String retryRoute,int maximumBytes,java.util.function.Consumer<String> process)throws Exception{
         long tag=message.getMessageProperties().getDeliveryTag();int retries;
-        try{retries=retries(message);if(message.getBody().length>4096)throw new IllegalArgumentException();}catch(IllegalArgumentException invalid){channel.basicReject(tag,false);return;}
+        try{retries=retries(message);if(message.getBody().length>maximumBytes)throw new IllegalArgumentException();}catch(IllegalArgumentException invalid){channel.basicReject(tag,false);return;}
         String payload=new String(message.getBody(),StandardCharsets.UTF_8);
         try{
             process.accept(payload);channel.basicAck(tag,false);
