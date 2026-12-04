@@ -1,0 +1,30 @@
+{
+  "owner": "fg-v13-044cf2fa34",
+  "httpOutcomes": {
+    "200": 1000,
+    "429": 9000
+  },
+  "elapsedSeconds": 7.021,
+  "beforeMeasurementGrants": 0,
+  "exactConcurrencyPassed": true,
+  "dbLedger": 1000,
+  "dbDaily": 1000,
+  "v12Outbox": 0,
+  "unapprovedRedisRestart": "503",
+  "rabbitRecoverySeconds": 6.77,
+  "redis": "7-alpine AOF always noeviction",
+  "limitations": "seeded migration/entitlement/runtime; single burst with Control offline; not a capacity run",
+  "burst": {
+    "burstOutcomes": {
+      "200:": 1000,
+      "429:QUOTA_EXHAUSTED": 9000
+    },
+    "elapsedSeconds": 7.020736792000001
+  },
+  "validatedSource": "248f6a1",
+  "finalBalanceUnits": 0,
+  "dbBalanceBeforeRelayUnits": 1000,
+  "redisTailAfterRestart": 1000,
+  "v13RuntimeApprovalAfterRestart": "PREVIOUS_RUN_ID",
+  "rabbitRecoveryMeasurement": "from issuing start_app through observed settled_seq=1000"
+}

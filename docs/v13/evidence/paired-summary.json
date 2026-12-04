@@ -1,0 +1,145 @@
+{
+  "pairedRate": 100,
+  "sampleSeconds": 5,
+  "profiles": [
+    {
+      "mode": "V12",
+      "raw": "paired-1-v12.csv.gz",
+      "sha256": "ac06b8395ebef2c26f07421991b63413c014f162b7ff14d98b626b26df632360",
+      "planned": 500,
+      "sent": 500,
+      "completed": 500,
+      "success": 500,
+      "plannedRps": 100,
+      "actualSentRps": 99.98590614664704,
+      "maxInflight": 64,
+      "observedPeakInflight": 7,
+      "counts": {
+        "200": 500
+      },
+      "elapsedSeconds": 5.006539167,
+      "completedQps": 99.86938747941689,
+      "successQps": 99.86938747941689,
+      "successLatencyMs": {
+        "p50": 16.582999999998904,
+        "p95": 41.272250000000454,
+        "p99": 58.78166699999987
+      },
+      "completedLatencyMs": {
+        "p50": 16.582999999998904,
+        "p95": 41.272250000000454,
+        "p99": 58.78166699999987
+      },
+      "dispatchLagMs": {
+        "p50": 0.9454579999967905,
+        "p95": 3.827333000000266,
+        "p99": 4.663208000000196
+      }
+    },
+    {
+      "mode": "V13",
+      "raw": "paired-2-v13.csv.gz",
+      "sha256": "ff88ad19f3663c679951d7d7f13c71c64492d5c391f45844f74cab614a5a123b",
+      "planned": 500,
+      "sent": 500,
+      "completed": 500,
+      "success": 500,
+      "plannedRps": 100,
+      "actualSentRps": 99.98618440896925,
+      "maxInflight": 64,
+      "observedPeakInflight": 3,
+      "counts": {
+        "200": 500
+      },
+      "elapsedSeconds": 4.996819583000001,
+      "completedQps": 100.06364882596161,
+      "successQps": 100.06364882596161,
+      "successLatencyMs": {
+        "p50": 5.828333000000185,
+        "p95": 9.30424999999957,
+        "p99": 12.866124999998618
+      },
+      "completedLatencyMs": {
+        "p50": 5.828333000000185,
+        "p95": 9.30424999999957,
+        "p99": 12.866124999998618
+      },
+      "dispatchLagMs": {
+        "p50": 1.5468749999989484,
+        "p95": 4.662582999998222,
+        "p99": 4.933000000001186
+      }
+    },
+    {
+      "mode": "V13",
+      "raw": "paired-3-v13.csv.gz",
+      "sha256": "9f74614aad0784d9523c5e23d94cde7d67e1a185dc442b26a6283718a19553ab",
+      "planned": 500,
+      "sent": 500,
+      "completed": 500,
+      "success": 500,
+      "plannedRps": 100,
+      "actualSentRps": 99.94943058559517,
+      "maxInflight": 64,
+      "observedPeakInflight": 2,
+      "counts": {
+        "200": 500
+      },
+      "elapsedSeconds": 4.997300415999998,
+      "completedQps": 100.05402084676275,
+      "successQps": 100.05402084676275,
+      "successLatencyMs": {
+        "p50": 5.061832999999183,
+        "p95": 6.70783400000019,
+        "p99": 7.46012499999793
+      },
+      "completedLatencyMs": {
+        "p50": 5.061832999999183,
+        "p95": 6.70783400000019,
+        "p99": 7.46012499999793
+      },
+      "dispatchLagMs": {
+        "p50": 1.3837079999987623,
+        "p95": 4.567124999997674,
+        "p99": 4.973125000002909
+      }
+    },
+    {
+      "mode": "V12",
+      "raw": "paired-4-v12.csv.gz",
+      "sha256": "2469dcda7e26ce8af6eae9b05509d771a79aa2e8b6881ebf98ab62ad5d38c78a",
+      "planned": 500,
+      "sent": 500,
+      "completed": 500,
+      "success": 500,
+      "plannedRps": 100,
+      "actualSentRps": 99.99888333246955,
+      "maxInflight": 64,
+      "observedPeakInflight": 3,
+      "counts": {
+        "200": 500
+      },
+      "elapsedSeconds": 5.004633040999998,
+      "completedQps": 99.90742496079048,
+      "successQps": 99.90742496079048,
+      "successLatencyMs": {
+        "p50": 12.119166999998043,
+        "p95": 17.63379199999804,
+        "p99": 23.968124999999674
+      },
+      "completedLatencyMs": {
+        "p50": 12.119166999998043,
+        "p95": 17.63379199999804,
+        "p99": 23.968124999999674
+      },
+      "dispatchLagMs": {
+        "p50": 0.6242499999942197,
+        "p95": 3.5714999999996166,
+        "p99": 4.826749999999436
+      }
+    }
+  ],
+  "fixture": "dual gateway, real V12/V13 metering, isolated seeded quota pools and snapshot",
+  "runtime": "Apple Silicon macOS, Java 21.0.8, MySQL 8.4, Redis 7 AOF always/noeviction, RabbitMQ 3.13.7",
+  "limitations": "two consecutive five-second windows per mode, single APP, no steady-state capacity determination"
+}

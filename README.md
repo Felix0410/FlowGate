@@ -2,18 +2,20 @@
 
 **当前版本为 V12-E2 隔离验收候选。** FlowGate 提供 API 接入、动态路由、准入治理、按月配额和 API 权益。订单付款和退款使用模拟业务流程。已完成 E2 的消息恢复、公平调度、对账、工作台分页和管理登录防护。
 
+**V13 分支在隔离环境完成了 Redis 授权、Rabbit 批量结算和短性能对照。** V12 仍是日常运行路径，V13 主业务发布关闭。查看 [V13 总体方案](docs/v13/00-总体开发方案.md)、[当前验收状态](docs/progress/v13-d-acceptance.md) 和 [V13 隔离指南](docs/guides/v13-final-runbook.md)。
+
 ## 技术栈与模块
 
 | 模块 | 职责 |
 |---|---|
 | Contract | 共享请求、配置快照与计量契约 |
-| Control | Spring Boot 4 MVC、MyBatis-Plus，管理配置、权益、订单、促销和四条消息链 |
+| Control | Spring Boot 4 MVC、MyBatis-Plus，管理配置、权益、订单、促销及用量结算 |
 | Gateway | Spring Cloud Gateway WebFlux、Reactor Netty、Redis Lua 和 Resilience4j，负责代理、鉴权、限流、配额准入和保护 |
 | Demo | 提供隔离测试上游 |
 
 构建使用 **JDK 17** 和 Maven。依赖为 MySQL 8.4、Redis 7、RabbitMQ 3.13。Console、Portal 和验证台为原生 JavaScript 与静态页面，随 Control 打包。
 
-RabbitMQ 四条业务链分别处理 **V11 APP 用量、V12 API 用量、模拟付款权益、促销创单**。Console 的 API 市场显示事件原标识、投递状态、实际消费结果和受控补投入口。
+RabbitMQ 四条业务链分别处理 **V11 APP 用量、V12 API 用量、模拟付款权益、促销创单**。Console 的 API 市场显示事件原标识、投递状态、实际消费结果和受控补投入口。V13 隔离构建另有独立额度结算链。
 
 ## 本地启动与验证
 
