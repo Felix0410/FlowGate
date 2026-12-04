@@ -62,7 +62,7 @@ final class RedisQuotaAuthorization {
                             plan.routeId(), Long.toString(plan.policyId()), Long.toString(plan.appliedVersion()),
                             plan.snapshotChecksum(), Integer.toString(plan.units()), reservation};
                     // 2. 回执超时只在原物理连接、原池和原授权 ID 上重试一次，重新定位会破坏幂等。
-                    return Mono.defer(() -> redis.eval(GRANT, ScriptOutputType.MULTI, keys, args).collectList()
+                    return Mono.defer(() -> redis.<List<Object>>eval(GRANT, ScriptOutputType.MULTI, keys, args).single()
                             .timeout(Duration.ofMillis(700)))
                             .retryWhen(Retry.max(1).filter(java.util.concurrent.TimeoutException.class::isInstance))
                             .map(RedisQuotaAuthorization::result);

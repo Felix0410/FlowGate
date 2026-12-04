@@ -40,6 +40,7 @@ public class QuotaEventRelay {
     private static final String FREEZE = script("quota-freeze.lua");
     private final PortalStore db;
     private final RabbitTemplate rabbit;
+    private final QuotaReconcileStore recovery;
     private final RedisClient client = RedisClient.create();
     private final RedisURI uri;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
@@ -47,12 +48,14 @@ public class QuotaEventRelay {
     private final String owner = UUID.randomUUID().toString();
     private StatefulRedisConnection<String,String> connection;
     private String approvedRunId;
+    private long connectionRetryAt;
 
-    public QuotaEventRelay(PortalStore db, @Qualifier("apiUsageRabbitTemplate") RabbitTemplate rabbit,
+    public QuotaEventRelay(PortalStore db, QuotaReconcileStore recovery, @Qualifier("apiUsageRabbitTemplate") RabbitTemplate rabbit,
             @Value("${FG_REDIS_HOST:127.0.0.1}") String host, @Value("${FG_REDIS_PORT:6379}") int port,
             @Value("${FG_REDIS_PASSWORD:}") String password, @Value("${FG_REDIS_DATABASE:0}") int database) {
         this.db = db;
         this.rabbit = rabbit;
+        this.recovery = recovery;
         var builder = RedisURI.Builder.redis(host,port).withDatabase(database).withTimeout(Duration.ofSeconds(2));
         if (!password.isEmpty()) builder.withPassword(password.toCharArray());
         this.uri = builder.build();
@@ -177,26 +180,38 @@ public class QuotaEventRelay {
         List<Object> frozen = redis.eval(FREEZE,ScriptOutputType.MULTI,
                 new String[]{"fg:v13:runtime","fg:v13:quota:" + id},Long.toString(generation),runId,
                 Long.toString(epoch),Long.toString(id));
-        if (frozen.size() == 2 && "FROZEN".equals(frozen.get(0))) {
-            db.update("""
-                    UPDATE fg_api_quota_reservation SET status='FROZEN',final_seq=?
-                    WHERE id=? AND relay_owner=? AND relay_fence=? AND runtime_generation=? AND settled_seq<=?
-                    """,frozen.get(1),id,owner,fence,generation,frozen.get(1));
-        }
+        Long finalSeq = frozen.size() == 2 && "FROZEN".equals(frozen.get(0))
+                ? Long.valueOf((String)frozen.get(1)) : null;
+        recovery.recordGap(id,owner,fence,generation,finalSeq);
         LOG.warn("V13 Redis 授权账本完整性异常，reservationId={}",id);
     }
 
     private StatefulRedisConnection<String,String> verified(String runId) {
         if (connection != null && connection.isOpen() && runId.equals(approvedRunId)) return connection;
-        if (connection != null) connection.close();
-        var next = client.connect(uri);
-        if (next.sync().info("server").lines().noneMatch(("run_id:" + runId)::equals)) {
-            next.close();
-            throw new IllegalStateException("V13 Redis 实例未经认可");
+        if (connectionRetryAt != 0 && System.nanoTime() - connectionRetryAt < 0) {
+            throw new IllegalStateException("等待下一次认可连接检查");
         }
-        connection = next;
-        approvedRunId = runId;
-        return next;
+        if (connection != null) {
+            var previous = connection;
+            connection = null;
+            if (previous.isOpen()) previous.close();
+        }
+        StatefulRedisConnection<String,String> next = null;
+        try {
+            next = client.connect(uri);
+            if (next.sync().info("server").lines().noneMatch(("run_id:" + runId)::equals)) {
+                throw new IllegalStateException("V13 Redis 实例未经认可");
+            }
+            connection = next;
+            approvedRunId = runId;
+            connectionRetryAt = 0;
+            return next;
+        } catch (RuntimeException failure) {
+            // 连接失败回退，避免未获认可的新实例被 Relay 反复建立连接。
+            if (next != null) next.closeAsync();
+            connectionRetryAt = System.nanoTime() + Duration.ofSeconds(2).toNanos();
+            throw failure;
+        }
     }
 
     @PreDestroy

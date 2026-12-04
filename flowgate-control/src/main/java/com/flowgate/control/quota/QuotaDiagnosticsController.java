@@ -22,6 +22,21 @@ public class QuotaDiagnosticsController {
         this.settlementEnabled = settlementEnabled && v12AsyncEnabled;
     }
 
+    @GetMapping("/admin/quota/v13/recovery")
+    public Object recovery(@RequestParam(defaultValue="0") long afterId, @RequestParam(defaultValue="20") int limit) {
+        BusinessInputs.page(afterId,limit);
+        try {
+            var runtime = db.need("SELECT status,runtime_generation,updated_at FROM fg_quota_recovery_state WHERE id=1");
+            var rows = db.rows("""
+                    SELECT id,reservation_id,runtime_generation,epoch,db_seq,redis_seq,difference_code,status,
+                        created_at,resolved_at FROM fg_quota_reconcile_record WHERE id>? ORDER BY id LIMIT ?
+                    """,afterId,limit);
+            return Map.of("runtime",runtime,"rows",rows);
+        } catch (DataAccessException unavailable) {
+            return Map.of("runtime",Map.of("status","UNKNOWN"),"rows",List.of());
+        }
+    }
+
     @GetMapping("/admin/quota/v13/reservations")
     public Object reservations(@RequestParam(defaultValue="0") long afterId, @RequestParam(defaultValue="20") int limit) {
         BusinessInputs.page(afterId,limit);

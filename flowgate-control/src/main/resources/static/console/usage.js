@@ -79,8 +79,27 @@ function quotaSettlementPanel(api) {
       next.hidden = true;
     } finally { next.disabled = false; }
   }
+  const recovery = h('div', {'aria-live': 'polite'}), recoveryNext = button('读取下一页异常', () => loadRecovery(recoveryAfter));
+  let recoveryAfter = 0;
+  recoveryNext.hidden = true;
+  async function loadRecovery(cursor) {
+    recoveryNext.disabled = true;
+    try {
+      const result = await api.request('/admin/quota/v13/recovery?limit=20&afterId=' + cursor);
+      recovery.replaceChildren(notice('V13 恢复门禁：' + result.runtime.status),
+        table(['记录', '预留', '状态', 'DB 水位', 'Redis 水位', '异常', '时间'],
+          result.rows.map(r => [r.id,r.reservation_id,r.status,r.db_seq,r.redis_seq ?? '未知',r.difference_code,r.created_at]),
+          '暂无可确认的恢复异常记录。'));
+      recoveryAfter = result.rows.at(-1)?.id ?? cursor;
+      recoveryNext.hidden = result.rows.length < 20;
+    } catch (error) {
+      recovery.replaceChildren(notice('恢复状态未知：' + error.message, 'error'));
+      recoveryNext.hidden = true;
+    } finally { recoveryNext.disabled = false; }
+  }
   return h('section', {class: 'card'}, h('h2', {}, 'V13 额度结算'),
-    button('查询 V13 预留', () => load(0)), details, next);
+    button('查询 V13 预留', () => load(0)), details, next,
+    button('查询恢复记录', () => loadRecovery(0)), recovery, recoveryNext);
 }
 
 export async function renderAsyncEvents(ctx) {

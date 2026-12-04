@@ -19,6 +19,10 @@ public class SimulatedRefundService {
         if("FULFILLED".equals(before)){
             var sub=db.need("SELECT * FROM fg_api_subscription WHERE application_id=? AND api_id=? AND period_yyyymm=? FOR UPDATE",order.get("application_id"),order.get("api_id"),order.get("period_yyyymm"));
             var balance=db.need("SELECT * FROM fg_api_quota_balance WHERE subscription_id=? FOR UPDATE",sub.get("id"));
+            // V13 尚未完成冻结与结算的退款工作流；DB 余额不能证明 Redis 从未授权。
+            if(!"SYNC_DB".equals(balance.getOrDefault("metering_mode","SYNC_DB"))
+                    || !"ACTIVE".equals(balance.getOrDefault("metering_status","ACTIVE")))
+                throw new ApiFailure(503,"QUOTA_REFUND_NOT_READY","无法确认计量池中是否有未结算授权，暂不退款");
             if(!orders.canRefund(order)||n(balance,"remaining_units")!=n(balance,"total_units"))throw new ApiFailure(409,"USED_ENTITLEMENT_NON_REFUNDABLE","该权益已授权过调用，不能模拟退款；已扣额度不回滚");
             // 2. 已Grant的BASE槽永不回售，历史Grant/余额与Ledger保持原样，仅暂停订阅。
             if(db.one("SELECT application_id FROM fg_api_entitlement_slot WHERE application_id=? AND api_id=? AND period_yyyymm=? AND state='GRANTED' AND holder_type='ORDER' AND holder_id=?",order.get("application_id"),order.get("api_id"),order.get("period_yyyymm"),id)==null)throw new ApiFailure(409,"ORDER_SLOT_CONFLICT","原订单权益槽不一致");
