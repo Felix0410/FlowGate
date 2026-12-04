@@ -63,6 +63,10 @@ public class ReleaseService {
         Snapshot candidate = rollback == null ? build(next) : rollback(rollback, next);
         Rules.routes(candidate.routes(), next, catalog.allowed());
         PolicyRules.validate(candidate);
+        // 恢复及混版门禁交付前，生产发布禁止激活 V13；旧协议仍按原流程发布。
+        if (candidate.schemaVersion() == 3) {
+            throw new ApiFailure(409, "V13_NOT_READY", "V13 计量尚未完成迁移和恢复门禁");
+        }
         if (candidate.routes().stream().anyMatch(route -> QuotaPolicy.freeze(candidate,route).metered())) {
             if(quota==null)throw new ApiFailure(409,"QUOTA_FEATURE_NOT_READY","配额链路未启用");
             quota.requireReady(current.currentVersion,current.currentVersion==0?"":find(current.currentVersion).sha256);
@@ -112,7 +116,12 @@ public class ReleaseService {
                     api.isPublic, api.requiredScope, route.priority, version));
         }
         // 3. 只选白名单字段；策略分别标注块2执行/块3待办；规范化载荷后计算 SHA-256。
-        return SnapshotCodec.seal(new Snapshot(policies.stream().anyMatch(p->"USAGE_QUOTA_V12".equals(p.type)&&Boolean.TRUE.equals(p.enabled))?2:1, version, "",
+        int schemaVersion = policies.stream().filter(p -> Boolean.TRUE.equals(p.enabled)).mapToInt(p -> switch (p.type) {
+            case "USAGE_QUOTA_V13" -> 3;
+            case "USAGE_QUOTA_V12" -> 2;
+            default -> 1;
+        }).max().orElse(1);
+        return SnapshotCodec.seal(new Snapshot(schemaVersion, version, "",
                 services.stream().map(s -> Map.<String,Object>of("id", s.id, "code", s.code, "name", s.name, "upstreamUri", s.upstreamUri, "enabled", s.enabled)).toList(),
                 apis.stream().map(a -> Map.<String,Object>of("id", a.id, "serviceId", a.serviceId, "method", a.method, "publicPath", a.publicPath,
                         "upstreamPath", a.upstreamPath, "isPublic", a.isPublic, "requiredScope", a.requiredScope, "enabled", a.enabled)).toList(), specs,

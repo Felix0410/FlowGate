@@ -49,6 +49,25 @@ class V11QuotaFilterTest {
         var error=assertThrows(QuotaDenied.class,()->quota.filter(exchange(true),e->{downstream.incrementAndGet();return Mono.empty();}).block());
         assertEquals(429,error.status);assertEquals(1,hops.get());assertEquals(1,downstream.get());
     }
+    @Test void unavailableV13NeverFallsBackToEitherLegacyChargeEndpoint() {
+        var exchange = exchange(true);
+        exchange.getAttributes().put(GATEWAY_ROUTE_ATTR, Route.async().id("private")
+                .uri("http://127.0.0.1:1").asyncPredicate(request -> Mono.just(true))
+                .metadata(QuotaPolicy.METADATA, new QuotaPolicy.Plan(true,"private",1,1,1,3,
+                        "a".repeat(64),QuotaPolicy.Mode.V13_APP_API)).build());
+        var filter = quota();
+        var connection = new QuotaRedisConnection();
+        try {
+            filter.setRedisQuota(new RedisQuotaAuthorization(connection));
+            var denied = assertThrows(QuotaDenied.class, () -> filter.filter(exchange,
+                    request -> Mono.fromRunnable(downstream::incrementAndGet)).block());
+            assertEquals(503, denied.status);
+            assertEquals(0, hops.get());
+            assertEquals(0, downstream.get());
+        } finally {
+            connection.close();
+        }
+    }
     @Test void officialCircuitWrapsQuotaOpenSkipsHopAndQuotaDenialDoesNotCountOrDegrade() {
         // 1. 与RouteDefinitionRouteLocator一致：Route CB order=1，Quota全局order=10。
         properties.setDisableTimeLimiter(true);

@@ -3,6 +3,7 @@ import com.flowgate.contract.*;
 import com.flowgate.gateway.security.CallerAuthFilter;
 import io.micrometer.core.instrument.MeterRegistry;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -20,6 +21,9 @@ import static org.springframework.cloud.gateway.support.ServerWebExchangeUtils.G
 /** 只对同版计量Route进行有界非阻塞预准入；旧Route不请求Control。真实CB顺序另有实测。 */
 @Component
 public class QuotaAdmissionGlobalFilter implements GlobalFilter,Ordered,QuotaSupport {
+ private RedisQuotaAuthorization redisQuota;
+ @org.springframework.beans.factory.annotation.Autowired
+ void setRedisQuota(RedisQuotaAuthorization redisQuota){this.redisQuota=redisQuota;}
  private final WebClient client;private final MeterRegistry metrics;private final AtomicInteger inflight=new AtomicInteger();
  @org.springframework.beans.factory.annotation.Autowired
  public QuotaAdmissionGlobalFilter(@Value("${flowgate.control-uri}")String uri,@Value("${flowgate.internal-key}")String key,MeterRegistry metrics){this(WebClient.builder().baseUrl(uri).defaultHeader("X-FlowGate-Internal-Key",key).codecs(c->c.defaultCodecs().maxInMemorySize(16384)).build(),metrics);Rules.require(key.length()>=32,"内部密钥至少32字符");}
@@ -29,6 +33,16 @@ public class QuotaAdmissionGlobalFilter implements GlobalFilter,Ordered,QuotaSup
   return Mono.defer(()->{
    Route route=exchange.getAttribute(GATEWAY_ROUTE_ATTR);Object metadata=route==null?null:route.getMetadata().get(QuotaPolicy.METADATA);
    if(!(metadata instanceof QuotaPolicy.Plan plan)||!plan.metered())return chain.filter(exchange);
+   if(plan.mode()==QuotaPolicy.Mode.V13_APP_API){
+    Long principal=exchange.getAttribute(CallerAuthFilter.PRINCIPAL_ID),generation=exchange.getAttribute(CallerAuthFilter.GENERATION);
+    if(principal==null||generation==null)return Mono.error(new QuotaDenied(401,"INVALID_APP_CREDENTIAL","缺少可信应用身份"));
+    var charge=new QuotaCharge(UUID.randomUUID().toString(),principal,generation,plan.apiId(),plan.routeId(),plan.appliedVersion(),plan.snapshotChecksum(),plan.units());
+    if(redisQuota==null)return Mono.error(RedisQuotaAuthorization.unavailable());
+    return redisQuota.authorize(plan,charge,Instant.now())
+      .doOnNext(outcome->metrics.counter("flowgate.quota.admission","routeId",plan.routeId(),"outcome",outcome).increment())
+      .doOnError(error->metrics.counter("flowgate.quota.admission","routeId",plan.routeId(),"outcome",error instanceof QuotaDenied denied?denied.code:"QUOTA_UNAVAILABLE").increment())
+      .flatMap(ignored->chain.filter(exchange));
+   }
    if(inflight.incrementAndGet()>64){inflight.decrementAndGet();return Mono.error(new QuotaDenied(503,"QUOTA_UNAVAILABLE","配额服务本机在途已满"));}
    long began=System.nanoTime();
    // 1. UUID只生成一次，内部通信重试复用；身份/代次/策略只取服务器属性与Route计划。

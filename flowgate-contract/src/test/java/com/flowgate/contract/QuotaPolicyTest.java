@@ -24,4 +24,16 @@ class QuotaPolicyTest {
   var mixed=new ArrayList<Map<String,Object>>(old.policies());p.put("id",2);mixed.add(p);var bindings=new ArrayList<Map<String,Object>>(old.bindings());bindings.add(Map.of("id",2,"policyId",2,"targetType","ROUTE","targetId",3,"targetRouteId","metered"));
   var duplicate=SnapshotCodec.seal(new Snapshot(2,1,"",old.services(),old.apis(),old.routes(),mixed,bindings));assertThrows(IllegalArgumentException.class,()->PolicyRules.validate(duplicate));
  }
+ @Test void v13RequiresSchemaThree() {
+  var old=sample(false,false);
+  var policy=new HashMap<>(old.policies().get(0));
+  policy.put("type","USAGE_QUOTA_V13");
+  policy.put("executionStatus",PolicyRules.QUOTA_V13);
+  var invalid=SnapshotCodec.seal(new Snapshot(2,1,"",old.services(),old.apis(),old.routes(),List.of(policy),old.bindings()));
+  assertThrows(IllegalArgumentException.class,()->PolicyRules.validate(invalid));
+  var v13=SnapshotCodec.seal(new Snapshot(3,1,"",old.services(),old.apis(),old.routes(),List.of(policy),old.bindings()));
+  SnapshotCodec.verify(v13);
+  PolicyRules.validate(v13);
+  assertEquals(QuotaPolicy.Mode.V13_APP_API,QuotaPolicy.freeze(v13,v13.routes().get(0)).mode());
+ }
 }
