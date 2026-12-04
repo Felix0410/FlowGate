@@ -1,0 +1,10 @@
+# 03 RabbitMQ 异步结算
+新增 flowgate.quota.v13.exchange / routing quota.v13.settlement / quorum flowgate.quota.v13.main、.retry、.poison；持久消息、mandatory/Return、Publisher Confirm、manual ACK，复用 E2/E4 的受控重试、监控、租约。初始消费者4–8、prefetch32批、每批≤100事件/≤256KiB、聚合≤50ms；可调，必须测内存和吞吐。V13 不再产生旧 V12 Usage Outbox；旧四条链保持。
+## 事件契约
+schemaVersion=13,eventType=QUOTA_GRANTED,chargeId(UUID),reservationId,epoch,runtimeGeneration,eventSeq,applicationId,principalId,credentialGeneration,apiId,routeId,policyId,appliedVersion,snapshotChecksum,periodUtc,units,reservedRemainingAfter,authorizedAt(UTC),requestFingerprint,eventHash（规范化业务字段摘要）。所有字段来自可信服务端。消息封装 reservationId,epoch,firstSeq,lastSeq,events，单池连续序号；事件摘要 canonical 编码跨 Java/Lua 一致且测试。校验历史版本，不以消费时新权限否认历史有效授权。
+## Relay
+QuotaEventRelay 从 indexed reservation 游标轮询 ACTIVE/DRAINING/FROZEN 有事件的池，按 DB 连续 settled_seq 读取 HGET/HMGET，绝不 KEYS。双 Control 用 DB 租约/owner/fence CAS，批量流水线异步 Confirm，过期 owner 不推进状态。先读连续事件，缺口冻结并告警（不得跳过）；投递失败退避，Confirm 不代表结算；投递游标只是优化，长期未结算从 DB checkpoint 补投。允许重复/乱序；限制在途、重试次数/时间及单池公平预算，避免忙循环。低频多池每批可能很小，允许在消费者端聚合多个已校验池并按固定锁序提交；先按单池连续批正确实现，再压测是否需要跨池聚合。无需每条 Redis 事件配一条 DB Outbox。
+## Settlement
+QuotaSettlementListener→QuotaSettlementService：校验封装、字段、指纹/摘要、历史 reservation/epoch；固定锁顺序应用→balance→reservation（多池按主键），读 settled_seq；重复部分逐条核对已存 ledger hash/chargeId，新增部分必须从 settled_seq+1 开始；部分重叠只结算新增；序号缺口延迟重试，超预算隔离/冻结；不使用 INSERT IGNORE 忽略冲突。一次事务批插 ledger（每事件一行），按池汇总 units 更新 balance remaining_units=remaining_units-sum WHERE remaining_units>=sum，且 settled_units+returned_units+sum≤issued_units；更新 reservation settled_seq/settled_units；按 authorizedAt UTC 日期+APP+API 聚合 UPSERT fg_api_usage_daily，grant_count +=新增事件数。核对行数、外键和版本，异常整批回滚。提交后 ACK；ACK 丢失重投只核对不重复增加。之后 checkpoint 异步从 DB 修复，不因 Redis 不可用回滚已提交消费。已关闭旧代次重复事件核对后 ACK，新增不符 final_seq 的冻结/告警。Poison 持久保留，ADMIN 按原消息补投，不跳号。
+## 清理与背压
+只有 DB 连续结算位置覆盖且重试窗口过期才清除 event 和 idem。Redis checkpoint 单调、有界，丢失可从 DB 校正但先验完整性。每池 next_seq-settled_seq≤8192，70%/90%告警，达到限制503；全局内存/未清理数量/池数有界，不驱逐日志。目标持续结算速率≥授权速率；正常 P99 结算延迟≤5s；实际测平均批量、CPU、SQL/事务、confirm、消费、积压、settled lag。跨池批处理并非理想100条一定可达。
